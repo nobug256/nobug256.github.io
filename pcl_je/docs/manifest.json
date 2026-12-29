@@ -1,0 +1,219 @@
+{
+  "project": "PCL-JE",
+  "synced_at": "2026-12-29",
+  "source_commit": "c483934",
+  "doc_hash": "9e3e8a5338f5766e27ee6de08f61dc31422ae6d83b1186ba23c77f33f17c07e7",
+  "page_count": 30,
+  "groups": [
+    {
+      "id": "",
+      "label": "总览",
+      "items": [
+        {
+          "title": "PCL Java Edition 文档",
+          "route": "index.html",
+          "source": "README.md",
+          "updated": "2026-12-29"
+        },
+        {
+          "title": "命名规则",
+          "route": "naming-conventions.html",
+          "source": "naming-conventions.md",
+          "updated": "2026-12-29"
+        },
+        {
+          "title": "贡献指南",
+          "route": "contributing.html",
+          "source": "contributing.md",
+          "updated": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "launcher",
+      "label": "启动器",
+      "items": [
+        {
+          "title": "启动器文档引导",
+          "route": "launcher/index.html",
+          "source": "launcher/README.md",
+          "updated": "2026-12-29"
+        },
+        {
+          "title": "启动入口：launchMc 与 launchMcFromJson",
+          "route": "launcher/Launcher.html",
+          "source": "launcher/Launcher.md",
+          "updated": "2026-12-29"
+        },
+        {
+          "title": "微软账号登录与离线账号",
+          "route": "launcher/MicrosoftAuth.html",
+          "source": "launcher/MicrosoftAuth.md",
+          "updated": "2026-12-29"
+        },
+        {
+          "title": "版本扫描、版本隔离与版本设置",
+          "route": "launcher/Versions.html",
+          "source": "launcher/Versions.md",
+          "updated": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "plugin",
+      "label": "插件",
+      "items": [
+        {
+          "title": "插件文档引导",
+          "route": "plugin/index.html",
+          "source": "plugin/README.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "插件教程：从零写一个 Demo 插件",
+          "route": "plugin/tutorial.html",
+          "source": "plugin/tutorial.md",
+          "updated": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "plugin/annotation",
+      "label": "插件 · 注解",
+      "items": [
+        {
+          "title": "注解目录",
+          "route": "plugin/annotation/index.html",
+          "source": "plugin/annotation/README.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "@PclPage",
+          "route": "plugin/annotation/PclPage.html",
+          "source": "plugin/annotation/PclPage.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "@PclPlugin",
+          "route": "plugin/annotation/PclPlugin.html",
+          "source": "plugin/annotation/PclPlugin.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "@PclSidebar",
+          "route": "plugin/annotation/PclSidebar.html",
+          "source": "plugin/annotation/PclSidebar.md",
+          "updated": "2026-12-24"
+        },
+        {
+          "title": "@PclTitleBar",
+          "route": "plugin/annotation/PclTitleBar.html",
+          "source": "plugin/annotation/PclTitleBar.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "@PclTitleBarButton",
+          "route": "plugin/annotation/PclTitleBarButton.html",
+          "source": "plugin/annotation/PclTitleBarButton.md",
+          "updated": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "plugin/components",
+      "label": "插件 · 组件",
+      "items": [
+        {
+          "title": "组件（components）",
+          "route": "plugin/components/index.html",
+          "source": "plugin/components/README.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "Config、ConfigNode 与 JSON 工具",
+          "route": "plugin/components/Config.html",
+          "source": "plugin/components/Config.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "DefaultTitleBar 与 TitleBarButtonGroup",
+          "route": "plugin/components/DefaultTitleBar.html",
+          "source": "plugin/components/DefaultTitleBar.md",
+          "updated": "2026-12-24"
+        },
+        {
+          "title": "DetailTitleBar",
+          "route": "plugin/components/DetailTitleBar.html",
+          "source": "plugin/components/DetailTitleBar.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "IconTitleBarButtonContribution",
+          "route": "plugin/components/IconTitleBarButtonContribution.html",
+          "source": "plugin/components/IconTitleBarButtonContribution.md",
+          "updated": "2026-12-24"
+        },
+        {
+          "title": "Log4j 日志与异常",
+          "route": "plugin/components/Log4jAndErrors.html",
+          "source": "plugin/components/Log4jAndErrors.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "PclApp（宿主主界面）",
+          "route": "plugin/components/PclApp.html",
+          "source": "plugin/components/PclApp.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "PclRegistries 与 ContributionRegistry",
+          "route": "plugin/components/PclRegistries.html",
+          "source": "plugin/components/PclRegistries.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "PluginConfigLoader 与 PluginLoadConfig",
+          "route": "plugin/components/PluginConfigLoader.html",
+          "source": "plugin/components/PluginConfigLoader.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "PluginLoader、PluginBootstrap 与 LoadedPlugins",
+          "route": "plugin/components/PluginLoader.html",
+          "source": "plugin/components/PluginLoader.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "内置贡献点与 BuiltinPlugin",
+          "route": "plugin/components/BuiltinContributions.html",
+          "source": "plugin/components/BuiltinContributions.md",
+          "updated": "2026-12-25"
+        },
+        {
+          "title": "描述符（Descriptors）",
+          "route": "plugin/components/Descriptors.html",
+          "source": "plugin/components/Descriptors.md",
+          "updated": "2026-12-24"
+        },
+        {
+          "title": "插件生命周期与 PluginManager",
+          "route": "plugin/components/PluginManager.html",
+          "source": "plugin/components/PluginManager.md",
+          "updated": "2026-12-26"
+        },
+        {
+          "title": "贡献接口、作用域与 WindowController",
+          "route": "plugin/components/Contributions.html",
+          "source": "plugin/components/Contributions.md",
+          "updated": "2026-12-24"
+        },
+        {
+          "title": "页面导航：PageRoute、PageSession、PageScope 与 PageNavigator",
+          "route": "plugin/components/Navigation.html",
+          "source": "plugin/components/Navigation.md",
+          "updated": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

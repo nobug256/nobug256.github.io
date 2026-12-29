@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@PclPage · PCL-JE 文档</title>
+<meta name="description" content="声明一个页面贡献点。被标注的类必须实现 PageContribution 并提供无参构造。页面用于托管右侧主内容区，并可指定左侧栏宽度与使用的标题栏。" />
+<meta property="og:title" content="@PclPage · PCL-JE 文档" />
+<meta property="og:description" content="声明一个页面贡献点。被标注的类必须实现 PageContribution 并提供无参构造。页面用于托管右侧主内容区，并可指定左侧栏宽度与使用的标题栏。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 注解</span><span class="sep">/</span><span class="cur">@PclPage</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/annotation/PclPage.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="PclPage.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item active" href="PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="../components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="../components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="../components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="../components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="../components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="../components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="../components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="../components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="../components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="../components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="../components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="../components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="../components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="../components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="../components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="pclpage"><code>@PclPage</code></h1>
+<p>声明一个页面贡献点。被标注的类必须实现 <code>PageContribution</code> 并提供无参构造。页面用于托管右侧主内容区，并可指定左侧栏宽度与使用的标题栏。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/plugin/PclAnnotations.kt">PclAnnotations.kt</a></li>
+<li>接口：<a href="../components/Contributions.html#pagecontribution">PageContribution</a></li>
+<li>导航与参数：<a href="../components/Navigation.html">Navigation</a></li>
+<li>标题栏解析：<a href="../components/PclRegistries.html#titlebarfor">PclRegistries.titleBarFor</a></li>
+</ul>
+<h2 id="注解定义">注解定义</h2>
+<pre><code class="language-kotlin"><span class="nd">@Target</span><span class="p">(</span><span class="n">AnnotationTarget</span><span class="p">.</span><span class="na">CLASS</span><span class="p">)</span>
+<span class="nd">@Retention</span><span class="p">(</span><span class="n">AnnotationRetention</span><span class="p">.</span><span class="na">RUNTIME</span><span class="p">)</span>
+<span class="kd">annotation</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">order</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">sidebarWidthDp</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isDefault</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">titleBarId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">topLevel</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plugin</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="p">)</span>
+</code></pre>
+<h2 id="参数">参数</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>String</code></td>
+<td>必填</td>
+<td>页面唯一 ID；作为导航目标、侧边栏 <code>pageId</code>、<code>titleBarId</code> 解析的标识。不能为空白</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>String</code></td>
+<td>必填</td>
+<td>页面默认标题，显示在默认标题栏 Tab 中；运行时可通过 <code>PageScope.setTitle</code> 修改</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>Int</code></td>
+<td><code>100</code></td>
+<td>排序（越小越靠前）；用于默认标题栏 Tab 顺序与 <code>defaultPage()</code> 的选择</td>
+</tr>
+<tr>
+<td><code>sidebarWidthDp</code></td>
+<td><code>Int</code></td>
+<td><code>0</code></td>
+<td>左侧栏宽度（dp），0 表示不显示侧边栏</td>
+</tr>
+<tr>
+<td><code>isDefault</code></td>
+<td><code>Boolean</code></td>
+<td><code>false</code></td>
+<td>启动时默认页面；多个为 true 时取排序（<code>order</code>, <code>id</code>）后第一个；建议只给 <code>topLevel = true</code> 的页面设置</td>
+</tr>
+<tr>
+<td><code>titleBarId</code></td>
+<td><code>String</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>页面使用的标题栏 ID。空串表示用默认标题栏；指向不存在的 ID 时日志警告并回退默认标题栏</td>
+</tr>
+<tr>
+<td><code>topLevel</code></td>
+<td><code>Boolean</code></td>
+<td><code>true</code></td>
+<td>是否顶级页面：true 出现在默认标题栏导航中，可被 <code>selectRoot</code> / <code>selectPage</code> 选中；false 只能通过 <code>push</code> 打开（详情页、设置子页等）</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td><code>Boolean</code></td>
+<td><code>true</code></td>
+<td><code>false</code> 时该页面不注册</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td><code>String</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>所属插件 ID；空串为核心贡献，始终注册</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="需要实现的接口">需要实现的接口</h2>
+<pre><code class="language-kotlin"><span class="kd">interface</span><span class="w"> </span><span class="nc">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iconSvg</code></td>
+<td>可选。默认标题栏的导航按钮用它渲染 18dp 图标；<code>null</code>/空串为纯文字</td>
+</tr>
+<tr>
+<td><code>Content(scope)</code></td>
+<td>页面主体。<code>scope</code> 提供路由参数、共享会话、动态标题与导航方法</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>页面 <code>Content</code> 收到的是 <code>PageScope</code>（不是无参）。同一页面的所有侧边栏也收到<strong>同一个</strong> <code>PageScope</code>，所以它们通过 <code>scope.session</code> 共享数据。</p>
+</div>
+<h2 id="示例">示例</h2>
+<h3 id="示例-1最小页面顶级-tab">示例 1：最小页面（顶级 Tab）</h3>
+<pre><code class="language-kotlin"><span class="k">package</span><span class="w"> </span><span class="nn">com.example.demo</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.Box</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxSize</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.PageContribution</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.PageScope</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.PclPage</span>
+
+<span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/home&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Demo 首页&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">HomePage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Box</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">contentAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;Hello, PCL!&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例-2带图标与左侧栏的页面">示例 2：带图标与左侧栏的页面</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/dashboard&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;仪表盘&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sidebarWidthDp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">220</span><span class="p">,</span>
+<span class="w">    </span><span class="n">isDefault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DashboardPage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 18 18&quot;&gt;&lt;rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#FFFFFF&quot;/&gt;&lt;rect x=&quot;10&quot; y=&quot;2&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#FFFFFF&quot;/&gt;&lt;rect x=&quot;2&quot; y=&quot;10&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#FFFFFF&quot;/&gt;&lt;rect x=&quot;10&quot; y=&quot;10&quot; width=&quot;6&quot; height=&quot;6&quot; fill=&quot;#FFFFFF&quot;/&gt;&lt;/svg&gt;&quot;&quot;&quot;</span>
+
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;仪表盘&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span><span class="w"> </span><span class="n">fontSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20.</span><span class="n">sp</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;这是页面正文；左侧栏宽 220dp&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFC9D6F2</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@PclSidebar</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:sidebar/dashboard&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/dashboard&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DashboardSidebar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">SidebarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;仪表盘侧边栏&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例-3子页面详情页-从首页打开--参数与动态标题">示例 3：子页面（详情页）+ 从首页打开 + 参数与动态标题</h3>
+<pre><code class="language-kotlin"><span class="c1">// 在首页里打开详情页</span>
+<span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">scope</span><span class="p">.</span><span class="na">push</span><span class="p">(</span>
+<span class="w">                </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;打开实例设置&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;实例设置&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">,</span>
+<span class="w">    </span><span class="n">topLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">                          </span><span class="c1">// 不出现在 Tab 中</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;pcl:titlebar/detail&quot;</span><span class="p">,</span><span class="w">        </span><span class="c1">// 使用内置详情标题栏（返回按钮 + 动态标题）</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DetailPage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;未知实例&quot;</span><span class="p">)</span>
+
+<span class="w">        </span><span class="c1">// 参数变化时更新标题（只影响当前页面实例）</span>
+<span class="w">        </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">scope</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;实例设置 - </span><span class="si">$</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;实例：</span><span class="si">$</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">back</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;返回&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例-4可编辑的标题detailtitlebar-的返回--标题联动">示例 4：可编辑的标题（<code>DetailTitleBar</code> 的返回 + 标题联动）</h3>
+<pre><code class="language-kotlin"><span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">&quot;BMTNII&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;当前参数：</span><span class="si">${</span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">)</span><span class="si">}</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;详情 - </span><span class="si">$</span><span class="n">name</span><span class="s">&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;把标题设为 详情 - </span><span class="si">$</span><span class="n">name</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例-5通过-scopesession-与侧边栏共享状态">示例 5：通过 <code>scope.session</code> 与侧边栏共享状态</h3>
+<pre><code class="language-kotlin"><span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">count</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;count&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="o">[</span><span class="s">&quot;count&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;计数：</span><span class="si">$</span><span class="n">count</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>PageSession</code> 的生命周期跟随<strong>路由实例</strong>：同一个页面 push 两次是两个不同的 <code>instanceId</code> → 两份独立会话；返回根页面时其会话仍保留。</p>
+</div>
+<h2 id="行为说明">行为说明</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认页面</td>
+<td><code>isDefault = true</code> 中最先排序者；无则取排序后的第一个页面；再没有则 <code>null</code>（界面显示「没有可用的页面，请检查插件配置。」）</td>
+</tr>
+<tr>
+<td><code>topLevel</code></td>
+<td>仅影响默认导航与 <code>selectRoot</code>/<code>selectPage</code>；<code>push</code> 可以打开任意已注册页面</td>
+</tr>
+<tr>
+<td>标题栏选择</td>
+<td><code>titleBarId</code> 非空 → 查找该 ID 的标题栏，找不到则日志警告并回退默认标题栏；空 → 默认标题栏</td>
+</tr>
+<tr>
+<td>标题</td>
+<td>页面初始标题为 <code>title</code>；调用 <code>scope.setTitle(...)</code> 后标题栏收到新标题；返回该页面时仍保持修改后的标题</td>
+</tr>
+<tr>
+<td>参数</td>
+<td><code>scope.route.args</code> 是 push 时传入的 <code>Map&lt;String, String&gt;</code>；<code>scope.arg(key, default)</code> 取值</td>
+</tr>
+<tr>
+<td>侧边栏</td>
+<td><code>sidebarWidthDp &gt; 0</code> 时显示；宽度切换有 220ms 动画；该页面所有侧边栏按 <code>order</code> 纵向均分高度</td>
+</tr>
+<tr>
+<td>注册</td>
+<td>页面与侧边栏是两个独立注册表；侧边栏 <code>pageId</code> 指向不存在的页面不会报错，只是不会显示</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>想在默认标题栏 Tab 中修改页面顺序，调整 <code>@PclPage.order</code>（越小越靠前）；同一个 <code>order</code> 按 <code>id</code> 字典序排序。</p>
+</div>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p><code>@PclPage</code> 的 <code>order</code> 默认值是 <code>100</code>，而 <code>PageDescriptor.order</code> 手动构造时的默认值是 <code>0</code>：通过注解注册时以注解为准。</p>
+</div>
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面不出现</td>
+<td><code>enabled = false</code>、所属插件未注册/被禁用、<code>id</code> 重复或空白</td>
+<td>查看 <code>@Core</code> 日志中的 <code>skipped page …</code> 与统计行</td>
+</tr>
+<tr>
+<td>Tab 中没有该页面</td>
+<td><code>topLevel = false</code>，或 <code>order</code> 靠后</td>
+<td>保持 <code>topLevel = true</code>，调整 <code>order</code></td>
+</tr>
+<tr>
+<td>点击 Tab 不切换</td>
+<td>已处于该页面；或页面为子页面</td>
+<td>检查 <code>topLevel</code></td>
+</tr>
+<tr>
+<td>侧边栏不显示</td>
+<td><code>sidebarWidthDp = 0</code> 或没有该页面的侧边栏</td>
+<td>设置宽度并注册 <code>@PclSidebar(pageId = …)</code></td>
+</tr>
+<tr>
+<td>标题栏不是想要的</td>
+<td><code>titleBarId</code> 写错被回退；或字符串大小写不一致</td>
+<td>看 <code>@Core</code> 的 <code>WARN</code> 日志 <code>page '…' references unknown titlebar '…'</code></td>
+</tr>
+<tr>
+<td>页面状态丢失</td>
+<td>push 了同一页面的新实例，或 <code>remember</code> 的 key 不对</td>
+<td>状态放进 <code>scope.session</code> 或按 <code>route.instanceId</code> 记忆</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>导航（<code>PageScope</code> / <code>PageNavigator</code> / <code>push</code> / <code>back</code>）：<a href="../components/Navigation.html">Navigation</a></li>
+<li>侧边栏注解：<a href="PclSidebar.html">PclSidebar</a></li>
+<li>详情标题栏组件：<a href="../components/DetailTitleBar.html">DetailTitleBar</a></li>
+<li>返回 <a href="index.html">注解目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="index.html"><span class="dir">上一篇</span><span>注解目录</span></a><a class="next" href="PclPlugin.html"><span class="dir">下一篇</span><span>@PclPlugin</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/annotation/PclPage.md" target="_blank" rel="noopener">doc/plugin/annotation/PclPage.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#注解定义">注解定义</a></li><li class="lvl-2"><a href="#参数">参数</a></li><li class="lvl-2"><a href="#需要实现的接口">需要实现的接口</a></li><li class="lvl-2"><a href="#示例">示例</a></li><li class="lvl-3"><a href="#示例-1最小页面顶级-tab">示例 1：最小页面（顶级 Tab）</a></li><li class="lvl-3"><a href="#示例-2带图标与左侧栏的页面">示例 2：带图标与左侧栏的页面</a></li><li class="lvl-3"><a href="#示例-3子页面详情页-从首页打开--参数与动态标题">示例 3：子页面（详情页）+ 从首页打开 + 参数与动态标题</a></li><li class="lvl-3"><a href="#示例-4可编辑的标题detailtitlebar-的返回--标题联动">示例 4：可编辑的标题（DetailTitleBar 的返回 + 标题联动）</a></li><li class="lvl-3"><a href="#示例-5通过-scopesession-与侧边栏共享状态">示例 5：通过 scope.session 与侧边栏共享状态</a></li><li class="lvl-2"><a href="#行为说明">行为说明</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

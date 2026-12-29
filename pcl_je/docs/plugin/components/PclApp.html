@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PclApp（宿主主界面） · PCL-JE 文档</title>
+<meta name="description" content="org.pclje.ui.plugin.host.PclApp 是宿主界面的根 Composable：按当前页面选择标题栏、渲染主内容区与侧边栏，并管理页面导航（PageNavigator）与侧边栏宽度动画。" />
+<meta property="og:title" content="PclApp（宿主主界面） · PCL-JE 文档" />
+<meta property="og:description" content="org.pclje.ui.plugin.host.PclApp 是宿主界面的根 Composable：按当前页面选择标题栏、渲染主内容区与侧边栏，并管理页面导航（PageNavigator）与侧边栏宽度动画。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 组件</span><span class="sep">/</span><span class="cur">PclApp（宿主主界面）</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/components/PclApp.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="PclApp.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item active" href="PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="pclapp宿主主界面"><code>PclApp</code>（宿主主界面）</h1>
+<p><code>org.pcl_je.ui.plugin.host.PclApp</code> 是宿主界面的根 Composable：按当前页面选择标题栏、渲染主内容区与侧边栏，并管理页面导航（<code>PageNavigator</code>）与侧边栏宽度动画。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/plugin/host/PclApp.kt">PclApp.kt</a></li>
+<li>页面导航：<a href="Navigation.html">Navigation</a></li>
+<li>默认标题栏：<a href="DefaultTitleBar.html">DefaultTitleBar</a></li>
+<li>标题栏解析：<a href="PclRegistries.html#titlebarfor">PclRegistries.titleBarFor</a></li>
+</ul>
+<h2 id="pclapp-签名"><code>PclApp</code> 签名</h2>
+<pre><code class="language-kotlin"><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PclApp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">registries</span><span class="p">:</span><span class="w"> </span><span class="n">PclRegistries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">windowController</span><span class="p">:</span><span class="w"> </span><span class="n">WindowController</span><span class="p">,</span>
+<span class="w">    </span><span class="n">appTitle</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;PCL Java Edition&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">overlay</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="n">titleBarDragArea</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">(</span><span class="nd">@Composable</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">content</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">navigator</span><span class="p">:</span><span class="w"> </span><span class="n">PageNavigator? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registries</code></td>
+<td>已冻结的注册表</td>
+</tr>
+<tr>
+<td><code>windowController</code></td>
+<td>窗口控制（最小化 / 最大化 / 关闭），由 <code>Main.kt</code> 用 <code>Window</code> 状态实现</td>
+</tr>
+<tr>
+<td><code>appTitle</code></td>
+<td>应用标题；页面没有标题时显示它，也传给 <code>TitleBarScope.appTitle</code></td>
+</tr>
+<tr>
+<td><code>overlay</code></td>
+<td>叠加在界面最上层的 Composable，宿主用来放全局弹窗（如 <code>SettingsDialogHost()</code>）</td>
+</tr>
+<tr>
+<td><code>titleBarDragArea</code></td>
+<td>包裹标题栏内容的拖拽容器；桌面端传 <code>{ content -&gt; WindowDraggableArea { content() } }</code> 让标题栏可拖动窗口；默认直接渲染</td>
+</tr>
+<tr>
+<td><code>navigator</code></td>
+<td>可选的页面导航器；默认 <code>remember(registries) { DefaultPageNavigator(registries) }</code>。测试/预览时可传入自己的导航器或预置初始页面</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="渲染结构与规则">渲染结构与规则</h2>
+<pre><code>Box(外边距 8dp)
+ └ Box(圆角 8dp 裁剪 + backgroundBrush)
+    ├ 标题栏区域 (高 48dp, 背景 titleColor, 受 titleBarDragArea 包裹)
+    │   ├ 标题栏主体 Content(TitleBarScope)（新标题从右滑入，旧标题向左滑出）
+    │   └ END 按钮组（固定在右侧，切换标题栏时淡入淡出）
+    ├ 内容区 (顶部内边距 48dp)
+    │   ├ 页面区域 (左侧内边距 = 侧边栏宽度动画值)
+    │   │   └ 当前页面 Content(PageScope)
+    │   └ 侧边栏区域 (宽 = 侧边栏宽度动画值, 背景 boxColor)
+    │       └ 当前页面的侧边栏（按 order 纵向均分高度）
+    └ overlay()
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认页面</td>
+<td><code>navigator.current</code> 初始为 <code>initialPageId</code>（若提供且已注册）否则 <code>registries.defaultPage()</code>；没有页面时 <code>route == null</code></td>
+</tr>
+<tr>
+<td>标题栏选择</td>
+<td>有页面：<code>registries.titleBarFor(selectedPage)</code>（<code>titleBarId</code> 为空用默认；指定且存在用指定；不存在警告并回退默认）。没有页面：<code>registries.defaultTitleBar()</code></td>
+</tr>
+<tr>
+<td>标题栏上下文</td>
+<td><code>TitleBarScope</code> 包含 <code>route</code>、<code>pageTitle</code>（页面调用 <code>setTitle</code> 后的标题，否则页面 <code>title</code>，再否则 <code>appTitle</code>）、<code>navigator</code>（宿主导航器）等。传给滑动主体的 scope 设置了内部标记隐藏 END 分区按钮，END 按钮单独用另一个 scope 由宿主固定渲染</td>
+</tr>
+<tr>
+<td>标题栏动画</td>
+<td>标题栏 ID 变化时（<code>contentKey = descriptor?.id</code>）：主体用 220ms <code>EaseInOutExpo</code> 水平滑动——<strong>新标题从右侧进入、旧标题从左侧退出</strong>（<code>push</code> 与返回按钮一致）；END 分区按钮固定在右侧，只做 220ms 淡入淡出。同一标题栏 ID 跨页面复用时不播放切换动画</td>
+</tr>
+<tr>
+<td>标题栏缺失</td>
+<td>有页面时按 <code>page.titleBarId</code> → 默认标题栏的顺序解析，结果为空；没有可用页面时 <code>defaultTitleBar()</code> 也为空；此时标题栏区域左上角显示 <code>appTitle</code> 纯文本</td>
+</tr>
+<tr>
+<td>页面切换</td>
+<td>由 <code>TitleBarScope.selectPage</code> / 页面 <code>PageScope.push</code> 等改变导航器；默认标题栏的 Tab 只显示顶级页面（<code>topLevel = true</code>）</td>
+</tr>
+<tr>
+<td>子页面</td>
+<td>通过 <code>push(pageId, args)</code> 进入；同一个 <code>PageRoute.instanceId</code> 对应同一个 <code>PageScope</code>（带独立 <code>PageSession</code> 与可修改的 <code>title</code>）</td>
+</tr>
+<tr>
+<td>页面渲染</td>
+<td><code>key(route.instanceId) { content(pageScope) }</code>；返回上一页时根页面不重建（同一 <code>instanceId</code> 的 scope 保持不变）</td>
+</tr>
+<tr>
+<td>页面为空</td>
+<td>内容区居中显示 <code>&quot;没有可用的页面，请检查插件配置。&quot;</code></td>
+</tr>
+<tr>
+<td>侧边栏</td>
+<td>宽度由页面的 <code>sidebarWidthDp</code> 决定；切换页面时用 220ms <code>EaseInOutExpo</code> 动画；同一页面的多个侧边栏按 <code>order</code> 排序后均分高度</td>
+</tr>
+<tr>
+<td>侧边栏为空</td>
+<td>不渲染任何侧边栏；无页面的页面区域不被裁剪</td>
+</tr>
+<tr>
+<td>标题栏 ID</td>
+<td>传给标题栏的 <code>TitleBarScope.titleBarId</code> 是解析出的标题栏 ID，按钮按它 + 通配过滤</td>
+</tr>
+<tr>
+<td>动画</td>
+<td>页面切换：垂直位移 + 淡入淡出；侧边栏切换：水平位移 + 淡入淡出；页面切换动画的 key 含页面和参数</td>
+</tr>
+<tr>
+<td>overlay</td>
+<td>位于根容器最上层，覆盖整个窗口（包括标题栏区域）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>PclApp</code> 不会自动加载插件或创建窗口。加载由 <code>PluginBootstrap.load()</code>（或 <code>PluginLoader</code>）完成，窗口由 <code>Main.kt</code> 的 <code>Window { ... }</code> 创建，窗口控制器由调用方实现。</p>
+</div>
+<h2 id="示例桌面端标准接法">示例：桌面端标准接法</h2>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginBootstrap</span><span class="p">.</span><span class="na">load</span><span class="p">()</span>
+<span class="w">    </span><span class="n">application</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Window</span><span class="p">(</span>
+<span class="w">            </span><span class="n">onCloseRequest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">close</span><span class="p">();</span><span class="w"> </span><span class="n">exitApplication</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;PCL Java Edition&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">undecorated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="n">transparent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">window</span><span class="p">.</span><span class="na">minimumSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dimension</span><span class="p">(</span><span class="m">800</span><span class="p">,</span><span class="w"> </span><span class="m">450</span><span class="p">)</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">remember</span><span class="p">(</span><span class="n">window</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">WindowController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">minimize</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">window</span><span class="p">.</span><span class="na">isMinimized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">toggleMaximize</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">window</span><span class="p">.</span><span class="na">extendedState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isMaximized</span><span class="p">)</span><span class="w"> </span><span class="n">Frame</span><span class="p">.</span><span class="na">NORMAL</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Frame</span><span class="p">.</span><span class="na">MAXIMIZED_BOTH</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">close</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">loaded</span><span class="p">.</span><span class="na">close</span><span class="p">()</span>
+<span class="w">                        </span><span class="n">exitApplication</span><span class="p">()</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">isMaximized</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">                        </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">window</span><span class="p">.</span><span class="na">extendedState</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">Frame</span><span class="p">.</span><span class="na">MAXIMIZED_BOTH</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Frame</span><span class="p">.</span><span class="na">MAXIMIZED_BOTH</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">DisposableEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">onDispose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">PclApp</span><span class="p">(</span>
+<span class="w">                </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">,</span>
+<span class="w">                </span><span class="n">windowController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span><span class="p">,</span>
+<span class="w">                </span><span class="n">overlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SettingsDialogHost</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">titleBarDragArea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">WindowDraggableArea</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">content</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="示例预览测试时注入导航器与自定义标题">示例：预览/测试时注入导航器与自定义标题</h2>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclRegistries</span><span class="p">()</span>
+<span class="c1">// ... 注册页面与标题栏 ...</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">nav</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DefaultPageNavigator</span><span class="p">(</span><span class="n">registries</span><span class="p">,</span><span class="w"> </span><span class="n">initialPageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">)</span>
+
+<span class="n">PclApp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">registries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">windowController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FakeWindowController</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">appTitle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Demo 预览&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">navigator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nav</span><span class="p">,</span>
+<span class="w">    </span><span class="n">overlay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">)</span>
+</code></pre>
+<h2 id="示例不启用拖拽非桌面预览">示例：不启用拖拽（非桌面预览）</h2>
+<pre><code class="language-kotlin"><span class="n">PclApp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">windowController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span>
+<span class="w">    </span><span class="c1">// titleBarDragArea 默认就是直接渲染，不做拖拽</span>
+<span class="p">)</span>
+</code></pre>
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>窗口全白/没有内容</td>
+<td>注册表为空或所有页面被禁用</td>
+<td>检查 <code>@Core</code> 的 Log4j 加载日志与 <code>disabledPlugins</code>；页面为空时内容区会显示提示文字</td>
+</tr>
+<tr>
+<td>标题栏显示成纯文本应用标题</td>
+<td>没有匹配到页面标题栏，且 <code>defaultTitleBar()</code> 为空</td>
+<td>确认有 <code>isDefault = true</code> 的 <code>@PclTitleBar</code>，或 <code>pcl:builtin</code> 插件未被禁用</td>
+</tr>
+<tr>
+<td>标题栏按钮没出现</td>
+<td>按钮的 <code>titleBarId</code> 与当前标题栏 ID 不一致（且不为空）</td>
+<td>改用通配 <code>titleBarId = &quot;&quot;</code>，或设为当前标题栏的 ID</td>
+</tr>
+<tr>
+<td>点了 Tab 没反应</td>
+<td><code>selectPage</code> 只接受顶级页面</td>
+<td>子页面必须用 <code>push</code>；Tab 中只显示 <code>topLevel = true</code> 的页面</td>
+</tr>
+<tr>
+<td>切换页面后侧边栏宽度不对</td>
+<td>页面 <code>sidebarWidthDp</code> 为 0 或动画值尚未稳定</td>
+<td>宽度是动画值，稍等 220ms；0 表示不显示侧边栏</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>页面导航（<code>PageScope</code> / <code>PageSession</code> / <code>push</code>）：<a href="Navigation.html">Navigation</a></li>
+<li>默认标题栏与按钮组：<a href="DefaultTitleBar.html">DefaultTitleBar</a></li>
+<li>贡献接口与作用域：<a href="Contributions.html">Contributions</a></li>
+<li>注册表：<a href="PclRegistries.html">PclRegistries</a></li>
+<li>返回 <a href="index.html">组件目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="Log4jAndErrors.html"><span class="dir">上一篇</span><span>Log4j 日志与异常</span></a><a class="next" href="PclRegistries.html"><span class="dir">下一篇</span><span>PclRegistries 与 ContributionRegistry</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/components/PclApp.md" target="_blank" rel="noopener">doc/plugin/components/PclApp.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#pclapp-签名">PclApp 签名</a></li><li class="lvl-2"><a href="#渲染结构与规则">渲染结构与规则</a></li><li class="lvl-2"><a href="#示例桌面端标准接法">示例：桌面端标准接法</a></li><li class="lvl-2"><a href="#示例预览测试时注入导航器与自定义标题">示例：预览/测试时注入导航器与自定义标题</a></li><li class="lvl-2"><a href="#示例不启用拖拽非桌面预览">示例：不启用拖拽（非桌面预览）</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

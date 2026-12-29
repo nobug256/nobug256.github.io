@@ -1,0 +1,36 @@
+{
+  "project": "PCL-JE",
+  "title": "PCL-JE 文档",
+  "repo": "https://github.com/nobug256/PCL-Java-Edition",
+  "docs_entry": "docs/index.html",
+  "synced_at": "2026-12-29",
+  "source_commit": "c483934",
+  "page_count": 30,
+  "groups": [
+    {
+      "id": "",
+      "label": "总览",
+      "count": 3
+    },
+    {
+      "id": "launcher",
+      "label": "启动器",
+      "count": 4
+    },
+    {
+      "id": "plugin",
+      "label": "插件",
+      "count": 2
+    },
+    {
+      "id": "plugin/annotation",
+      "label": "插件 · 注解",
+      "count": 6
+    },
+    {
+      "id": "plugin/components",
+      "label": "插件 · 组件",
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>启动入口：launchMc 与 launchMcFromJson · PCL-JE 文档</title>
+<meta name="description" content="org.pclje.launcherMc 的两个阻塞式启动函数：launchMc 直接拼命令行启动，launchMcFromJson 读取版本 JSON + 版本设置后交给 launchMc；以及配套的 Java 运行时选择、版本 JSON 合并、参数处理。" />
+<meta property="og:title" content="启动入口：launchMc 与 launchMcFromJson · PCL-JE 文档" />
+<meta property="og:description" content="org.pclje.launcherMc 的两个阻塞式启动函数：launchMc 直接拼命令行启动，launchMcFromJson 读取版本 JSON + 版本设置后交给 launchMc；以及配套的 Java 运行时选择、版本 JSON 合并、参数处理。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/docs.css" />
+<link rel="stylesheet" href="../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../index.html">文档</a><span class="sep">/</span><span>启动器</span><span class="sep">/</span><span class="cur">启动入口：launchMc 与 launchMcFromJson</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/launcher/Launcher.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="Launcher.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group" open><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item active" href="Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../plugin/index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../plugin/tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../plugin/annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../plugin/annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../plugin/annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../plugin/annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../plugin/annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../plugin/annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="../plugin/components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="../plugin/components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="../plugin/components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="../plugin/components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="../plugin/components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="../plugin/components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="../plugin/components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="../plugin/components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="../plugin/components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="../plugin/components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="../plugin/components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="../plugin/components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="../plugin/components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="../plugin/components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="../plugin/components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="启动入口launchmc-与-launchmcfromjson">启动入口：<code>launchMc</code> 与 <code>launchMcFromJson</code></h1>
+<p><code>org.pcl_je.launcherMc</code> 的两个阻塞式启动函数：<code>launchMc</code> 直接拼命令行启动，<code>launchMcFromJson</code> 读取版本 JSON + 版本设置后交给 <code>launchMc</code>；以及配套的 Java 运行时选择、版本 JSON 合并、参数处理。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt">Launcher.kt</a>（第一、七之二、八、九、十、十一节）</li>
+<li>版本与设置：<a href="Versions.html">Versions.md</a></li>
+<li>账号登录：<a href="MicrosoftAuth.html">MicrosoftAuth.md</a></li>
+<li>日志规范：<a href="../plugin/components/Log4jAndErrors.html">Log4jAndErrors</a></li>
+<li>返回 <a href="index.html">启动器文档引导</a></li>
+</ul>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a></li>
+<li><a href="#launchmcfromjson"><code>launchMcFromJson</code></a></li>
+<li><a href="#launchmc"><code>launchMc</code></a></li>
+<li><a href="#java-%E8%BF%90%E8%A1%8C%E6%97%B6%E9%80%89%E6%8B%A9">Java 运行时选择</a></li>
+<li><a href="#%E7%89%88%E6%9C%AC-json-%E7%BB%A7%E6%89%BF%E5%90%88%E5%B9%B6">版本 JSON 继承合并</a></li>
+<li><a href="#%E5%8F%82%E6%95%B0%E4%B8%8E%E5%8F%98%E9%87%8F%E6%9B%BF%E6%8D%A2">参数与变量替换</a></li>
+<li><a href="#natives-%E8%A7%A3%E5%8E%8B%E4%B8%8E%E5%8F%82%E6%95%B0%E5%BD%92%E4%B8%80%E5%8C%96">natives 解压与参数归一化</a></li>
+<li><a href="#%E6%97%A5%E5%BF%97">日志</a></li>
+<li><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></li>
+</ol>
+<hr />
+<h2 id="快速开始">快速开始</h2>
+<pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.launcherMc.*</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">gameRoot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="s">&quot;D:/Desktop/.minecraft&quot;</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">versionsDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">gameRoot</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;versions&quot;</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getVersion</span><span class="p">(</span><span class="n">versionsDir</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;BC-26.3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">error</span><span class="p">(</span><span class="s">&quot;版本不存在&quot;</span><span class="p">)</span>
+
+<span class="c1">// 离线启动</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">exitCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launchMcFromJson</span><span class="p">(</span>
+<span class="w">    </span><span class="n">versionsDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">versionsDir</span><span class="p">,</span>
+<span class="w">    </span><span class="n">libDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">gameRoot</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;libraries&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="n">jsonFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="na">jsonFile</span><span class="p">,</span>
+<span class="w">    </span><span class="n">playerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Steve&quot;</span>
+<span class="p">)</span>
+
+<span class="c1">// 正版启动（loginMicrosoft 会阻塞到用户在浏览器完成授权）</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loginMicrosoft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="n">code</span><span class="p">.</span><span class="na">message</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">exitCode2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">launchMcFromJson</span><span class="p">(</span>
+<span class="w">    </span><span class="n">versionsDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">versionsDir</span><span class="p">,</span>
+<span class="w">    </span><span class="n">libDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">gameRoot</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;libraries&quot;</span><span class="p">),</span>
+<span class="w">    </span><span class="n">jsonFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="na">jsonFile</span><span class="p">,</span>
+<span class="w">    </span><span class="n">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">account</span>
+<span class="p">)</span>
+</code></pre>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>两个启动函数都是<strong>阻塞</strong>的：一直等到游戏进程退出才返回退出码。在 Compose 界面里请放到 <code>Dispatchers.IO</code> 或独立线程调用，不要占用主线程。</p>
+</div>
+<hr />
+<h2 id="launchmcfromjson"><code>launchMcFromJson</code></h2>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">launchMcFromJson</span><span class="p">(</span>
+<span class="w">    </span><span class="n">versionsDir</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">libDir</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">jsonFile</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span>
+<span class="w">    </span><span class="n">playerName</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">uuid</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">accessToken</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">clientId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">xuid</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">userType</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;msa&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">versionType</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;release&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">account</span><span class="p">:</span><span class="w"> </span><span class="n">MicrosoftAccount? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="n">VersionSettings? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">gameDir</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">assetsDir</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">nativesDir</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">File</span><span class="p">(</span><span class="n">jsonFile</span><span class="p">.</span><span class="na">parentFile</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;natives&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">clientJar</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">launcherName</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;KotlinLauncher&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">launcherVersion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;0.0.1-alpha-2&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">javaExecutable</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">javaHome</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">minMemoryMb</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">maxMemoryMb</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">width</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">fullscreen</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">demoMode</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">quickPlayPath</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">quickPlaySingleplayer</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">quickPlayMultiplayer</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">quickPlayRealms</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">extraJvmArgs</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span><span class="w"> </span><span class="n">extraGameArgs</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">inheritIO</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">):</span><span class="w"> </span><span class="kt">Int</span>
+</code></pre>
+<h3 id="参数说明">参数说明</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>必填</td>
+<td><code>versionsDir</code></td>
+<td><code>&lt;gameRoot&gt;/versions</code>，用于解析 <code>inheritsFrom</code>、默认路径与游戏根目录</td>
+</tr>
+<tr>
+<td>必填</td>
+<td><code>libDir</code></td>
+<td><code>&lt;gameRoot&gt;/libraries</code>，共享库目录（按版本坐标寻址）</td>
+</tr>
+<tr>
+<td>必填</td>
+<td><code>jsonFile</code></td>
+<td><code>versions/&lt;id&gt;/&lt;id&gt;.json</code>，不存在会抛 <code>IllegalArgumentException</code></td>
+</tr>
+<tr>
+<td>账号</td>
+<td><code>playerName</code> / <code>uuid</code> / <code>accessToken</code></td>
+<td>手动提供；全空时退化为离线账号（令牌 <code>&quot;0&quot;</code>，UUID 由 <code>offlineUuid(playerName)</code> 推导）</td>
+</tr>
+<tr>
+<td>账号</td>
+<td><code>account</code></td>
+<td><code>loginMicrosoft</code> 的返回值，传了它就用它覆盖上面几项与 <code>xuid</code> / <code>userType</code></td>
+</tr>
+<tr>
+<td>账号</td>
+<td><code>clientId</code> / <code>xuid</code> / <code>userType</code> / <code>versionType</code></td>
+<td>透传给游戏的 <code>--clientId</code> / <code>--xuid</code> / <code>--userType</code> / <code>--versionType</code></td>
+</tr>
+<tr>
+<td>设置</td>
+<td><code>settings</code></td>
+<td><code>null</code> 时自动读取 <code>versions/&lt;版本名&gt;/settings.json</code></td>
+</tr>
+<tr>
+<td>目录</td>
+<td><code>gameDir</code></td>
+<td><code>null</code> 走版本隔离判定（见 <a href="Versions.html#%E7%89%88%E6%9C%AC%E9%9A%94%E7%A6%BB">Versions · 版本隔离</a>）</td>
+</tr>
+<tr>
+<td>目录</td>
+<td><code>assetsDir</code></td>
+<td><code>null</code> 时优先 <code>versions/&lt;id&gt;/assets</code>（有 <code>indexes/</code>），否则 <code>&lt;gameRoot&gt;/assets</code></td>
+</tr>
+<tr>
+<td>目录</td>
+<td><code>nativesDir</code></td>
+<td>默认 <code>versions/&lt;id&gt;/natives</code>，每次启动前清空</td>
+</tr>
+<tr>
+<td>目录</td>
+<td><code>clientJar</code></td>
+<td>默认按 <code>&lt;文件夹名&gt;.jar</code> → <code>&lt;json id&gt;.jar</code> → <code>&lt;clientVersion&gt;.jar</code> 查找</td>
+</tr>
+<tr>
+<td>标识</td>
+<td><code>launcherName</code> / <code>launcherVersion</code></td>
+<td>填进 <code>launcher_name</code> / <code>launcher_version</code> 变量与 <code>-Dminecraft.launcher.*</code></td>
+</tr>
+<tr>
+<td>Java</td>
+<td><code>javaExecutable</code> / <code>javaHome</code></td>
+<td>显式指定；两者都空则按 JSON 的 <code>javaVersion.majorVersion</code> 自动选</td>
+</tr>
+<tr>
+<td>内存</td>
+<td><code>minMemoryMb</code> / <code>maxMemoryMb</code></td>
+<td><code>null</code> 用版本设置；<code>min</code> 下限 128、<code>max</code> 不小于 <code>min</code></td>
+</tr>
+<tr>
+<td>窗口</td>
+<td><code>width</code> / <code>height</code> / <code>fullscreen</code></td>
+<td><code>null</code> 用版本设置；分辨率需要宽高都非空才会启用 <code>has_custom_resolution</code></td>
+</tr>
+<tr>
+<td>快速游玩</td>
+<td><code>quickPlayPath</code> / <code>quickPlaySingleplayer</code> / <code>quickPlayMultiplayer</code> / <code>quickPlayRealms</code></td>
+<td>非空时打开对应的 <code>has_quick_plays_support</code> / <code>is_quick_play_*</code> 特性开关</td>
+</tr>
+<tr>
+<td>扩展</td>
+<td><code>extraJvmArgs</code> / <code>extraGameArgs</code></td>
+<td>追加在版本设置参数之后</td>
+</tr>
+<tr>
+<td>进程</td>
+<td><code>inheritIO</code> / <code>timeout</code></td>
+<td><code>inheritIO = true</code> 时游戏输出直接接管控制台；<code>timeout</code> 到期强杀并等待</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="优先级">优先级</h3>
+<ul>
+<li>内存 / 窗口 / 全屏 / Java：<strong>显式非 null 参数</strong> &gt; <code>settings.json</code> &gt; 内置默认值。</li>
+<li>JVM 参数顺序：<code>logging</code> 参数 → JSON 的 <code>arguments.jvm</code>（去掉自带 <code>-cp</code>、natives 路径归一化）→ <code>settings.jvmArgs</code> → <code>extraJvmArgs</code>。</li>
+<li>游戏参数顺序：JSON 的 <code>arguments.game</code>（或 <code>minecraftArguments</code>）→ <code>settings.gameArgs</code> → <code>extraGameArgs</code>。</li>
+<li>主类、资源索引、变量表都来自<strong>合并后的版本 JSON</strong>。</li>
+</ul>
+<h3 id="实现流程">实现流程</h3>
+<ol>
+<li>读 <code>settings.json</code>（或 <code>settings</code> 参数）并 <code>normalized()</code>；</li>
+<li>解析游戏目录 / 资源目录（版本隔离判定）；</li>
+<li>解析账号（<code>account</code> 优先，其次手动参数，最后离线）；</li>
+<li><code>resolveVersionJson</code> 合并 <code>inheritsFrom</code>，取 <code>id</code> / <code>mainClass</code> / <code>assets</code> / <code>clientVersion</code>，检查资源索引是否存在；</li>
+<li>按 <code>javaVersion.majorVersion</code> 调 <code>resolveJavaExecutable</code> 选 Java；</li>
+<li>遍历 <code>libraries</code>：规则过滤（<code>rules</code> 的 os / arch / features）→ 普通库进 classpath、natives 库进 natives 列表（只取匹配架构的）；</li>
+<li>定位客户端 jar，清空并解压 natives；</li>
+<li>填变量表 → 解析 <code>arguments.jvm</code> / <code>arguments.game</code> → 归一化 natives 子目录参数 → 处理 <code>logging</code> 客户端配置；</li>
+<li>调 <code>launchMc</code> 启动并返回退出码。</li>
+</ol>
+<hr />
+<h2 id="launchmc"><code>launchMc</code></h2>
+<p>底层函数：不做版本 JSON 解析，所有信息由参数给出（<code>launchMcFromJson</code> 最终也是调它）。</p>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">launchMc</span><span class="p">(</span>
+<span class="w">    </span><span class="n">javaExecutable</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;java&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">javaHome</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">minMemoryMb</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1024</span><span class="p">,</span><span class="w"> </span><span class="n">maxMemoryMb</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4096</span><span class="p">,</span>
+<span class="w">    </span><span class="n">useG1GC</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">gcThreads</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">extraJvmArgs</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">nativesDirectory</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">jnaTmpDir</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">lwjglExtractPath</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">nettyWorkDir</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">extraSystemProperties</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyMap</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">classpath</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">File</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">mainClass</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;net.minecraft.client.main.Main&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">gameDirectory</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">assetsDirectory</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">assetsIndex</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">username</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">versionName</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">uuid</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">accessToken</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">userType</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;msa&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">userProperties</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">width</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">height</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">fullscreen</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">demoMode</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">quickPlaySingleplayer</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">quickPlayMultiplayer</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">quickPlayRealms</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">serverAddress</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">serverPort</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">javaAgents</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">File</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span><span class="w"> </span><span class="n">extraGameArgs</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">workingDirectory</span><span class="p">:</span><span class="w"> </span><span class="n">File? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">redirectErrorStream</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="n">inheritIO</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">environment</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyMap</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">timeout</span><span class="p">:</span><span class="w"> </span><span class="kt">Long?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="n">timeoutUnit</span><span class="p">:</span><span class="w"> </span><span class="n">TimeUnit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TimeUnit</span><span class="p">.</span><span class="na">MILLISECONDS</span><span class="p">,</span>
+<span class="w">    </span><span class="n">destroyOnTimeout</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">skipGameArgs</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">):</span><span class="w"> </span><span class="kt">Int</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java 路径</td>
+<td><code>javaHome != null</code> 时取 <code>&lt;javaHome&gt;/bin/java(.exe)</code>；否则直接用 <code>javaExecutable</code></td>
+</tr>
+<tr>
+<td>JVM 参数</td>
+<td><code>-Xms</code> / <code>-Xmx</code>、<code>-XX:+UseG1GC</code>、<code>-XX:ParallelGCThreads</code>、<code>-Djava.library.path</code>、<code>-Dorg.lwjgl.librarypath</code>、jna/lwjgl/netty 目录、<code>extraSystemProperties</code>、<code>-javaagent:</code>、<code>extraJvmArgs</code>、<code>-cp &lt;classpath&gt;</code>、主类</td>
+</tr>
+<tr>
+<td>游戏参数</td>
+<td><code>skipGameArgs = false</code>（默认）时自动拼 <code>--username</code> / <code>--version</code> / <code>--gameDir</code> / <code>--assetsDir</code> / <code>--uuid</code> / <code>--accessToken</code> / <code>--userType</code> / 窗口 / quickPlay / <code>--server</code> / <code>--port</code>，再追加 <code>extraGameArgs</code>；<code>launchMcFromJson</code> 走 <code>skipGameArgs = true</code>，游戏参数完全来自 JSON</td>
+</tr>
+<tr>
+<td>进程</td>
+<td><code>workingDirectory</code> 默认 <code>gameDirectory</code>；<code>inheritIO</code> 为 true 用 <code>ProcessBuilder.inheritIO()</code>，否则 <code>redirectErrorStream</code>；<code>environment</code> 追加环境变量</td>
+</tr>
+<tr>
+<td>等待</td>
+<td>无 <code>timeout</code> 一直 <code>waitFor()</code>；有 <code>timeout</code> 超时后按 <code>destroyOnTimeout</code> 决定是否 <code>destroyForcibly()</code>，最后返回退出码</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>单独调用 <code>launchMc</code> 时记得自己传 <code>nativesDirectory</code>（原生库目录）、<code>classpath</code>（含客户端 jar）与 <code>assetsDirectory</code>；如果只是想按版本 JSON 启动，用 <code>launchMcFromJson</code> 更省事。</p>
+</div>
+<hr />
+<h2 id="java-运行时选择">Java 运行时选择</h2>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">parseJavaMajorVersion</span><span class="p">(</span><span class="n">version</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span><span class="w">      </span><span class="c1">// internal，单测可见</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">probeJavaMajorVersion</span><span class="p">(</span><span class="n">javaExecutable</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">probeJavaCandidate</span><span class="p">(</span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Int?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">resolveJavaExecutable</span><span class="p">(</span><span class="n">gameRoot</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">,</span><span class="w"> </span><span class="n">requiredMajor</span><span class="p">:</span><span class="w"> </span><span class="kt">Int?</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">:</span><span class="w"> </span><span class="n">VersionSettings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VersionSettings</span><span class="p">(),</span><span class="w"> </span><span class="n">explicit</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parseJavaMajorVersion</code></td>
+<td>把 <code>&quot;1.8.0_451&quot;</code> → <code>8</code>、<code>&quot;21.0.3&quot;</code> → <code>21</code>、<code>&quot;25-ea+37&quot;</code> → <code>25</code>，解析不出返回 <code>null</code></td>
+</tr>
+<tr>
+<td><code>probeJavaMajorVersion</code></td>
+<td>跑 <code>&lt;exe&gt; -version</code>，用正则取 <code>version &quot;…&quot;</code> 再解析；最多等 5 秒，失败返回 <code>null</code></td>
+</tr>
+<tr>
+<td><code>probeJavaCandidate</code></td>
+<td>绝对路径时优先读 JDK/JRE 的 <code>release</code> 文件（<code>JAVA_VERSION=&quot;25&quot;</code>），读不到再跑 <code>-version</code></td>
+</tr>
+<tr>
+<td><code>resolveJavaExecutable</code></td>
+<td>决定最终用哪个 java，见下表</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>resolveJavaExecutable</code> 的选择规则：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用方传了 <code>javaExecutable</code> / <code>javaHome</code>，或 <code>settings.javaPath</code> 非空</td>
+<td>直接用；与 <code>requiredMajor</code> 不符只打 <code>WARN</code></td>
+</tr>
+<tr>
+<td>未指定</td>
+<td>按顺序探测候选，取<strong>第一个大版本匹配</strong> <code>requiredMajor</code> 的：当前 JVM（<code>java.home</code>）→ <code>JAVA_HOME</code> → <code>&lt;gameRoot&gt;/jre</code>、<code>&lt;gameRoot&gt;/runtime</code> 下的各目录 → PATH 里的 <code>java</code> → 各磁盘常见 JDK 目录（Java / Eclipse Adoptium / Microsoft / Zulu / BellSoft / Amazon Corretto / Azul / Temurin）</td>
+</tr>
+<tr>
+<td><code>requiredMajor == null</code>（JSON 没写 <code>javaVersion</code>）</td>
+<td>用候选列表第一个</td>
+</tr>
+<tr>
+<td>一个都不匹配</td>
+<td><code>WARN</code> 后回退到候选列表第一个</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
+<p>版本要求的 Java 太低会直接让模组解析失败。例如 26.3 的模组依赖 <code>java @ [&gt;=25]</code>，用 Java 21 启动会看到 <code>HARD_DEP … depends java @ [&gt;=25]</code> 然后 <code>Mod resolution failed</code>。日志里 <code>@Core</code> 的 <code>Java 已选定 path=…，版本要求 major=…</code> 一行可以确认选到了哪个 java。</p>
+</div>
+<hr />
+<h2 id="版本-json-继承合并">版本 JSON 继承合并</h2>
+<pre><code class="language-kotlin"><span class="c1">// 内部函数，由 launchMcFromJson 调用</span>
+<span class="n">resolveVersionJson</span><span class="p">(</span><span class="n">versionsDir</span><span class="p">,</span><span class="w"> </span><span class="n">jsonFile</span><span class="p">)</span><span class="w">   </span><span class="c1">// 递归合并 inheritsFrom，最多 8 层</span>
+</code></pre>
+<ul>
+<li><code>libraries</code>：父在前、子在后；按 <code>name</code> 去重（<strong>子版本覆盖父版本同名库</strong>），适合 Forge / Fabric / NeoForge 的「补丁版本 JSON」。</li>
+<li><code>arguments</code>：<code>jvm</code> / <code>game</code> 等数组拼接（父在前、子在后），非数组字段子覆盖父。</li>
+<li>其他字段（<code>mainClass</code> / <code>assets</code> / <code>assetIndex</code> / <code>logging</code> / <code>id</code> …）：子版本有就覆盖，没有沿用父版本。</li>
+<li>父 JSON 不存在时打 <code>WARN</code> 并按「无继承」处理；<code>inheritsFrom</code> 字段本身不会留在合并结果里。</li>
+</ul>
+<hr />
+<h2 id="参数与变量替换">参数与变量替换</h2>
+<p><code>arguments.jvm</code> / <code>arguments.game</code> 里支持三类元素：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>元素</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字符串</td>
+<td>做变量替换后原样加入参数表</td>
+</tr>
+<tr>
+<td><code>{ &quot;rules&quot;: [...], &quot;value&quot;: &quot;...&quot; }</code></td>
+<td>规则匹配才加入</td>
+</tr>
+<tr>
+<td><code>{ &quot;rules&quot;: [...], &quot;value&quot;: [&quot;...&quot;, &quot;...&quot;] }</code></td>
+<td>规则匹配后逐项加入</td>
+</tr>
+</tbody>
+</table></div>
+<p>规则（<code>Rule</code> / <code>OsRule</code>）：<code>os.name</code>（<code>windows</code> / <code>osx</code> / <code>linux</code>）、<code>os.arch</code>（<code>x86_64</code> / <code>x86</code> / <code>arm64</code>）、<code>features</code>（<code>is_demo_user</code>、<code>has_custom_resolution</code>、<code>has_quick_plays_support</code>、<code>is_quick_play_singleplayer</code> / <code>-multiplayer</code> / <code>-realms</code>）；按顺序求值，最后匹配的 <code>action</code> 决定去留。</p>
+<p>可用变量：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>变量</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth_player_name</code> / <code>auth_uuid</code> / <code>auth_access_token</code> / <code>auth_xuid</code> / <code>auth_session</code></td>
+<td>账号信息（离线令牌 <code>0</code>，<code>auth_session</code> 形如 <code>token:&lt;token&gt;:&lt;uuid&gt;</code>）</td>
+</tr>
+<tr>
+<td><code>clientid</code> / <code>user_type</code> / <code>user_properties</code> / <code>version_type</code></td>
+<td>认证与版本类型（<code>user_properties</code> 固定 <code>{}</code>）</td>
+</tr>
+<tr>
+<td><code>version_name</code> / <code>game_directory</code> / <code>assets_root</code> / <code>assets_index_name</code></td>
+<td>合并后 JSON 的 <code>clientVersion</code>、解析后的游戏目录与资源目录、资源索引 id</td>
+</tr>
+<tr>
+<td><code>natives_directory</code> / <code>library_directory</code> / <code>classpath</code> / <code>classpath_separator</code></td>
+<td>目录与类路径</td>
+</tr>
+<tr>
+<td><code>launcher_name</code> / <code>launcher_version</code></td>
+<td>启动器标识</td>
+</tr>
+<tr>
+<td><code>resolution_width</code> / <code>resolution_height</code></td>
+<td>窗口宽高（未设置时 <code>854</code> / <code>480</code>）</td>
+</tr>
+<tr>
+<td><code>quickPlayPath</code> / <code>quickPlaySingleplayer</code> / <code>quickPlayMultiplayer</code> / <code>quickPlayRealms</code></td>
+<td>快速游玩参数</td>
+</tr>
+</tbody>
+</table></div>
+<p>兼容旧版本：<code>arguments</code> 缺失时读 <code>minecraftArguments</code> 字符串，按空格切开后做变量替换。</p>
+<hr />
+<h2 id="natives-解压与参数归一化">natives 解压与参数归一化</h2>
+<ul>
+<li>只解压匹配当前系统与架构的 natives jar：<code>natives-windows</code> / <code>natives-linux</code> / <code>natives-macos</code> → x86_64；<code>-x86</code> / <code>-32</code> → x86；<code>-arm64</code> → arm64。旧格式 <code>&quot;natives&quot;: { &quot;windows&quot;: &quot;natives-windows-${arch}&quot; }</code> 会用 <code>32</code> / <code>64</code> 替换 <code>${arch}</code>。</li>
+<li>每个 jar 里的 <code>.so</code> / <code>.dll</code> / <code>.dylib</code> / <code>.jnilib</code> 平铺解压到 <code>nativesDir</code>（跳过 <code>META-INF/</code>），解压前清空目录。</li>
+<li>新版 JSON 会把路径写成 <code>-Djava.library.path=${natives_directory}/java</code>、<code>-Djna.tmpdir=…/jna</code>、<code>-Dorg.lwjgl.system.SharedLibraryExtractPath=…/lwjgl</code>、<code>-Dio.netty.native.workdir=…/netty</code>。启动器会：
+<ul>
+<li>把 <code>nativesDir</code> 追加到 <code>-Djava.library.path</code> 最前面（避免平铺解压的原生库找不到）；</li>
+<li>预先创建 <code>jna.tmpdir</code> / lwjgl 解压目录 / netty workdir。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="日志">日志</h2>
+<p>统一用 Apache Log4j，Logger 名 <code>Core</code>，格式 <code>@$name [$class.$functionName:$line $logLevel](yyyy-mm-dd HH:MM:SS'MS) $message</code>（见 <a href="../plugin/components/Log4jAndErrors.html">Log4jAndErrors</a>）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>事件</th>
+<th>示例片段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INFO</code></td>
+<td>启动开始、Java 选定、库收集完成、natives 解压完成、进程启动 / 退出</td>
+<td><code>Java 已选定 path=…，版本要求 major=25</code>、<code>Minecraft 进程已退出 exitCode=0</code></td>
+</tr>
+<tr>
+<td><code>DEBUG</code></td>
+<td>目录解析、版本 JSON 解析、资源索引、客户端 jar、参数数量</td>
+<td><code>目录解析完成 versionDir=…，gameDir=…，版本隔离=true</code></td>
+</tr>
+<tr>
+<td><code>TRACE</code></td>
+<td>规则匹配、变量替换、库路径、参数解析细节</td>
+<td><code>计算库文件路径 name=… -&gt; …</code></td>
+</tr>
+<tr>
+<td><code>WARN</code></td>
+<td>资源索引缺失、classpath 有缺失库、Java 版本不匹配、父 JSON 缺失、log 配置下载失败、超时</td>
+<td><code>没有找到符合版本要求（Java 25）的 Java，回退到 …</code></td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>客户端 jar 不存在、版本文件夹不存在、进程相关失败</td>
+<td><code>客户端 jar 不存在 path=…</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>闪退，日志里 <code>Mod resolution failed</code> / <code>depends java @ [&gt;=25]</code></td>
+<td>选到了版本不匹配的 Java</td>
+<td>看 <code>Java 已选定 path=…</code>；在 <code>settings.json</code> 写 <code>javaPath</code> 或安装对应 JDK</td>
+</tr>
+<tr>
+<td>报 <code>fabric-api …+1.21.1</code> 之类跨版本模组冲突</td>
+<td>没做版本隔离，读了根目录 <code>mods</code></td>
+<td>参考 <a href="Versions.html#%E7%89%88%E6%9C%AC%E9%9A%94%E7%A6%BB">Versions · 版本隔离</a></td>
+</tr>
+<tr>
+<td>游戏能启动但没声音 / 缺语言</td>
+<td>资源索引文件缺失</td>
+<td>查 <code>WARN 资源索引不存在</code>，补 <code>assets/indexes/&lt;id&gt;.json</code></td>
+</tr>
+<tr>
+<td><code>ClassNotFoundException</code> / 模组加载失败</td>
+<td>classpath 缺库</td>
+<td>查 <code>WARN classpath 中有 N 个文件不存在</code>，对照 <code>libraries/</code> 下载缺失库</td>
+</tr>
+<tr>
+<td><code>UnsatisfiedLinkError</code> / lwjgl 加载失败</td>
+<td>原生库缺失或架构不匹配</td>
+<td>查 <code>natives 解压完成 dir=…，jarCount=…</code>；确认 <code>libraries/</code> 里有对应 <code>natives-&lt;os&gt;</code> jar</td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException: 版本 JSON 不存在</code></td>
+<td><code>jsonFile</code> 传错</td>
+<td>用 <code>getVersion(versionsDir, id)?.jsonFile</code></td>
+</tr>
+<tr>
+<td>启动后很快返回退出码 1</td>
+<td>版本 JSON 缺字段、Java 起不来或模组冲突</td>
+<td>开 <code>inheritIO = true</code> 看游戏输出，或看游戏自己的 <code>logs/latest.log</code></td>
+</tr>
+<tr>
+<td>界面卡住</td>
+<td>调用了阻塞的启动函数</td>
+<td>放到 <code>Dispatchers.IO</code> / 独立线程</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>版本扫描与设置：<a href="Versions.html">Versions.md</a></li>
+<li>微软账号登录：<a href="MicrosoftAuth.html">MicrosoftAuth.md</a></li>
+<li>日志与异常：<a href="../plugin/components/Log4jAndErrors.html">Log4jAndErrors</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="index.html"><span class="dir">上一篇</span><span>启动器文档引导</span></a><a class="next" href="MicrosoftAuth.html"><span class="dir">下一篇</span><span>微软账号登录与离线账号</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/launcher/Launcher.md" target="_blank" rel="noopener">doc/launcher/Launcher.md</a></span>
+      <span><a href="../index.html">文档首页</a> · <a href="../../index.html">PCL-JE</a> · <a href="../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#目录">目录</a></li><li class="lvl-2"><a href="#快速开始">快速开始</a></li><li class="lvl-2"><a href="#launchmcfromjson">launchMcFromJson</a></li><li class="lvl-3"><a href="#参数说明">参数说明</a></li><li class="lvl-3"><a href="#优先级">优先级</a></li><li class="lvl-3"><a href="#实现流程">实现流程</a></li><li class="lvl-2"><a href="#launchmc">launchMc</a></li><li class="lvl-2"><a href="#java-运行时选择">Java 运行时选择</a></li><li class="lvl-2"><a href="#版本-json-继承合并">版本 JSON 继承合并</a></li><li class="lvl-2"><a href="#参数与变量替换">参数与变量替换</a></li><li class="lvl-2"><a href="#natives-解压与参数归一化">natives 解压与参数归一化</a></li><li class="lvl-2"><a href="#日志">日志</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../assets/docs.js"></script>
+</body>
+</html>

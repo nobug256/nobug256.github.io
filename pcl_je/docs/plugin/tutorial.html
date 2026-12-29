@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>插件教程：从零写一个 Demo 插件 · PCL-JE 文档</title>
+<meta name="description" content="本教程带你从零写一个能被 PCL 加载的插件，覆盖页面、侧边栏、标题栏、标题栏按钮、子页面导航与配置。" />
+<meta property="og:title" content="插件教程：从零写一个 Demo 插件 · PCL-JE 文档" />
+<meta property="og:description" content="本教程带你从零写一个能被 PCL 加载的插件，覆盖页面、侧边栏、标题栏、标题栏按钮、子页面导航与配置。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../assets/docs.css" />
+<link rel="stylesheet" href="../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../index.html">文档</a><span class="sep">/</span><span>插件</span><span class="sep">/</span><span class="cur">插件教程：从零写一个 Demo 插件</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/tutorial.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="tutorial.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group" open><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item active" href="tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="插件教程从零写一个-demo-插件">插件教程：从零写一个 Demo 插件</h1>
+<p>本教程带你从零写一个能被 PCL 加载的插件，覆盖页面、侧边栏、标题栏、标题栏按钮、子页面导航与配置。</p>
+<ul>
+<li>想直接查某个注解/接口：<a href="annotation/index.html">注解目录</a> · <a href="components/index.html">组件目录</a></li>
+<li>想先理解整体结构：<a href="index.html">插件文档引导</a></li>
+</ul>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>教程里的代码默认放在 <code>demoPlugin</code> 模块里，包名 <code>com.example.demo</code>，使用 <code>PCL_JE</code> 的 <code>shared</code> 模块提供的 API。按章节顺序把示例抄进自己的模块，就能跑起来。</p>
+</div>
+<h2 id="0-工作原理速览">0. 工作原理速览</h2>
+<ol>
+<li>应用启动时 <code>PluginBootstrap.load()</code> 先读配置（<code>PluginConfigLoader</code>），再用 <code>PluginLoader</code> 扫描类路径与 <code>plugins/*.jar</code>。</li>
+<li>加载器找两类类：
+<ul>
+<li>带 <code>@PclPlugin</code> 且实现 <code>Plugin</code> 的类 → 交给 <code>PluginManager</code> 注册、<code>onLoad(context)</code>、<code>onEnable()</code>；</li>
+<li>带 <code>@PclPage</code> / <code>@PclSidebar</code> / <code>@PclTitleBar</code> / <code>@PclTitleBarButton</code> 的类 → 实例化后注册到 <code>PclRegistries</code>（要求所属插件已启用，<code>plugin</code> 留空的核心贡献不受插件开关影响）。</li>
+</ul>
+</li>
+<li>注册表冻结（<code>freeze()</code>）后，<code>PclApp</code> 根据 <code>PclRegistries</code> 渲染窗口：标题栏按页面解析、内容区渲染页面、侧边栏按页面宽度显示。</li>
+<li>一切 UI 都是贡献点，没有写死的页面/按钮；你可以新增，也可以替换默认标题栏或给现有页面追加侧边栏。</li>
+</ol>
+<pre><code class="language-text">@PclPlugin（入口） ──onLoad──▶ registries.registerPage/Sidebar/TitleBar/Button
+@PclPage / @PclSidebar / @PclTitleBar / @PclTitleBarButton（注释声明）
+PclRegistries ──▶ PclApp（标题栏/内容区/侧边栏） ──▶ PageScope / TitleBarScope
+</code></pre>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>注解负责「声明」，<code>Plugin.onLoad</code> 负责「要做的事」。两者可以混用：注解适合静态 UI，<code>onLoad</code> 适合需要读写配置、创建状态或动态决定贡献的场景。</p>
+</div>
+<h2 id="1-创建插件模块">1. 创建插件模块</h2>
+<h3 id="11-settingsgradlekts">1.1 <code>settings.gradle.kts</code></h3>
+<p>在仓库根目录的 <code>settings.gradle.kts</code> 中加一行：</p>
+<pre><code class="language-kotlin"><span class="n">include</span><span class="p">(</span><span class="s">&quot;:demoPlugin&quot;</span><span class="p">)</span>
+</code></pre>
+<h3 id="12-demopluginbuildgradlekts">1.2 <code>demoPlugin/build.gradle.kts</code></h3>
+<pre><code class="language-kotlin"><span class="n">plugins</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">kotlin</span><span class="p">(</span><span class="s">&quot;jvm&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">&quot;2.5.0&quot;</span>
+<span class="w">    </span><span class="n">id</span><span class="p">(</span><span class="s">&quot;org.jetbrains.kotlin.plugin.compose&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="s">&quot;2.5.0&quot;</span>
+<span class="p">}</span>
+
+<span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 只用来编译：运行时由宿主的 :shared 提供，不要打进插件 jar</span>
+<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="n">project</span><span class="p">(</span><span class="s">&quot;:shared&quot;</span><span class="p">))</span>
+
+<span class="w">    </span><span class="c1">// Compose 运行时同样由宿主提供，compileOnly 即可</span>
+<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="s">&quot;org.jetbrains.compose.runtime:runtime:1.13.0&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="s">&quot;org.jetbrains.compose.foundation:foundation:1.13.0&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="s">&quot;org.jetbrains.compose.material3:material3:1.13.0&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">compileOnly</span><span class="p">(</span><span class="s">&quot;org.jetbrains.compose.ui:ui:1.13.0&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>插件 jar <strong>不要</strong>打包 <code>shared</code> 和 Compose 依赖。宿主启动时创建的 <code>URLClassLoader</code> 以应用类加载器为父加载器，运行时这些类都从宿主加载；把 <code>shared</code> 打进插件 jar 会出现「同一个类被加载两次」的诡异问题。</p>
+</div>
+<h3 id="13-目录结构">1.3 目录结构</h3>
+<pre><code class="language-text">demoPlugin/
+└─ src/main/kotlin/com/example/demo/
+   ├─ DemoPlugin.kt          // @PclPlugin 入口
+   ├─ MainPage.kt            // @PclPage 顶级页面
+   ├─ DetailPage.kt          // @PclPage 子页面（可省略）
+   ├─ MainSidebar.kt         // @PclSidebar 侧边栏
+   ├─ DemoTitleBar.kt        // @PclTitleBar 自定义标题栏（可省略）
+   └─ DemoButtons.kt         // @PclTitleBarButton 标题栏按钮（可省略）
+</code></pre>
+<h2 id="2-入口pclplugin">2. 入口：<code>@PclPlugin</code></h2>
+<pre><code class="language-kotlin"><span class="k">package</span><span class="w"> </span><span class="nn">com.example.demo</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.Plugin</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.PclPlugin</span>
+
+<span class="nd">@PclPlugin</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Demo 插件&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;演示页面、侧边栏、标题栏与按钮&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DemoPlugin</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plugin</span>
+</code></pre>
+<p>说明：</p>
+<ul>
+<li><code>@PclPlugin.id</code> <strong>必须</strong>全局唯一，建议用 <code>组织:名字</code> 形式；注解上的 <code>plugin</code> 字段都引用这个 ID。</li>
+<li>类必须实现 <code>Plugin</code> 且有公开无参构造，否则加载器会拒绝并记一条错误日志。</li>
+<li><code>order</code> 越小越先加载/启用；关闭时按相反顺序调用 <code>onDisable()</code>。</li>
+<li>宿主 <code>pcl:builtin</code> 插件的 ID 是 <code>pcl:builtin</code>，它提供内置的启动/下载/设置/工具四个页面与默认/详情标题栏、最小化/关闭按钮。</li>
+</ul>
+<p><code>Plugin</code> 接口（全部有默认空实现）：</p>
+<pre><code class="language-kotlin"><span class="kd">interface</span><span class="w"> </span><span class="nc">Plugin</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onLoad</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">PluginContext</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onEnable</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onDisable</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+</code></pre>
+<p>需要动态注册时，在 <code>onLoad</code> 里使用 <code>context.registries</code>：</p>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">DemoPlugin</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onLoad</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">PluginContext</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">context</span><span class="p">.</span><span class="na">registries</span><span class="p">.</span><span class="na">pages</span><span class="p">.</span><span class="na">register</span><span class="p">(</span>
+<span class="w">            </span><span class="n">PageDescriptor</span><span class="p">(</span>
+<span class="w">                </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/counter&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;计数器&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">,</span>
+<span class="w">                </span><span class="n">sidebarWidthDp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">240</span>
+<span class="w">            </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="kd">var</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;计数：</span><span class="si">$</span><span class="n">count</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">                    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">count</span><span class="o">++</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;加一&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>这里 <code>context.pluginId</code> 是自己插件的 ID，<code>context.config</code> 是所有插件共享的加载配置，<code>context.dataDirectory</code> 是该插件专属的数据目录。打日志用 Apache Log4j：<code>LogManager.getLogger(&quot;SimplePlugin&quot;)</code>，<code>$name</code> 写插件显示名（宿主 / 核心模块统一用 <code>Core</code>），格式为 <code>@$name [$class.$functionName:$line $logLevel](yyyy-mm-dd HH:MM:SS'MS) $message</code>，详见 <a href="components/Log4jAndErrors.html#log4j-%E6%97%A5%E5%BF%97%E8%A7%84%E8%8C%83">Log4j 日志规范</a>；<code>context.logger</code>（<code>PluginLogger</code>）已弃用。</p>
+</div>
+<h2 id="3-自定义页面pclpage">3. 自定义页面：<code>@PclPage</code></h2>
+<p>页面必须实现 <code>PageContribution</code> 并提供无参构造：</p>
+<pre><code class="language-kotlin"><span class="k">package</span><span class="w"> </span><span class="nn">com.example.demo</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Button</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.*</span>
+
+<span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/home&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Demo&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sidebarWidthDp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">280</span><span class="p">,</span>
+<span class="w">    </span><span class="n">isDefault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">          </span><span class="c1">// 没有 topLevel 页面时作为默认页</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainPage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">var</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span><span class="p">,</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;你好，插件！&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;点击次数：</span><span class="si">$</span><span class="n">count</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFC9D6F2</span><span class="p">))</span>
+<span class="w">            </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">count</span><span class="o">++</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;点我&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>关键参数：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>页面唯一 ID；写法与 <code>Plugin.id</code> 一样用 <code>组织:名字</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>显示在标题栏 Tab、详情标题栏里的标题；会被 <code>scope.setTitle(...)</code> 覆盖</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>标题栏 Tab 的排序（越小越靠左），同值按 ID</td>
+</tr>
+<tr>
+<td><code>sidebarWidthDp</code></td>
+<td>侧边栏宽度；0 表示不显示侧边栏</td>
+</tr>
+<tr>
+<td><code>isDefault</code></td>
+<td>没有顶级页面时的默认页（多个 <code>isDefault</code> 取 <code>(order, id)</code> 最小者）</td>
+</tr>
+<tr>
+<td><code>titleBarId</code></td>
+<td>这个页面用哪条标题栏；空表示默认标题栏，指向不存在会回退默认标题栏</td>
+</tr>
+<tr>
+<td><code>topLevel</code></td>
+<td>是否作为标题栏 Tab。默认 <code>true</code>；子页面设为 <code>false</code></td>
+</tr>
+<tr>
+<td><code>iconSvg</code></td>
+<td><code>PageContribution.iconSvg</code> 返回的 SVG 字符串会显示在默认标题栏的 Tab 里</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>Content(scope: PageScope)</code> 里的 <code>scope</code> 是你的页面上下文：<code>scope.arg(...)</code> 读子页面参数，<code>scope.session</code> 是路由实例私有状态，<code>scope.setTitle(...)</code> 改标题，<code>scope.push(...)</code> 打开子页面，<code>scope.back()</code> 返回。详见 <a href="components/Navigation.html">Navigation</a>。</p>
+</div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>页面内容区域已经被宿主放在标题栏下方，并自动带上侧边栏宽度。不要在页面里自己再套一层窗口或标题栏；直接填充 <code>Modifier.fillMaxSize()</code> 即可。</p>
+</div>
+<h3 id="31-页面状态与-scopesession">3.1 页面状态与 <code>scope.session</code></h3>
+<p><code>remember</code> 状态跟随页面组合；要跨「页面 ↔ 侧边栏」共享，用 <code>scope.session</code>：</p>
+<pre><code class="language-kotlin"><span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">count</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;count&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">    </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="o">[</span><span class="s">&quot;count&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;计数：</span><span class="si">$</span><span class="n">count</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>session</code> 的生命周期是<strong>当前路由实例</strong>：路由还在页面栈里就保留；<code>selectRoot</code> 切到别的顶级页面时栈被替换，旧实例释放，之后再进来是新的 <code>PageSession</code>。</p>
+<h2 id="4-自定义侧边栏pclsidebar">4. 自定义侧边栏：<code>@PclSidebar</code></h2>
+<pre><code class="language-kotlin"><span class="nd">@PclSidebar</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:sidebar/main&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/home&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainSidebar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">SidebarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">count</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="p">.</span><span class="na">get</span><span class="p">(</span><span class="s">&quot;count&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span><span class="p">,</span>
+<span class="w">            </span><span class="n">horizontalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterHorizontally</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;侧边栏&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;与页面共享的计数：</span><span class="si">$</span><span class="n">count</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFC9D6F2</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>要点：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>挂载</td>
+<td><code>pageId</code> 指向页面 ID；不匹配任何页面时不会显示，也不报错</td>
+</tr>
+<tr>
+<td>宽度</td>
+<td>来自页面的 <code>sidebarWidthDp</code>；为 0 时所有侧边栏都不渲染</td>
+</tr>
+<tr>
+<td>多个侧边栏</td>
+<td>同一页面多个侧边栏按 <code>order</code> 排，<strong>高度均分</strong></td>
+</tr>
+<tr>
+<td>作用域</td>
+<td>与页面正文收到同一个 <code>PageScope</code>（同一路由实例），可共享 <code>session</code></td>
+</tr>
+<tr>
+<td>ID</td>
+<td>留空自动用类全限定名</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-标题栏按钮pcltitlebarbutton">5. 标题栏按钮：<code>@PclTitleBarButton</code></h2>
+<p>按钮要让标题栏渲染出来才可见。宿主 <code>PclApp</code> 会固定渲染 <code>END</code> 分区按钮组（切换标题栏时淡入淡出），传给标题栏内容的 scope 里 <code>buttons(END)</code> 为空；<code>START / CENTER</code> 分区按钮由标题栏内容调用 <code>TitleBarButtonGroup(scope, position)</code> 渲染。内置默认标题栏在左、中渲染 <code>START</code> / <code>CENTER</code>，标题栏切换时主体动画为「新标题从右侧滑入、旧标题向左滑出」。</p>
+<h3 id="51-继承-icontitlebarbuttoncontribution最常用">5.1 继承 <code>IconTitleBarButtonContribution</code>（最常用）</h3>
+<pre><code class="language-kotlin"><span class="k">package</span><span class="w"> </span><span class="nn">com.example.demo</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.ui.plugin.host.IconTitleBarButtonContribution</span>
+
+<span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">STAR_SVG</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s">&quot;&quot;&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;path fill=&quot;#FFFFFF&quot; d=&quot;M8 1l2 4 5 .5-4 3.5 1 5L8 11.5 4 14l1-5L1 5.5 6 5z&quot;/&gt;&lt;/svg&gt;&quot;&quot;&quot;</span>
+
+<span class="nd">@PclTitleBarButton</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/star&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w">                    </span><span class="c1">// 空 = 通配：任何标题栏都会显示</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="p">,</span><span class="w">                         </span><span class="c1">// 内置最小化 0、关闭 10；20 会排在它们后面</span>
+<span class="w">    </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;打开 Demo 页面&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">StarButton</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IconTitleBarButtonContribution</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STAR_SVG</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onClick</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">navigator</span><span class="o">?.</span><span class="na">selectRoot</span><span class="p">(</span><span class="s">&quot;com.example:page/home&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>IconTitleBarButtonContribution</code> 可覆盖：<code>iconSvg</code>（或靠注解/描述符注入）、<code>iconSize</code>（默认 13dp）、<code>tintColor</code>（默认白色）、<code>onClick(scope)</code>。</p>
+<h3 id="52-完全自定义外观">5.2 完全自定义外观</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclTitleBarButton</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/hello&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/main&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">CENTER</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;说你好&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">HelloButton</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">TextButton</span><span class="p">(</span>
+<span class="w">            </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">navigator</span><span class="o">?.</span><span class="na">back</span><span class="p">()</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">contentPadding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">foundation</span><span class="p">.</span><span class="na">layout</span><span class="p">.</span><span class="na">PaddingValues</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">vertical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.</span><span class="n">dp</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;返回&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>内置的 <code>pcl:titlebar-button/minimize</code> 与 <code>pcl:titlebar-button/close</code> 是 <code>titleBarId = &quot;&quot;</code> 的 <strong>END 分区通配按钮</strong>。在宿主 <code>PclApp</code> 中，任何标题栏都自动拥有最小化 / 关闭——它们由宿主固定在右侧渲染，切换标题栏时只淡入淡出；不需要在标题栏内容里声明或调用 <code>TitleBarButtonGroup(scope, END)</code>。</p>
+</div>
+<h2 id="6-自定义标题栏pcltitlebar">6. 自定义标题栏：<code>@PclTitleBar</code></h2>
+<pre><code class="language-kotlin"><span class="k">package</span><span class="w"> </span><span class="nn">com.example.demo</span>
+
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.ui.plugin.host.TitleBarButtonGroup</span>
+
+<span class="nd">@PclTitleBar</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/main&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">10</span><span class="p">,</span><span class="w">          </span><span class="c1">// 比内置默认标题栏（order 0）更靠前</span>
+<span class="w">    </span><span class="n">isDefault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">     </span><span class="c1">// 成为新的默认标题栏</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DemoTitleBar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">pageTitle</span><span class="p">.</span><span class="na">ifBlank</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">appTitle</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">Row</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">),</span><span class="w"> </span><span class="n">horizontalArrangement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrangement</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">scope</span><span class="p">.</span><span class="na">pages</span><span class="p">().</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">page</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">page</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">selectedPageId</span>
+<span class="w">                    </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">TextButton</span><span class="p">(</span>
+<span class="w">                        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">selectPage</span><span class="p">(</span><span class="n">page</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Text</span><span class="p">(</span><span class="n">page</span><span class="p">.</span><span class="na">title</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">selected</span><span class="p">)</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFF1A74E8</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">START</span><span class="p">)</span>
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">CENTER</span><span class="p">)</span>
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>标题栏工作方式：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何时用哪条</td>
+<td>页面 <code>titleBarId</code> 为空 → 默认标题栏；指定且存在 → 指定标题栏；指定但不存在 → 警告并回退默认标题栏；没有页面 → 默认标题栏</td>
+</tr>
+<tr>
+<td>默认标题栏</td>
+<td><code>isDefault = true</code> 中 <code>(order, id)</code> 最小者；没有则所有标题栏中最小者；再没有则显示 <code>appTitle</code> 纯文本</td>
+</tr>
+<tr>
+<td>始终要渲染按钮组</td>
+<td>宿主不会自动放按钮；自定义标题栏要自己调用 <code>TitleBarButtonGroup</code></td>
+</tr>
+<tr>
+<td>内置标题栏</td>
+<td><code>pcl:titlebar/default</code>（顶级页面用）与 <code>pcl:titlebar/detail</code>（返回箭头 + 页面标题 + 按钮组），可以直接复用 <code>DefaultTitleBar(scope)</code> / <code>DetailTitleBar(scope)</code></td>
+</tr>
+<tr>
+<td>替换内置默认</td>
+<td>声明 <code>isDefault = true</code> 且 <code>order</code> 小于 0 的标题栏即可；或者禁用 <code>pcl:builtin</code>（不推荐，会同时失去内置页面）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
+<p>如果自定义标题栏要作为全局默认，记得把它设在 <code>isDefault = true</code>。只声明 <code>@PclTitleBar</code> 而不设 <code>isDefault</code> 也不被页面引用时，它是不会被渲染的。</p>
+</div>
+<h3 id="61-页面--标题栏的典型组合">6.1 页面 × 标题栏的典型组合</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>页面 <code>titleBarId</code></th>
+<th>标题栏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通顶级页面</td>
+<td>空（默认）</td>
+<td>你的默认标题栏或 <code>pcl:titlebar/default</code></td>
+</tr>
+<tr>
+<td>特别的顶级页面</td>
+<td><code>com.example:titlebar/main</code></td>
+<td>自定义标题栏</td>
+</tr>
+<tr>
+<td>子页面（详情页）</td>
+<td><code>pcl:titlebar/detail</code></td>
+<td>内置详情标题栏（有返回箭头）</td>
+</tr>
+<tr>
+<td>子页面（自定义）</td>
+<td><code>com.example:titlebar/detail</code></td>
+<td>自己的子页面标题栏</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-子页面导航与详情标题栏">7. 子页面导航与详情标题栏</h2>
+<p>不再为了一个子页面把整个页面塞进 <code>when</code>，改用<strong>页面栈</strong>：</p>
+<pre><code class="language-kotlin"><span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;实例设置&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">topLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">                       </span><span class="c1">// 不出现在 Tab 里</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;pcl:titlebar/detail&quot;</span><span class="p">,</span><span class="w">     </span><span class="c1">// 内置详情标题栏（返回箭头 + 标题）</span>
+<span class="w">    </span><span class="n">sidebarWidthDp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">200</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DetailPage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;默认实例&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">Column</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;正在编辑：</span><span class="si">$</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;实例参数：</span><span class="si">${</span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">)</span><span class="si">}</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFC9D6F2</span><span class="p">))</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>从任意页面或按钮打开：</p>
+<pre><code class="language-kotlin"><span class="n">scope</span><span class="p">.</span><span class="na">push</span><span class="p">(</span>
+<span class="w">    </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre>
+<p>返回：</p>
+<pre><code class="language-kotlin"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">canGoBack</span><span class="p">)</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">back</span><span class="p">()</span>
+</code></pre>
+<p>也可以在页面里改标题：</p>
+<pre><code class="language-kotlin"><span class="n">LaunchedEffect</span><span class="p">(</span><span class="kt">Unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;正在编辑 BMTNII&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>PageScope</code> 一览：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route</code></td>
+<td><code>PageRoute(pageId, args, instanceId)</code>，当前路由实例</td>
+</tr>
+<tr>
+<td><code>arg(key, default)</code></td>
+<td>读取 <code>push</code> 时传入的参数</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>当前路由实例的状态表（<code>get/set/remove/...</code>）</td>
+</tr>
+<tr>
+<td><code>title</code> / <code>currentTitle</code></td>
+<td>标题状态与当前标题</td>
+</tr>
+<tr>
+<td><code>setTitle(title)</code></td>
+<td>运行时标题覆盖；传 <code>null</code> 恢复页面静态标题</td>
+</tr>
+<tr>
+<td><code>push(pageId, args = emptyMap())</code></td>
+<td>打开子页面（可以再 push，形成栈）</td>
+</tr>
+<tr>
+<td><code>back()</code></td>
+<td>返回上一页；没有上一页时不做任何事</td>
+</tr>
+<tr>
+<td><code>canGoBack</code></td>
+<td>是否在子页面（栈长度 &gt; 1）</td>
+</tr>
+<tr>
+<td><code>selectRoot(pageId)</code></td>
+<td>切到顶级页面并清空页面栈</td>
+</tr>
+<tr>
+<td><code>navigator</code></td>
+<td><code>PageNavigator</code> 实例（手动构造页面上下文测试时可为空）</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>详情页默认有返回箭头（内置 <code>pcl:titlebar/detail</code>）。<code>scope.back()</code> 与返回箭头做的是同一件事。页面栈可以嵌套很多层，每次 push 都会得到全新的 <code>instanceId</code> 与 <code>PageSession</code>，因此同一个页面打开两份实例，状态互不干扰。</p>
+</div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>默认标题栏的 Tab 只列出 <code>topLevel = true</code> 的页面，点击 Tab 调用 <code>selectRoot</code>。因此子页面无法从 Tab 直达，请通过 <code>push</code> 进入。</p>
+</div>
+<h2 id="8-自定义窗口按钮进阶">8. 自定义窗口按钮（进阶）</h2>
+<p>想换掉内置的最小化/关闭，声明同分区的按钮即可（内置按钮仍是通配的，同一个标题栏里会同时渲染，注意顺序）：</p>
+<pre><code class="language-kotlin"><span class="nd">@PclTitleBarButton</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/quit&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;关闭窗口&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">QuitButton</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">androidx</span><span class="p">.</span><span class="na">compose</span><span class="p">.</span><span class="na">material3</span><span class="p">.</span><span class="na">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">window</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;×&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>TitleBarButtonScope</code> 的关键成员：<code>window</code>（<code>minimize()</code> / <code>toggleMaximize()</code> / <code>close()</code> / <code>isMaximized</code>）、<code>navigator</code>（<code>selectRoot</code> / <code>push</code> / <code>back</code> / <code>current</code>）、<code>descriptor</code>（当前按钮描述符）、<code>selectedPageId</code>、<code>titleBarId</code>、<code>route</code>、<code>registries</code>。</p>
+<h2 id="9-配置与运行">9. 配置与运行</h2>
+<h3 id="91-pluginsjson">9.1 <code>plugins.json</code></h3>
+<p>配置查找顺序（<code>PluginConfigLoader</code>）：</p>
+<ol>
+<li>显式传给 <code>PluginBootstrap.load(configPath = &quot;...&quot;)</code> 的路径（找不到 → 回退默认配置，并记日志）；</li>
+<li>系统属性 <code>-Dpcl.plugins.config=...</code>（找不到同上）；</li>
+<li>工作目录下的 <code>plugins.json</code>（可选，没有就用默认配置）；</li>
+<li>类路径根目录的 <code>plugins.json</code>（没有就用默认配置）。</li>
+</ol>
+<p>常用字段：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scanClasspath</code></td>
+<td><code>true</code></td>
+<td>是否扫描类路径上的插件类（关闭后只能靠 <code>explicitPlugins</code> 或 jar 目录）</td>
+</tr>
+<tr>
+<td><code>scanPackages</code></td>
+<td><code>[&quot;org.pcl_je&quot;]</code></td>
+<td>类路径扫描的包前缀；Demo 模块的类不在这个前缀下，所以用 jar 或下面两项</td>
+</tr>
+<tr>
+<td><code>pluginDirectories</code></td>
+<td><code>[&quot;plugins&quot;]</code></td>
+<td>相对工作目录递归扫描 <code>.jar</code> 的目录</td>
+</tr>
+<tr>
+<td><code>explicitPlugins</code></td>
+<td><code>[]</code></td>
+<td>强制加载的类全限定名（即使不在扫描包里）</td>
+</tr>
+<tr>
+<td><code>disabledPlugins</code></td>
+<td><code>[]</code></td>
+<td>禁用的插件 ID；不会注册它们的贡献点（<code>plugin = &quot;&quot;</code> 的核心贡献不受影响）</td>
+</tr>
+<tr>
+<td><code>discoverContributions</code></td>
+<td><code>true</code></td>
+<td>是否扫描 <code>@PclPage</code> 等贡献注解</td>
+</tr>
+<tr>
+<td><code>pluginDataDirectory</code></td>
+<td><code>&quot;plugin-data&quot;</code></td>
+<td>插件数据根目录，<code>context.dataDirectory = 根/&lt;pluginId&gt;</code></td>
+</tr>
+<tr>
+<td><code>failOnError</code></td>
+<td><code>false</code></td>
+<td>为 <code>true</code> 时加载/启用/禁用过程中的异常会直接抛出，便于开发和测试</td>
+</tr>
+</tbody>
+</table></div>
+<p>示例：</p>
+<pre><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;scanClasspath&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;pluginDirectories&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;plugins&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;disabledPlugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;pcl:builtin&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;failOnError&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
+<p>禁用 <code>pcl:builtin</code> 会移除内置四个页面（启动/下载/设置/工具）、默认/详情标题栏与最小化/关闭按钮；除非你提供替代品，不要禁用它。</p>
+</div>
+<h3 id="92-插件自己的-json-配置config">9.2 插件自己的 JSON 配置（<code>Config</code>）</h3>
+<p>插件数据目录由 <code>context.dataDirectory</code> 给出（不会自动创建）。使用 <code>Config</code> 读写自己的 JSON 配置文件时，缺失的父目录和文件会自动创建，每次写入自动保存：</p>
+<pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">java.io.File</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.Config</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">DemoPlugin</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plugin</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onLoad</span><span class="p">(</span><span class="n">context</span><span class="p">:</span><span class="w"> </span><span class="n">PluginContext</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">(</span><span class="n">File</span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="na">dataDirectory</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;config.json&quot;</span><span class="p">))</span>
+
+<span class="w">        </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;feature&quot;</span><span class="o">][</span><span class="s">&quot;enabled&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;width&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1280</span>
+<span class="w">        </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;height&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">720</span>
+
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;feature&quot;</span><span class="o">][</span><span class="s">&quot;enabled&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toBoolean</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;width&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">defaultHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;missing&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">(</span><span class="m">720</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>要点：</p>
+<ul>
+<li><code>config[&quot;a&quot;][&quot;b&quot;] = ...</code> 嵌套赋值，缺失的中间对象 / 数组会自动创建；<code>node[index] = ...</code> 写入数组并自动补齐 <code>null</code>。</li>
+<li>类型化读取：<code>toInt</code> / <code>toLong</code> / <code>toFloat</code> / <code>toDouble</code> / <code>toBoolean</code> / <code>toStr</code>；缺失或类型不符时用 <code>toIntOrNull()</code> / <code>toInt(default)</code> 这类方法。</li>
+<li>写操作自动落盘（临时文件 + 原子替换）；<code>reload()</code> 重新读取，<code>save()</code> 手动保存。</li>
+<li>所有操作使用 Apache Log4j 的 <code>Core</code> Logger 记录日志；异常、持久化与完整 API 见 <a href="components/Config.html">Config</a>。</li>
+</ul>
+<h3 id="93-构建并运行">9.3 构建并运行</h3>
+<pre><code class="language-powershell"><span class="c"># 1. 构建插件 jar</span>
+<span class="p">.\</span><span class="n">gradlew</span><span class="p">.</span><span class="n">bat</span> <span class="p">:</span><span class="n">demoPlugin</span><span class="p">:</span><span class="n">jar</span>
+
+<span class="c"># 2. 复制到运行目录（desktopApp 的 run 任务工作目录是 desktopApp/）</span>
+<span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="n">desktopApp</span><span class="p">\</span><span class="n">plugins</span> <span class="p">|</span> <span class="nb">Out-Null</span>
+<span class="nb">Copy-Item</span> <span class="n">demoPlugin</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">libs</span><span class="p">\</span><span class="n">demoPlugin</span><span class="p">-*.</span><span class="n">jar</span> <span class="n">desktopApp</span><span class="p">\</span><span class="n">plugins</span><span class="p">\</span><span class="n">demo-plugin</span><span class="p">.</span><span class="n">jar</span>
+
+<span class="c"># 3. 运行应用</span>
+<span class="p">.\</span><span class="n">gradlew</span><span class="p">.</span><span class="n">bat</span> <span class="p">:</span><span class="n">desktopApp</span><span class="p">:</span><span class="n">run</span>
+</code></pre>
+<p>预期日志（节选，统一为 Log4j 格式 <code>@$name [$class.$functionName:$line $logLevel](yyyy-mm-dd HH:MM:SS'MS) $message</code>）：</p>
+<pre><code class="language-text">@Core [PluginLoader.load:142 INFO](2026-12-26 13:52:05&#39;214) loaded 1 jar(s): ...demo-plugin.jar
+@Core [PluginLoader.load:188 INFO](2026-12-26 13:52:05&#39;230) loaded 1 plugin class(es) from jar
+@Core [PluginLoader.load:410 INFO](2026-12-26 13:52:05&#39;480) loaded 2 plugins, pages=5 sidebars=5 titlebars=2 titlebarButtons=2
+@Core [PluginManager.load:59 INFO](2026-12-26 13:52:05&#39;214) enabled com.example:demo (Demo 插件 1.0.0) &lt;- com.example.demo.DemoPlugin
+</code></pre>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>加载器 / 管理器 / 配置读取属于宿主核心，<code>$name</code> 统一为 <code>Core</code>；插件自己打的日志用插件显示名作为 <code>$name</code>，例如 <code>@SimplePlugin [DemoPlugin.onLoad:12 INFO](2026-12-26 13:52:05'214) ...</code>。</p>
+</div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>运行时 <code>PluginLoader</code> 用同一个 <code>URLClassLoader</code> 加载 <code>pluginDirectories</code> 下的 jar（父加载器是应用类加载器），所以 jar 里的类通过普通的 <code>Class.forName</code> 就能拿到；应用退出或测试结束时 <code>LoadedPlugins.close()</code> 会先禁用全部插件，再关闭类加载器。</p>
+</div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>如果不想用 jar，也可以把 <code>com.example.demo</code> 加到 <code>scanPackages</code> 让类路径扫描发现它（需要插件在类路径上，比如运行测试时）；或者列入 <code>explicitPlugins</code>。</p>
+</div>
+<h2 id="10-常见问题排查">10. 常见问题排查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>排查/解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>页面/侧边栏完全没出现</td>
+<td>插件没加载、被 <code>disabledPlugins</code> 禁用、注解 <code>plugin</code> 写错</td>
+<td>看启动日志有没有 <code>@Core</code> 的 <code>enabled ...</code> 行与 <code>WARN</code>；确认 <code>plugin</code> 字段与 <code>@PclPlugin.id</code> 一致</td>
+</tr>
+<tr>
+<td>类找不到</td>
+<td>插件 jar 没放到 <code>pluginDirectories</code> 对应目录；或没在 <code>scanPackages</code>/<code>explicitPlugins</code> 中</td>
+<td>检查 <code>desktopApp/plugins/</code>；查看 <code>@Core</code> 日志里的 <code>loaded N jar(s)</code></td>
+</tr>
+<tr>
+<td>运行时 <code>NoClassDefFoundError: org/pcl_je/plugin/...</code></td>
+<td>插件把 <code>shared</code> 打包进了 jar，或运行环境缺少 <code>shared</code></td>
+<td>改成 <code>compileOnly(project(&quot;:shared&quot;))</code>；不要打包宿主类</td>
+</tr>
+<tr>
+<td>自定义标题栏没有 START / CENTER 按钮</td>
+<td>标题栏内容没调用对应分区的 <code>TitleBarButtonGroup</code></td>
+<td>在标题栏内容里渲染需要的按钮组；END 分区由宿主固定渲染，无需调用</td>
+</tr>
+<tr>
+<td>标题栏切换方向不对</td>
+<td>宿主当前版本统一为“新标题右侧进入、旧标题左侧退出”</td>
+<td>确认使用的是最新 <code>PclApp</code>；同一标题栏 ID 跨页面复用不会播放大动画</td>
+</tr>
+<tr>
+<td>标题栏 Tab 看不到子页面</td>
+<td>子页面 <code>topLevel = false</code></td>
+<td>正常：子页面用 <code>push</code> 打开；需要 Tab 就改回 <code>topLevel = true</code></td>
+</tr>
+<tr>
+<td>进入子页面后不能返回</td>
+<td>没有调用 <code>scope.back()</code> / 用了自定义标题栏但没放返回按钮</td>
+<td>用 <code>pcl:titlebar/detail</code>，或自己在标题栏调用 <code>scope.canGoBack</code> / <code>scope.back()</code></td>
+</tr>
+<tr>
+<td>两个侧边栏挤在一起</td>
+<td>同一页面挂了多个侧边栏，高度均分</td>
+<td>只保留需要的；或调整 <code>order</code></td>
+</tr>
+<tr>
+<td>修改代码后没生效</td>
+<td>没重新构建 jar 并复制到 <code>desktopApp/plugins/</code></td>
+<td>重新执行 <code>:demoPlugin:jar</code> 并覆盖 jar</td>
+</tr>
+<tr>
+<td>插件加载直接抛异常</td>
+<td><code>failOnError = true</code></td>
+<td>先设 <code>false</code> 看日志定位，再开启它便于 catch 问题</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li>每个注解的参数与示例：<a href="annotation/index.html">注解目录</a></li>
+<li>每个接口/类的详细说明：<a href="components/index.html">组件目录</a>（重点看 <a href="components/Navigation.html">Navigation</a>、<a href="components/Contributions.html">Contributions</a>、<a href="components/PclRegistries.html">PclRegistries</a>）</li>
+<li>项目结构、命名规则：<a href="../naming-conventions.html">命名规则</a></li>
+<li>贡献代码：<a href="../contributing.html">贡献指南</a></li>
+<li>插件配置与加载器：<a href="components/PluginConfigLoader.html">PluginConfigLoader</a> · <a href="components/PluginLoader.html">PluginLoader</a></li>
+<li>返回 <a href="index.html">插件文档引导</a> · <a href="../index.html">文档索引</a> · <a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/README.md">项目主页</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="index.html"><span class="dir">上一篇</span><span>插件文档引导</span></a><a class="next" href="annotation/index.html"><span class="dir">下一篇</span><span>注解目录</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/tutorial.md" target="_blank" rel="noopener">doc/plugin/tutorial.md</a></span>
+      <span><a href="../index.html">文档首页</a> · <a href="../../index.html">PCL-JE</a> · <a href="../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#0-工作原理速览">0. 工作原理速览</a></li><li class="lvl-2"><a href="#1-创建插件模块">1. 创建插件模块</a></li><li class="lvl-3"><a href="#11-settingsgradlekts">1.1 settings.gradle.kts</a></li><li class="lvl-3"><a href="#12-demopluginbuildgradlekts">1.2 demoPlugin/build.gradle.kts</a></li><li class="lvl-3"><a href="#13-目录结构">1.3 目录结构</a></li><li class="lvl-2"><a href="#2-入口pclplugin">2. 入口：@PclPlugin</a></li><li class="lvl-2"><a href="#3-自定义页面pclpage">3. 自定义页面：@PclPage</a></li><li class="lvl-3"><a href="#31-页面状态与-scopesession">3.1 页面状态与 scope.session</a></li><li class="lvl-2"><a href="#4-自定义侧边栏pclsidebar">4. 自定义侧边栏：@PclSidebar</a></li><li class="lvl-2"><a href="#5-标题栏按钮pcltitlebarbutton">5. 标题栏按钮：@PclTitleBarButton</a></li><li class="lvl-3"><a href="#51-继承-icontitlebarbuttoncontribution最常用">5.1 继承 IconTitleBarButtonContribution（最常用）</a></li><li class="lvl-3"><a href="#52-完全自定义外观">5.2 完全自定义外观</a></li><li class="lvl-2"><a href="#6-自定义标题栏pcltitlebar">6. 自定义标题栏：@PclTitleBar</a></li><li class="lvl-3"><a href="#61-页面--标题栏的典型组合">6.1 页面 × 标题栏的典型组合</a></li><li class="lvl-2"><a href="#7-子页面导航与详情标题栏">7. 子页面导航与详情标题栏</a></li><li class="lvl-2"><a href="#8-自定义窗口按钮进阶">8. 自定义窗口按钮（进阶）</a></li><li class="lvl-2"><a href="#9-配置与运行">9. 配置与运行</a></li><li class="lvl-3"><a href="#91-pluginsjson">9.1 plugins.json</a></li><li class="lvl-3"><a href="#92-插件自己的-json-配置config">9.2 插件自己的 JSON 配置（Config）</a></li><li class="lvl-3"><a href="#93-构建并运行">9.3 构建并运行</a></li><li class="lvl-2"><a href="#10-常见问题排查">10. 常见问题排查</a></li><li class="lvl-2"><a href="#下一步">下一步</a></li></ul>
+  </aside>
+</div>
+
+<script src="../assets/docs.js"></script>
+</body>
+</html>

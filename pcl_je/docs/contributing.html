@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>贡献指南 · PCL-JE 文档</title>
+<meta name="description" content="项目的核心目标是插件与界面解耦：宿主不认识任何具体页面，页面/侧边栏/标题栏/按钮都通过注解声明，经注册表交给宿主渲染。" />
+<meta property="og:title" content="贡献指南 · PCL-JE 文档" />
+<meta property="og:description" content="项目的核心目标是插件与界面解耦：宿主不认识任何具体页面，页面/侧边栏/标题栏/按钮都通过注解声明，经注册表交给宿主渲染。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/docs.css" />
+<link rel="stylesheet" href="assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="index.html">文档</a><span class="sep">/</span><span class="cur">贡献指南</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/contributing.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="contributing.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item active" href="contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="plugin/index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="plugin/tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="plugin/annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="plugin/annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="plugin/annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="plugin/annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="plugin/annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="plugin/annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="plugin/components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="plugin/components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="plugin/components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="plugin/components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="plugin/components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="plugin/components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="plugin/components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="plugin/components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="plugin/components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="plugin/components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="plugin/components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="plugin/components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="plugin/components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="plugin/components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="plugin/components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="贡献指南">贡献指南</h1>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>感谢你愿意改进 PCL Java Edition。本文说明开发环境、架构约束、分支与提交规范以及 PR 检查清单；开始写代码前，请先读 <a href="naming-conventions.html">命名规则</a> 以及 <a href="plugin/index.html">插件文档引导</a> 下的 <a href="plugin/annotation/index.html">注解目录</a> 与 <a href="plugin/components/index.html">组件目录</a>。</p>
+</div>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>本仓库不允许完全由 AI 生成的代码进入仓库<br />
+AI 仅允许辅助人类编码、生成doc，所有代码和doc都需要人类阅读</p>
+</div>
+<h2 id="1-开始之前">1. 开始之前</h2>
+<ul>
+<li>较大的改动（新增扩展点、调整加载流程、重构 UI 宿主）请先开 issue 描述使用场景与方案，避免方向不一致。</li>
+<li>修复小问题或补充文档可以直接提交 PR，但请在 PR 中说明原因与验证方式。</li>
+<li>一次提交/一个 PR 只做一件事；不要把格式化改动、重命名和功能改动混在一起。</li>
+<li>请先搜索已有 issue 与 PR，避免重复工作。</li>
+</ul>
+<h2 id="2-开发环境">2. 开发环境</h2>
+<ul>
+<li>JDK：当前开发环境使用 JDK 25（仓库自带 Gradle Wrapper 9.9.3，无需单独安装 Gradle）。</li>
+<li>依赖版本统一在 <a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/gradle/libs.versions.toml"><code>gradle/libs.versions.toml</code></a> 管理：Kotlin 2.5.0、Compose Multiplatform 1.13.0。</li>
+<li>常用命令（Windows 把 <code>./gradlew</code> 换成 <code>.\gradlew.bat</code>）：</li>
+</ul>
+<pre><code class="language-bash"><span class="c1"># 运行桌面端</span>
+./gradlew<span class="w"> </span>:desktopApp:run
+
+<span class="c1"># 热重载（需要 auto-reload 支持）</span>
+./gradlew<span class="w"> </span>:desktopApp:hotRun<span class="w"> </span>--auto
+
+<span class="c1"># 只编译共享模块</span>
+./gradlew<span class="w"> </span>:shared:compileKotlinJvm
+
+<span class="c1"># 运行全部 JVM 测试</span>
+./gradlew<span class="w"> </span>:shared:jvmTest
+
+<span class="c1"># 运行单个测试类</span>
+./gradlew<span class="w"> </span>:shared:jvmTest<span class="w"> </span>--tests<span class="w"> </span><span class="s2">&quot;org.pcl_je.plugin.loader.PluginLoaderTest&quot;</span>
+</code></pre>
+<div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
+<p>当前构建配置启用了 Skiko 依赖兼容性检查，构建日志中可能出现 <code>Skiko dependencies' versions are incompatible</code> 警告（来自 <code>sketch4</code> 的传递依赖），这是已知警告，不影响测试通过；除非你确实在升级依赖，否则不要把版本调整混进功能 PR。</p>
+</div>
+<h2 id="3-架构约束必须遵守">3. 架构约束（必须遵守）</h2>
+<p>项目的核心目标是<strong>插件与界面解耦</strong>：宿主不认识任何具体页面，页面/侧边栏/标题栏/按钮都通过注解声明，经注册表交给宿主渲染。</p>
+<pre><code class="language-text">shared/src/commonMain/kotlin/org/pcl_je/
+├─ plugin/                 插件核心：注解、贡献接口、描述符、注册表、生命周期（不做 UI 组合）
+├─ ui/plugin/host/         宿主：PclApp 只读 PclRegistries；默认标题栏渲染；图标按钮基类
+├─ ui/plugin/builtin/      内置插件：用注解把内置页面、侧边栏、标题栏、窗口按钮接入
+├─ ui/pages/               具体页面的 Composable（只被 builtin 引用）
+├─ ui/components/ theme/   通用组件、颜色与主题
+└─ launcherMc/             启动器：版本扫描、版本设置、启动入口、微软登录、Java 选择（直接用 JVM API）
+
+shared/src/jvmMain/kotlin/org/pcl_je/plugin/loader/    JVM 加载器：扫描、实例化、注册、配置读取
+</code></pre>
+<p>必须遵守的规则：</p>
+<ol>
+<li><strong>依赖方向</strong>：<code>org.pcl_je.plugin</code> 不依赖 <code>org.pcl_je.ui</code>；<code>ui.plugin.host</code> 只依赖 <code>plugin</code> 与通用 UI，<strong>不得 import <code>ui.pages</code> 或 <code>ui.plugin.builtin</code></strong>；<code>ui.plugin.builtin</code> 才可以引用具体页面实现。页面栈、路由与作用域属于 <code>org.pcl_je.plugin</code> 的 <code>Navigation.kt</code>，宿主只负责调用 <code>PageNavigator</code>。</li>
+<li><strong>宿主不写特判</strong>：不要在 <code>PclApp</code>、<code>DefaultTitleBar</code> 中按页面 ID / 插件 ID 写 <code>if/when</code> 分支；需要新能力就扩展注册表、描述符或作用域。</li>
+<li><strong>用注解声明贡献点</strong>：新增或修改内置内容时，优先在实现类上加 <code>@PclPage</code> / <code>@PclSidebar</code> / <code>@PclTitleBar</code> / <code>@PclTitleBarButton</code>，让加载器统一注册；不要把贡献点硬编码进宿主。</li>
+<li><strong>加载后只读</strong>：<code>PluginLoader</code> 在 <code>loadAll()</code> 之后会冻结注册表，运行期不能再注册贡献点；动态行为（计数、刷新、下载状态等）应放在插件自己的 Compose state 或状态对象中。</li>
+<li><strong>加载逻辑可配置</strong>：新的加载行为优先做成 <code>PluginLoadConfig</code> 字段，并在 <code>PluginConfigLoader</code> 中支持同名 JSON 字段；不要在加载器里写死路径或开关。</li>
+<li><strong>外部插件只依赖 API</strong>：插件代码应依赖 <code>org.pcl_je.plugin.*</code> 与 <code>org.pcl_je.ui.plugin.host.*</code>；<code>ui.components</code> / <code>ui.theme</code> 属于宿主内部实现，可能随 UI 调整，外部插件应自行实现界面样式。</li>
+<li><strong>API 变更保持同步</strong>：修改注解参数、接口、描述符或配置字段时，同步更新 README、<code>doc/plugin/annotation/</code> 与 <code>doc/plugin/components/</code> 下的对应文档、相关教程与测试。删除或重命名公开 API 前请先确认仓库内所有引用。</li>
+</ol>
+<h2 id="4-分支与提交">4. 分支与提交</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>规则</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分支</td>
+<td><code>&lt;类型&gt;/&lt;简短英文描述&gt;</code>，小写 kebab-case</td>
+<td><code>feat/plugin-config-dir</code>、<code>fix/sidebar-width</code>、<code>docs/naming-guide</code></td>
+</tr>
+<tr>
+<td>提交信息</td>
+<td>Conventional Commits：<code>&lt;type&gt;(&lt;scope&gt;): &lt;说明&gt;</code></td>
+<td><code>feat(plugin): 支持插件数据目录配置</code></td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>feat</code> / <code>fix</code> / <code>docs</code> / <code>refactor</code> / <code>test</code> / <code>perf</code> / <code>style</code> / <code>chore</code></td>
+<td><code>docs: 新增插件教程与文档目录</code></td>
+</tr>
+<tr>
+<td>scope</td>
+<td>可选，建议用模块或领域：<code>plugin</code>、<code>loader</code>、<code>ui</code>、<code>doc</code>、<code>build</code></td>
+<td><code>fix(loader): 关闭外部 jar 类加载器释放文件句柄</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>提交说明用「做了什么」，不要只写「fix bug」。破坏性变更在提交信息正文里以 <code>BREAKING CHANGE:</code> 开头说明影响范围。</p>
+</div>
+<h2 id="5-提交前检查清单">5. 提交前检查清单</h2>
+<ul>
+<li class="task-item"><input type="checkbox" disabled> <code>./gradlew :shared:jvmTest</code> 全部通过（Windows 用 <code>.\gradlew.bat</code>）。</li>
+<li class="task-item"><input type="checkbox" disabled> 涉及界面显示或交互的改动，已运行 <code>:desktopApp:run</code> 人工确认（建议附截图或录屏到 PR）。</li>
+<li class="task-item"><input type="checkbox" disabled> 新增/修改的贡献点 ID 符合 <a href="naming-conventions.html">命名规则</a>，第三方贡献点填写了 <code>plugin = &quot;...&quot;</code>。</li>
+<li class="task-item"><input type="checkbox" disabled> 没有在宿主（<code>ui/plugin/host/</code>）中引入对页面或内置插件的依赖，也没有按 ID 写死分支。</li>
+<li class="task-item"><input type="checkbox" disabled> 新增/修改注解、接口、配置字段时，已同步更新 <code>README.md</code>、<code>doc/plugin/annotation/</code>（新注解需新增同名 <code>.md</code> 并登记到该目录 <code>README.md</code>）与 <code>doc/plugin/components/</code> 下的对应文档。</li>
+<li class="task-item"><input type="checkbox" disabled> 没有留下调试输出、临时文件、注释掉的代码；格式化只改动了本次相关代码。</li>
+<li class="task-item"><input type="checkbox" disabled> 新行为有测试覆盖（加载器/配置相关改动至少补一个断言）。</li>
+</ul>
+<h2 id="6-新增一个扩展点的流程">6. 新增一个扩展点的流程</h2>
+<p>如果现有扩展点（页面、侧边栏、标题栏、标题栏按钮）无法满足需求，按以下顺序新增，并保持「注解 + 接口 + 描述符 + 注册表 + 宿主 + 内置示例」的闭环：</p>
+<ol>
+<li><strong>接口与描述符</strong>（<code>plugin/Contributions.kt</code>、<code>plugin/Descriptors.kt</code>）：
+<ul>
+<li>定义 <code>XxxContribution</code> 接口，需要宿主上下文时定义 <code>XxxScope</code>，不要把 UI 类型泄漏进核心模型；</li>
+<li>定义 <code>XxxDescriptor : ContributionDescriptor</code>，<code>id</code> 与 <code>order</code> 来自接口约定，内容以可调用的 lambda 或接口实例保存。</li>
+</ul>
+</li>
+<li><strong>注册表</strong>（<code>plugin/PclRegistries.kt</code>）：新增一个 <code>ContributionRegistry&lt;XxxDescriptor&gt;</code> 字段，如需按页面/标题栏关联则加查询方法（参考 <code>sidebarsForPage</code>、<code>titleBarButtonsFor</code>）。</li>
+<li><strong>注解</strong>（<code>plugin/PclAnnotations.kt</code>）：新增 <code>@PclXxx</code>，参数风格与现有注解一致（<code>id</code>、<code>order</code>、<code>enabled</code>、<code>plugin</code>，可选的默认 ID 生成规则写进 KDoc）。</li>
+<li><strong>加载器</strong>（<code>jvmMain/.../PluginLoader.kt</code>）：在 <code>registerContributions</code> 中识别注解，执行统一的启用/归属检查 <code>pluginAllowed</code>，实例化后注册到对应注册表；注意空 ID 的默认规则（参考 sidebar / titlebar 的 <code>ifBlank</code>）。</li>
+<li><strong>宿主渲染</strong>：由 <code>PclApp</code> 或新建的宿主文件从注册表读取并渲染，不 import 任何具体实现；需要窗口能力时扩展 <code>WindowController</code> 或作用域。</li>
+<li><strong>内置示例</strong>：在 <code>ui/plugin/builtin/</code> 新增一个带注解的示例类，ID 放进对应的 <code>Builtin*Ids</code> 常量对象，保持「内置 = 核心贡献（<code>plugin</code> 留空）」的约定。</li>
+<li><strong>测试与文档</strong>：在 <code>shared/src/jvmTest</code> 的 fixture 包中添加带注解的测试类，在 <code>PluginLoaderTest</code> 中断言注册成功、冲突与禁用行为；同步更新 README、<a href="plugin/annotation/index.html">注解目录</a> / <a href="plugin/components/index.html">组件目录</a> 下的对应文档，以及 <a href="naming-conventions.html">命名规则</a> 中的种类表与 ID 规则。</li>
+</ol>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>不要把 <code>@Composable</code> 直接作为注解目标加在函数上：Compose 编译器会为 Composable 函数生成额外的合成参数，运行期反射无法稳定调用。本项目的统一做法是「注解类 + 实现接口 + 无参构造」。</p>
+</div>
+<h2 id="7-新增或修改内置页面">7. 新增或修改内置页面</h2>
+<ol>
+<li>在 <code>ui/pages/</code> 实现页面和（可选的）侧边栏 Composable，不涉及注册逻辑。</li>
+<li>在 <code>ui/plugin/builtin/BuiltinPages.kt</code> 添加 <code>@PclPage</code> 贡献类（需要侧边栏时再添加 <code>@PclSidebar</code> 贡献类），并把 ID 常量放进 <code>BuiltinPageIds</code> / <code>BuiltinSidebarIds</code>。</li>
+<li>需要的参数（<code>title</code>、<code>order</code>、<code>sidebarWidthDp</code>、<code>isDefault</code>）在注解里声明；页面切换动画、侧边栏宽度动画由宿主统一处理。</li>
+<li><strong>不要</strong>修改 <code>PclApp.kt</code> 来「注册」这个页面：只要注解被加载器扫描到，它就会自动出现在默认标题栏的导航中。如果页面是子页面性质，把 <code>topLevel</code> 设为 <code>false</code> 并给它指定 <code>titleBarId</code>（如 <code>pcl:titlebar/detail</code>），再从其他页面用 <code>scope.push(...)</code> 打开；导航模型与示例见 <a href="plugin/components/Navigation.html">Navigation</a>。</li>
+<li>运行应用确认页面显示与侧边栏宽度动画正常，必要时在 <code>PluginLoaderTest</code> 中补充断言。</li>
+</ol>
+<h2 id="8-测试">8. 测试</h2>
+<ul>
+<li>测试位于 <code>shared/src/jvmTest/kotlin/</code>，主要覆盖插件加载器（<code>org.pcl_je.plugin.loader</code>）与配置解析；测试类命名为 <code>&lt;被测类型&gt;Test</code>，测试方法描述行为。</li>
+<li>跨插件的测试 fixture 放在 <code>pcltest.fixture</code> 包，<strong>不要</strong>让 fixture 被应用的 classpath 扫描误加载（测试中通过 <code>scanPackages = emptyList()</code> 或隔离类加载器控制）。</li>
+<li>测试应离线、可重复运行；涉及文件系统的测试使用临时目录并在结束时清理，外部 jar 测试要验证 <code>LoadedPlugins.close()</code> 后文件句柄已释放。</li>
+<li>运行全部测试：<code>./gradlew :shared:jvmTest</code>；定位单个测试类使用 <code>--tests</code>。</li>
+</ul>
+<h2 id="9-文档贡献">9. 文档贡献</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>改动内容</th>
+<th>应更新的文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新功能、用户可见行为</td>
+<td><code>README.md</code> 的「当前功能」与相关章节</td>
+</tr>
+<tr>
+<td>新增/修改插件 API、配置字段、加载流程</td>
+<td><code>README.md</code>、<a href="plugin/components/index.html">组件目录</a> 下的对应文档</td>
+</tr>
+<tr>
+<td>新增/修改启动器 API、版本设置字段、启动流程、微软登录</td>
+<td><code>README.md</code>、<a href="launcher/index.html">启动器文档引导</a> 下的对应文档（<code>Versions.md</code> / <code>Launcher.md</code> / <code>MicrosoftAuth.md</code>）</td>
+</tr>
+<tr>
+<td>新注解 / 注解参数变更</td>
+<td>在 <code>doc/plugin/annotation/</code> 下新增同名 <code>.md</code>（或更新已有文档）并登记到 <a href="plugin/annotation/index.html">注解目录</a></td>
+</tr>
+<tr>
+<td>新扩展点、新 ID 种类</td>
+<td><a href="naming-conventions.html">命名规则</a>、<a href="plugin/components/index.html">组件目录</a> 与 <a href="plugin/annotation/index.html">注解目录</a></td>
+</tr>
+<tr>
+<td>新教程、完整示例</td>
+<td><a href="plugin/tutorial.html">插件教程</a> 或 <code>doc/</code> 下新文件，并登记到 <a href="index.html">doc/README.md</a> 与 <a href="plugin/index.html">插件文档引导</a></td>
+</tr>
+<tr>
+<td>贡献流程变化</td>
+<td>本文件</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>文档使用 GitHub Flavored Markdown；使用 <code>&gt; [!NOTE]</code>、<code>&gt; [!TIP]</code>、<code>&gt; [!IMPORTANT]</code>、<code>&gt; [!WARNING]</code> 放置提醒，不要用普通引用冒充提示。</li>
+<li>文档之间使用相对链接；新增文档请在 <a href="index.html">文档索引</a> 中登记。</li>
+<li>代码块注明语言（<code>kotlin</code>、<code>json</code>、<code>bash</code>、<code>text</code> 等），命令在 Windows 与 macOS/Linux 下都给出可用写法。</li>
+</ul>
+<h2 id="10-报告问题与提出建议">10. 报告问题与提出建议</h2>
+<p><strong>Bug 报告</strong>请尽量包含：</p>
+<ul>
+<li>操作系统与 JDK 版本、启动命令；</li>
+<li>期望行为与实际行为；</li>
+<li>可复现步骤（例如放入了哪个插件 jar、<code>plugins.json</code> 的内容，<strong>去掉私人路径与敏感信息</strong>）；</li>
+<li>启动日志中由 Log4j 输出的片段（格式 <code>@$name [$class.$functionName:$line $logLevel](yyyy-mm-dd HH:MM:SS'MS) $message</code>，宿主核心的 <code>$name</code> 为 <code>Core</code>，插件为插件显示名）。</li>
+</ul>
+<p><strong>功能建议</strong>请说明使用场景、现有扩展点为何不满足，以及期望的配置或 API 形态；愿意提交 PR 的话也请注明。</p>
+<div class="doc-alert doc-alert-caution" role="note"><p class="doc-alert-title">Caution</p>
+<p>提交日志与配置前请自行检查是否包含本机用户名、绝对路径、密钥或无关的第三方插件信息。</p>
+</div>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="naming-conventions.html"><span class="dir">上一篇</span><span>命名规则</span></a><a class="next" href="launcher/index.html"><span class="dir">下一篇</span><span>启动器文档引导</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/contributing.md" target="_blank" rel="noopener">doc/contributing.md</a></span>
+      <span><a href="index.html">文档首页</a> · <a href="../index.html">PCL-JE</a> · <a href="../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#1-开始之前">1. 开始之前</a></li><li class="lvl-2"><a href="#2-开发环境">2. 开发环境</a></li><li class="lvl-2"><a href="#3-架构约束必须遵守">3. 架构约束（必须遵守）</a></li><li class="lvl-2"><a href="#4-分支与提交">4. 分支与提交</a></li><li class="lvl-2"><a href="#5-提交前检查清单">5. 提交前检查清单</a></li><li class="lvl-2"><a href="#6-新增一个扩展点的流程">6. 新增一个扩展点的流程</a></li><li class="lvl-2"><a href="#7-新增或修改内置页面">7. 新增或修改内置页面</a></li><li class="lvl-2"><a href="#8-测试">8. 测试</a></li><li class="lvl-2"><a href="#9-文档贡献">9. 文档贡献</a></li><li class="lvl-2"><a href="#10-报告问题与提出建议">10. 报告问题与提出建议</a></li></ul>
+  </aside>
+</div>
+
+<script src="assets/docs.js"></script>
+</body>
+</html>

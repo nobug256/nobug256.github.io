@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Config、ConfigNode 与 JSON 工具 · PCL-JE 文档</title>
+<meta name="description" content="org.pclje.plugin 中的通用 JSON 配置 API：把 JSON 配置文件映射为 Gson JsonObject，通过 config[&quot;a&quot;][&quot;b&quot;] 读写嵌套配置，类型化读取数值 / 布尔 / 字符串，写操作自动持久化，并使用 Apache Log4j 记录操作日志。" />
+<meta property="og:title" content="Config、ConfigNode 与 JSON 工具 · PCL-JE 文档" />
+<meta property="og:description" content="org.pclje.plugin 中的通用 JSON 配置 API：把 JSON 配置文件映射为 Gson JsonObject，通过 config[&quot;a&quot;][&quot;b&quot;] 读写嵌套配置，类型化读取数值 / 布尔 / 字符串，写操作自动持久化，并使用 Apache Log4j 记录操作日志。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 组件</span><span class="sep">/</span><span class="cur">Config、ConfigNode 与 JSON 工具</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/components/Config.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="Config.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item active" href="Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="configconfignode-与-json-工具"><code>Config</code>、<code>ConfigNode</code> 与 JSON 工具</h1>
+<p><code>org.pcl_je.plugin</code> 中的通用 JSON 配置 API：把 JSON 配置文件映射为 Gson <code>JsonObject</code>，通过 <code>config[&quot;a&quot;][&quot;b&quot;]</code> 读写嵌套配置，类型化读取数值 / 布尔 / 字符串，写操作自动持久化，并使用 Apache Log4j 记录操作日志。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/plugin/Config.kt"><code>Config.kt</code></a></li>
+<li>日志规范：<a href="Log4jAndErrors.html#log4j-%E6%97%A5%E5%BF%97%E8%A7%84%E8%8C%83">Log4jAndErrors</a></li>
+<li>返回 <a href="index.html">组件目录</a> · <a href="../index.html">插件文档引导</a></li>
+</ul>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a></li>
+<li><a href="#json-%E6%9E%84%E9%80%A0%E4%B8%8E%E8%BD%AC%E6%8D%A2%E8%BE%85%E5%8A%A9">JSON 构造与转换辅助</a></li>
+<li><a href="#config"><code>Config</code></a></li>
+<li><a href="#confignode"><code>ConfigNode</code></a></li>
+<li><a href="#%E8%B7%AF%E5%BE%84%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99">路径与自动创建规则</a></li>
+<li><a href="#%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%E4%B8%8E%E9%BB%98%E8%AE%A4%E5%80%BC">类型转换与默认值</a></li>
+<li><a href="#%E5%BC%82%E5%B8%B8">异常</a></li>
+<li><a href="#%E6%8C%81%E4%B9%85%E5%8C%96%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8">持久化与线程安全</a></li>
+<li><a href="#%E6%97%A5%E5%BF%97">日志</a></li>
+<li><a href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98">常见问题</a></li>
+</ol>
+<hr />
+<h2 id="快速开始">快速开始</h2>
+<pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.Config</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.plugin.json</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">(</span><span class="s">&quot;config.json&quot;</span><span class="p">)</span>
+
+<span class="c1">// 嵌套赋值：缺失的中间对象会自动创建</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;width&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1280</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;height&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">720</span>
+
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">(</span>
+<span class="w">    </span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;b&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2.1f</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;c&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2.55</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;d&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">&quot;str&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">&quot;e&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">12355346745L</span>
+<span class="p">)</span>
+
+<span class="c1">// 类型化读取</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;width&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="w">        </span><span class="c1">// 1280</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">][</span><span class="s">&quot;a&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="w">            </span><span class="c1">// 1</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toFloat</span><span class="w">          </span><span class="c1">// 2.1f</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">][</span><span class="s">&quot;c&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toDouble</span><span class="w">         </span><span class="c1">// 2.55</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">][</span><span class="s">&quot;d&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toStr</span><span class="w">            </span><span class="c1">// &quot;str&quot;</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">][</span><span class="s">&quot;e&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toLong</span><span class="w">           </span><span class="c1">// 12355346745L</span>
+
+<span class="c1">// 2.1f 是小数，不能直接转 Int：使用默认值或 toFloat / toDouble</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">fallback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w">  </span><span class="c1">// 0</span>
+<span class="c1">// config[&quot;test&quot;][&quot;a1&quot;][&quot;b&quot;].toInt                 // 抛 TypeError</span>
+
+<span class="c1">// 读取 / 替换整个根对象</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="na">toJsonObject</span><span class="p">()</span>
+<span class="n">config</span><span class="p">.</span><span class="na">set</span><span class="p">(</span><span class="n">json</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;b&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">2.4</span><span class="p">))</span>
+</code></pre>
+<p>文件默认以 UTF-8 读写；<code>config[&quot;...&quot;][&quot;...&quot;] = ...</code> 这类写操作会在修改后自动保存回文件。</p>
+<hr />
+<h2 id="json-构造与转换辅助">JSON 构造与转换辅助</h2>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">json</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Any?</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">JsonObject</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">json</span><span class="p">(</span><span class="k">vararg</span><span class="w"> </span><span class="n">entries</span><span class="p">:</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">Any?</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="n">JsonObject</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toJson</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">Any?</span><span class="p">):</span><span class="w"> </span><span class="n">JsonElement</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">fileToJsonObject</span><span class="p">(</span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">):</span><span class="w"> </span><span class="n">JsonObject</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>json(&quot;a&quot; to 1, ...)</code></td>
+<td>用键值对构造 <code>JsonObject</code>，值会经 <code>toJson</code> 转换；<code>json(&quot;a&quot; to 1)</code> 与 <code>json(Pair(&quot;a&quot;, 1))</code> 均可</td>
+</tr>
+<tr>
+<td><code>toJson(value)</code></td>
+<td>把 Kotlin 值转换为 <code>JsonElement</code>，用于赋值、<code>json()</code> 与嵌套配置</td>
+</tr>
+<tr>
+<td><code>fileToJsonObject(file)</code></td>
+<td>读取文件并解析为根 <code>JsonObject</code>；文件内容不是对象时抛 <code>IllegalArgumentException</code>，并记录 <code>WARN</code> 日志</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>toJson(value)</code> 支持的输入：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>输入类型</th>
+<th>转换结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>null</code></td>
+<td><code>JsonNull</code></td>
+</tr>
+<tr>
+<td><code>JsonElement</code></td>
+<td>原样返回（<code>JsonObject</code> / <code>JsonArray</code> / <code>JsonPrimitive</code>）</td>
+</tr>
+<tr>
+<td><code>Boolean</code> / <code>Number</code> / <code>String</code> / <code>Char</code></td>
+<td>对应 <code>JsonPrimitive</code></td>
+</tr>
+<tr>
+<td><code>Map&lt;*, *&gt;</code></td>
+<td><code>JsonObject</code>（键用 <code>toString()</code>）</td>
+</tr>
+<tr>
+<td><code>Collection&lt;*&gt;</code> / <code>Array&lt;*&gt;</code></td>
+<td><code>JsonArray</code>（递归转换元素）</td>
+</tr>
+<tr>
+<td><code>Function0&lt;*&gt;</code></td>
+<td>先调用再转换返回值</td>
+</tr>
+<tr>
+<td><code>ConfigNode</code></td>
+<td>当前节点的 JSON 值副本（节点不存在时抛 <code>ConfigException</code>）</td>
+</tr>
+<tr>
+<td>其他 POJO / Bean</td>
+<td>交给 Gson 的 <code>toJsonTree</code> 兜底</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="config"><code>Config</code></h2>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">Config</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">configFile</span><span class="p">:</span><span class="w"> </span><span class="n">Path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">constructor</span><span class="p">(</span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">this</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">file</span><span class="p">))</span>
+<span class="w">    </span><span class="k">constructor</span><span class="p">(</span><span class="n">file</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">this</span><span class="p">(</span><span class="n">file</span><span class="p">.</span><span class="na">toPath</span><span class="p">())</span>
+<span class="p">}</span>
+</code></pre>
+<p>三个构造入口等价：<code>Config(Path(&quot;config.json&quot;))</code>、<code>Config(&quot;config.json&quot;)</code>、<code>Config(File(&quot;config.json&quot;))</code>。<code>configFile</code> 是公开只读属性。</p>
+<h3 id="初始化行为">初始化行为</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configFile</code> 是已存在的目录</td>
+<td>记录 <code>ERROR</code> 并抛 <code>IllegalArgumentException</code>（消息 <code>... 为文件夹</code>）</td>
+</tr>
+<tr>
+<td>父目录不存在</td>
+<td>自动 <code>createDirectories()</code></td>
+</tr>
+<tr>
+<td>文件不存在</td>
+<td>创建空文件并写入 <code>{}</code>；记录 <code>INFO</code> 日志 <code>config created: ...</code></td>
+</tr>
+<tr>
+<td>文件存在且为空 / 只有空白</td>
+<td>视为空对象 <code>{}</code>；记录 <code>DEBUG</code> 日志</td>
+</tr>
+<tr>
+<td>文件存在且是合法对象</td>
+<td>读取为根对象；记录 <code>INFO</code> 日志 <code>config loaded: ... (N root keys)</code></td>
+</tr>
+<tr>
+<td>文件开头带 UTF-8 BOM</td>
+<td>读取时自动去掉 BOM</td>
+</tr>
+<tr>
+<td>JSON 语法错误 / 根不是对象</td>
+<td>记录 <code>ERROR</code> 并抛 <code>ConfigException</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="成员一览">成员一览</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toJsonObject(): JsonObject</code></td>
+<td>返回根对象的深拷贝；外部修改副本不会影响内部状态</td>
+</tr>
+<tr>
+<td><code>keys: Set&lt;String&gt;</code></td>
+<td>根对象的所有键</td>
+</tr>
+<tr>
+<td><code>size: Int</code></td>
+<td>根对象的键数量</td>
+</tr>
+<tr>
+<td><code>contains(key)</code> / <code>key in config</code></td>
+<td>根对象是否包含该键</td>
+</tr>
+<tr>
+<td><code>get(key: String): ConfigNode</code></td>
+<td>取得对象节点，用于嵌套访问和赋值</td>
+</tr>
+<tr>
+<td><code>set(key, value)</code> / <code>config[key] = value</code></td>
+<td>设置根对象下的键并自动保存；缺失的中间对象/数组会创建</td>
+</tr>
+<tr>
+<td><code>replaceRoot(value)</code></td>
+<td>用参数替换整个根对象，值必须是 JSON 对象（<code>JsonObject</code> / <code>Map</code> 等），否则抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>set(value)</code></td>
+<td><code>replaceRoot(value)</code> 的别名，支持 <code>config.set(json(...))</code></td>
+</tr>
+<tr>
+<td><code>remove(key): Boolean</code></td>
+<td>删除根对象的一个键；成功返回 <code>true</code> 并保存</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空根对象并保存</td>
+</tr>
+<tr>
+<td><code>reload()</code></td>
+<td>丢弃内存修改，重新从磁盘读取；文件不存在时重建为空对象</td>
+</tr>
+<tr>
+<td><code>save()</code></td>
+<td>将当前内存中的根对象写回文件</td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td>返回根对象的紧凑 JSON 字符串</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>Config</code> 没有 <code>var</code> 形式的根属性，<code>config = json(...)</code> 不会通过编译；请使用 <code>config.set(json(...))</code> 或 <code>config.replaceRoot(...)</code>。</p>
+</div>
+<h3 id="示例读写根对象与批量查询">示例：读写根对象与批量查询</h3>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">(</span><span class="s">&quot;data/config.json&quot;</span><span class="p">)</span>
+
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;theme&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;dark&quot;</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;width&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1280</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;height&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">720</span><span class="p">)</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;servers&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">&quot;alpha&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;beta&quot;</span><span class="p">)</span>
+
+<span class="n">check</span><span class="p">(</span><span class="s">&quot;theme&quot;</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="n">check</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="na">size</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="n">check</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="na">keys</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">setOf</span><span class="p">(</span><span class="s">&quot;theme&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;window&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;servers&quot;</span><span class="p">))</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">snapshot</span><span class="p">:</span><span class="w"> </span><span class="n">JsonObject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="na">toJsonObject</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">theme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;theme&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toStr</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;window&quot;</span><span class="o">][</span><span class="s">&quot;width&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">secondServer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="o">[</span><span class="s">&quot;servers&quot;</span><span class="o">][</span><span class="m">1</span><span class="o">]</span><span class="p">.</span><span class="na">toStr</span><span class="w"> </span><span class="c1">// &quot;beta&quot;</span>
+
+<span class="n">config</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="s">&quot;theme&quot;</span><span class="p">)</span>
+<span class="n">config</span><span class="p">.</span><span class="na">clear</span><span class="p">()</span>
+</code></pre>
+<hr />
+<h2 id="confignode"><code>ConfigNode</code></h2>
+<p><code>config[&quot;a&quot;][&quot;b&quot;]</code> 返回 <code>ConfigNode</code>，表示配置文件中的一个路径节点。节点本身是轻量的「路径引用」，实际数据始终从 <code>Config</code> 的根对象解析，因此重新 <code>reload()</code> 后已有节点仍指向同一路径。</p>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">ConfigNode</span><span class="w"> </span><span class="n">internal</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="p">:</span><span class="w"> </span><span class="n">Config</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">internal</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">path</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">ConfigPathSegment</span><span class="o">&gt;</span>
+<span class="p">)</span>
+</code></pre>
+<h3 id="访问与赋值">访问与赋值</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node[key: String]</code></td>
+<td>返回子对象键节点（未写入时也可以继续向下索引）</td>
+</tr>
+<tr>
+<td><code>node[index: Int]</code></td>
+<td>返回数组下标节点</td>
+</tr>
+<tr>
+<td><code>node[key] = value</code></td>
+<td>写入子键，自动创建缺失的中间对象/数组，修改后保存</td>
+</tr>
+<tr>
+<td><code>node[index] = value</code></td>
+<td>写入数组元素；下标大于当前长度时补 <code>null</code>，下标为负抛 <code>ConfigException</code></td>
+</tr>
+<tr>
+<td><code>key in node</code> / <code>node.contains(key)</code></td>
+<td>当前节点（对象）是否包含该键</td>
+</tr>
+<tr>
+<td><code>index in node</code> / <code>node.contains(index)</code></td>
+<td>当前节点（数组）是否包含该下标</td>
+</tr>
+<tr>
+<td><code>node.remove(key): Boolean</code></td>
+<td>删除对象键，成功返回 <code>true</code> 并保存</td>
+</tr>
+<tr>
+<td><code>node.remove(index): Boolean</code></td>
+<td>删除数组元素，后续元素前移，成功返回 <code>true</code> 并保存</td>
+</tr>
+<tr>
+<td><code>node.clear(): Boolean</code></td>
+<td>清空当前对象 / 数组；有变化返回 <code>true</code> 并保存；非容器抛 <code>TypeError</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="状态与-json-互操作">状态与 JSON 互操作</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exists: Boolean</code></td>
+<td>路径是否存在（<code>JsonNull</code> 也算存在）</td>
+</tr>
+<tr>
+<td><code>isNull: Boolean</code></td>
+<td>路径存在且值为 JSON <code>null</code></td>
+</tr>
+<tr>
+<td><code>isObject</code> / <code>isArray</code> / <code>isPrimitive</code></td>
+<td>当前节点值是否为对应 JSON 类型</td>
+</tr>
+<tr>
+<td><code>keys: Set&lt;String&gt;</code></td>
+<td>当前节点为对象时的键集合；非对象抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>size: Int</code></td>
+<td>对象键数 / 数组长度；缺失、<code>null</code> 视为 0；基本类型抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toJsonElement(): JsonElement?</code></td>
+<td>当前节点的 JSON 元素深拷贝；缺失或路径中途类型不匹配返回 <code>null</code></td>
+</tr>
+<tr>
+<td><code>requireJsonElement(): JsonElement</code></td>
+<td>同上，但缺失时抛 <code>ConfigException</code></td>
+</tr>
+<tr>
+<td><code>toJsonObject(): JsonObject</code></td>
+<td>当前节点必须是对象，否则抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toJsonArray(): JsonArray</code></td>
+<td>当前节点必须是数组，否则抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toString()</code></td>
+<td>当前节点的 JSON 字符串；缺失时为 <code>&quot;null&quot;</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p><code>toJsonElement()</code> / <code>toJsonObject()</code> / <code>toJsonArray()</code> 返回的都是副本，修改返回值不会写回配置文件；要写入请通过 <code>node[...] = ...</code>。</p>
+</div>
+<h3 id="类型化读取">类型化读取</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>属性</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>toInt: Int</code></td>
+<td>读取整数；必须是整数值且在 <code>Int</code> 范围内，否则抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toLong: Long</code></td>
+<td>读取长整数；必须是整数值且在 <code>Long</code> 范围内，否则抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toFloat: Float</code></td>
+<td>读取有限数值；超出 <code>Float</code> 范围抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toDouble: Double</code></td>
+<td>读取有限数值；<code>Infinity</code> / <code>NaN</code> 等抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toBoolean: Boolean</code></td>
+<td>读取 JSON 布尔值，或字符串 <code>&quot;true&quot;</code> / <code>&quot;false&quot;</code>（忽略大小写和首尾空白），否则抛 <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>toStr: String</code></td>
+<td>读取基本类型的字符串形式（数字 / 布尔也可），对象 / 数组 / <code>null</code> 抛 <code>TypeError</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>每个类型都有对应的空安全 / 默认值方法：</p>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">toIntOrNull</span><span class="p">():</span><span class="w"> </span><span class="kt">Int?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toInt</span><span class="p">(</span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">):</span><span class="w"> </span><span class="kt">Int</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toLongOrNull</span><span class="p">():</span><span class="w"> </span><span class="kt">Long?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toLong</span><span class="p">(</span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="p">):</span><span class="w"> </span><span class="kt">Long</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toDoubleOrNull</span><span class="p">():</span><span class="w"> </span><span class="kt">Double?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toDouble</span><span class="p">(</span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="p">):</span><span class="w"> </span><span class="kt">Double</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toFloatOrNull</span><span class="p">():</span><span class="w"> </span><span class="kt">Float?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toFloat</span><span class="p">(</span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">Float</span><span class="p">):</span><span class="w"> </span><span class="kt">Float</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toBooleanOrNull</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toBoolean</span><span class="p">(</span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toStrOrNull</span><span class="p">():</span><span class="w"> </span><span class="kt">String?</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">toStr</span><span class="p">(</span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span>
+</code></pre>
+<ul>
+<li><code>xxxOrNull()</code>：配置项缺失或类型不匹配时返回 <code>null</code>，不抛异常。</li>
+<li><code>xxx(default)</code>：在 <code>xxxOrNull()</code> 为 <code>null</code> 时返回默认值。</li>
+<li>直接读取 <code>toInt</code> 等属性时：配置项缺失抛 <code>ConfigException</code>，值存在但类型不匹配抛 <code>TypeError</code>。</li>
+</ul>
+<hr />
+<h2 id="路径与自动创建规则">路径与自动创建规则</h2>
+<p>写入时（<code>config[&quot;a&quot;][&quot;b&quot;] = ...</code> / <code>node[...] = ...</code>）会自动创建缺失的中间容器，容器类型由路径的下一段决定：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>路径下一段</th>
+<th>创建的容器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Key</code>（<code>node[&quot;name&quot;]</code>）</td>
+<td><code>JsonObject</code></td>
+</tr>
+<tr>
+<td><code>Index</code>（<code>node[0]</code>）</td>
+<td><code>JsonArray</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>示例：</p>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Config</span><span class="p">(</span><span class="s">&quot;config.json&quot;</span><span class="p">)</span>
+
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;a1&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">(</span><span class="s">&quot;a&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="c1">// 自动创建 {&quot;test&quot;: {&quot;a1&quot;: {&quot;a&quot;: 1}}}</span>
+
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;list&quot;</span><span class="o">][</span><span class="m">2</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;c&quot;</span>
+<span class="c1">// 自动创建 {&quot;list&quot;: [null, null, &quot;c&quot;]}</span>
+
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;matrix&quot;</span><span class="o">][</span><span class="m">1</span><span class="o">][</span><span class="m">0</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">9</span>
+<span class="c1">// 自动创建 {&quot;matrix&quot;: [null, [9]]}</span>
+</code></pre>
+<p>边界规则：</p>
+<ul>
+<li>如果路径上的已有值<strong>不是所需容器</strong>（例如 <code>config[&quot;x&quot;] = 1</code> 后执行 <code>config[&quot;x&quot;][&quot;y&quot;] = 2</code>），抛 <code>TypeError</code>，不会静默覆盖已有数据。</li>
+<li>路径上的已有值为 <code>JsonNull</code> 时，写入会把它替换为所需容器。</li>
+<li>数组下标必须是 <code>0</code> 或正整数；下标大于当前长度时用 <code>JsonNull</code> 填充中间位置，写入后数组长度为 <code>index + 1</code>。</li>
+<li>读取时如果路径中途遇到非对象 / 非数组（例如对数字继续 <code>[&quot;key&quot;]</code>），严格读取抛 <code>TypeError</code>；<code>exists</code>、<code>isNull</code>、<code>contains</code>、<code>toJsonElement()</code> 这类探测接口返回 <code>null</code> / <code>false</code>。</li>
+<li>删除数组元素后，后面的元素下标会前移。</li>
+</ul>
+<hr />
+<h2 id="类型转换与默认值">类型转换与默认值</h2>
+<p>以配置值 <code>&quot;b&quot; to 2.1f</code> 为例：</p>
+<pre><code class="language-kotlin"><span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toFloat</span><span class="w">       </span><span class="c1">// 2.1f</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toDouble</span><span class="w">      </span><span class="c1">// 2.1</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="w">         </span><span class="c1">// 抛 TypeError（有小数部分）</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toInt</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w">      </span><span class="c1">// 0</span>
+<span class="n">config</span><span class="o">[</span><span class="s">&quot;test&quot;</span><span class="o">][</span><span class="s">&quot;b&quot;</span><span class="o">]</span><span class="p">.</span><span class="na">toIntOrNull</span><span class="p">()</span><span class="w"> </span><span class="c1">// null</span>
+</code></pre>
+<ul>
+<li>数值转换接受 JSON 数字和可解析的数字字符串（如 <code>&quot;123&quot;</code>）；布尔值不能当数字。</li>
+<li><code>toInt</code> / <code>toLong</code> 使用精确转换：<code>2.0</code> 这类值为整数的 JSON 数字可以转换，<code>2.1</code> / <code>2.55</code> / 超出范围的值抛 <code>TypeError</code>。</li>
+<li><code>toFloat</code> / <code>toDouble</code> 拒绝 <code>NaN</code> 与无穷大。</li>
+<li>布尔转换只接受 JSON 布尔值或字符串 <code>&quot;true&quot;</code> / <code>&quot;false&quot;</code>（忽略大小写与首尾空白）。</li>
+<li><code>toStr</code> 返回基本类型的字符串形式；对象、数组、<code>null</code> 抛 <code>TypeError</code>。</li>
+<li>JSON <code>null</code> 与「配置项缺失」不同：缺失在直接读取时抛 <code>ConfigException</code>，<code>null</code> 在直接读取时抛 <code>TypeError</code>；两者的 <code>xxxOrNull()</code> 都返回 <code>null</code>。</li>
+</ul>
+<hr />
+<h2 id="异常">异常</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>异常</th>
+<th>父类</th>
+<th>触发条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ConfigException</code></td>
+<td><code>RuntimeException</code></td>
+<td>配置文件不是合法 JSON、根节点不是 JSON 对象、配置项缺失（<code>requireJsonElement</code> / 直接类型读取）、数组下标为负</td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td><code>ConfigException</code></td>
+<td>配置值类型与期望不符（如 <code>2.1f.toInt</code>）、路径中途容器类型不匹配、根替换值不是 JSON 对象</td>
+</tr>
+<tr>
+<td><code>IllegalArgumentException</code></td>
+<td><code>RuntimeException</code></td>
+<td><code>Config</code> 构造时路径是已存在的文件夹；<code>fileToJsonObject</code> 读取到非对象根</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p><code>TypeError</code> 继承 <code>ConfigException</code>，<code>ConfigException</code> 继承 <code>RuntimeException</code>；需要区分「缺失」与「类型错误」时分别捕获，或者用 <code>toIntOrNull()</code> / <code>toInt(default)</code> 避免异常。</p>
+</div>
+<hr />
+<h2 id="持久化与线程安全">持久化与线程安全</h2>
+<ul>
+<li><strong>自动保存</strong>：<code>config[key] = value</code>、<code>config[index] = value</code>、<code>node[...] = ...</code>、<code>replaceRoot</code> / <code>set(value)</code>、<code>remove</code>、<code>removeAt</code>、<code>clear</code>、<code>clearAt</code> 成功后都会立即写回文件。</li>
+<li><strong>手动保存 / 重载</strong>：<code>save()</code> 强制写回当前内存根对象；<code>reload()</code> 丢弃内存修改并重新读取文件。</li>
+<li><strong>编码与格式</strong>：UTF-8；写入时使用美化输出（<code>setPrettyPrinting</code>）并关闭 HTML 转义（<code>disableHtmlEscaping</code>）。</li>
+<li><strong>原子写入</strong>：先写入同目录下的 <code>&lt;文件名&gt;.tmp</code>，再用 <code>Files.move(..., REPLACE_EXISTING, ATOMIC_MOVE)</code> 替换目标文件；平台不支持原子移动时回退为普通替换移动。</li>
+<li><strong>线程安全</strong>：<code>Config</code> 使用 <code>ReentrantLock</code> 保护根对象的读写与写盘；对外返回的 <code>JsonObject</code> / <code>JsonElement</code> 都是深拷贝，外部修改副本不会影响内部状态。</li>
+<li><strong>批量写入</strong>：当前没有批量事务 API，每次赋值都会写一次文件；需要连续修改大量字段时可以将新根对象一次 <code>set</code> 进去。</li>
+</ul>
+<hr />
+<h2 id="日志">日志</h2>
+<p><code>Config.kt</code> 统一使用 Apache Log4j，Logger 名为 <code>Core</code>（<code>LogManager.getLogger(&quot;Core&quot;)</code>）；格式与 PatternLayout 遵循 <a href="Log4jAndErrors.html#log4j-%E6%97%A5%E5%BF%97%E8%A7%84%E8%8C%83">Log4jAndErrors</a>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>事件</th>
+<th>示例正文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INFO</code></td>
+<td>创建 / 加载 / 重载 / 保存 / 根替换 / 设置 / 删除 / 清空</td>
+<td><code>config loaded: config.json (3 root keys)</code>、<code>config set: config.json test.a1</code></td>
+</tr>
+<tr>
+<td><code>DEBUG</code></td>
+<td>写盘细节、创建缺失容器、空文件回退为空对象、缺失键、<code>fileToJsonObject</code> 读取</td>
+<td><code>config file written: config.json</code>、<code>creating config object for path: test.a1</code></td>
+</tr>
+<tr>
+<td><code>TRACE</code></td>
+<td><code>json()</code> / <code>toJson()</code> 构建转换、节点访问、路径解析、状态探测、类型化读取、被设置的值</td>
+<td><code>config resolve path: config.json test.a1 (strict=true)</code></td>
+</tr>
+<tr>
+<td><code>WARN</code></td>
+<td>类型不匹配、根替换被拒绝、<code>fileToJsonObject</code> 根不是对象</td>
+<td><code>config type mismatch: TypeError: 配置项 test.a1.b 不是可转换为 Int 的整数</code></td>
+</tr>
+<tr>
+<td><code>ERROR</code></td>
+<td>配置文件解析失败、配置根不是对象、配置路径是文件夹</td>
+<td><code>failed to parse config file: config.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>日志正文包含配置文件路径与配置路径（对象键用点号、数组下标用 <code>[index]</code>，例如 <code>test.a1[0].name</code>），便于按文件名或键名检索。日志级别默认由 Log4j 配置决定；需要看到 <code>TRACE</code> / <code>DEBUG</code> 时请在 <code>log4j2.xml</code> 中调整根 Logger 或 <code>Core</code> Logger 的级别。</p>
+</div>
+<hr />
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config[&quot;a&quot;][&quot;b&quot;].toInt</code> 抛 <code>ConfigException: 配置项不存在</code></td>
+<td>路径缺失</td>
+<td>先写入，或使用 <code>toInt(default)</code> / <code>toIntOrNull()</code></td>
+</tr>
+<tr>
+<td><code>toInt</code> 抛 <code>TypeError</code>，但值看起来是数字</td>
+<td>值是小数（如 <code>2.1f</code>）或超出 <code>Int</code> 范围；也可能是布尔值</td>
+<td>改用 <code>toFloat</code> / <code>toDouble</code>；需要整数时用 <code>toInt(default)</code> 或先写入整数</td>
+</tr>
+<tr>
+<td><code>config = json(...)</code> 编译不通过</td>
+<td><code>config</code> 是 <code>val</code>，没有可赋值属性</td>
+<td>使用 <code>config.set(json(...))</code> 或 <code>config.replaceRoot(...)</code></td>
+</tr>
+<tr>
+<td>读取到的 <code>JsonObject</code> 改了但文件没变</td>
+<td><code>toJsonObject()</code> / <code>toJsonElement()</code> 返回副本</td>
+<td>通过 <code>config[...] = ...</code> / <code>node[...] = ...</code> 写入，或 <code>replaceRoot</code> 后自动保存</td>
+</tr>
+<tr>
+<td>每次赋值都写文件，担心性能</td>
+<td>写操作默认自动保存</td>
+<td>先构造完整的 <code>JsonObject</code>，再一次性 <code>config.set(...)</code></td>
+</tr>
+<tr>
+<td>看不到 <code>INFO</code> / <code>TRACE</code> 日志</td>
+<td>Log4j 默认级别或未配置 <code>log4j2.xml</code></td>
+<td>在 <code>log4j2.xml</code> 中设置根 Logger / <code>Core</code> Logger 的级别为 <code>TRACE</code> / <code>DEBUG</code> / <code>INFO</code></td>
+</tr>
+<tr>
+<td>配置文件损坏后启动失败</td>
+<td>抛 <code>ConfigException</code> 且记录了 <code>ERROR</code> 日志</td>
+<td>查看 <code>@Core</code> 的 <code>failed to parse config file</code> 日志，修复 JSON 或删除损坏文件让它重建</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>日志与异常：<a href="Log4jAndErrors.html">Log4jAndErrors</a></li>
+<li>插件生命周期与数据目录：<a href="PluginManager.html">PluginManager</a></li>
+<li>插件配置加载（<code>plugins.json</code>）：<a href="PluginConfigLoader.html">PluginConfigLoader</a></li>
+<li>命名规则（文件 / 成员命名）：<a href="../../naming-conventions.html">naming-conventions</a></li>
+<li>返回 <a href="index.html">组件目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="index.html"><span class="dir">上一篇</span><span>组件（components）</span></a><a class="next" href="DefaultTitleBar.html"><span class="dir">下一篇</span><span>DefaultTitleBar 与 TitleBarButtonGroup</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/components/Config.md" target="_blank" rel="noopener">doc/plugin/components/Config.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#目录">目录</a></li><li class="lvl-2"><a href="#快速开始">快速开始</a></li><li class="lvl-2"><a href="#json-构造与转换辅助">JSON 构造与转换辅助</a></li><li class="lvl-2"><a href="#config">Config</a></li><li class="lvl-3"><a href="#初始化行为">初始化行为</a></li><li class="lvl-3"><a href="#成员一览">成员一览</a></li><li class="lvl-3"><a href="#示例读写根对象与批量查询">示例：读写根对象与批量查询</a></li><li class="lvl-2"><a href="#confignode">ConfigNode</a></li><li class="lvl-3"><a href="#访问与赋值">访问与赋值</a></li><li class="lvl-3"><a href="#状态与-json-互操作">状态与 JSON 互操作</a></li><li class="lvl-3"><a href="#类型化读取">类型化读取</a></li><li class="lvl-2"><a href="#路径与自动创建规则">路径与自动创建规则</a></li><li class="lvl-2"><a href="#类型转换与默认值">类型转换与默认值</a></li><li class="lvl-2"><a href="#异常">异常</a></li><li class="lvl-2"><a href="#持久化与线程安全">持久化与线程安全</a></li><li class="lvl-2"><a href="#日志">日志</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

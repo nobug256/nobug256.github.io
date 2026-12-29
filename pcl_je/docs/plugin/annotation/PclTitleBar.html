@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@PclTitleBar · PCL-JE 文档</title>
+<meta name="description" content="声明一条标题栏。被标注的类必须实现 TitleBarContribution 并提供无参构造。页面可以用 titleBarId 指定使用哪条标题栏；没有指定或指向不存在的标题栏时使用默认标题栏。" />
+<meta property="og:title" content="@PclTitleBar · PCL-JE 文档" />
+<meta property="og:description" content="声明一条标题栏。被标注的类必须实现 TitleBarContribution 并提供无参构造。页面可以用 titleBarId 指定使用哪条标题栏；没有指定或指向不存在的标题栏时使用默认标题栏。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 注解</span><span class="sep">/</span><span class="cur">@PclTitleBar</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/annotation/PclTitleBar.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="PclTitleBar.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item active" href="PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="../components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="../components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="../components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="../components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="../components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="../components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="../components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="../components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="../components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="../components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="../components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="../components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="../components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="../components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="../components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="pcltitlebar"><code>@PclTitleBar</code></h1>
+<p>声明一条标题栏。被标注的类必须实现 <code>TitleBarContribution</code> 并提供无参构造。页面可以用 <code>titleBarId</code> 指定使用哪条标题栏；没有指定或指向不存在的标题栏时使用默认标题栏。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/plugin/PclAnnotations.kt">PclAnnotations.kt</a></li>
+<li>接口：<a href="../components/Contributions.html#titlebarcontribution">TitleBarContribution</a></li>
+<li>标题栏解析：<a href="../components/PclRegistries.html#titlebarfor">PclRegistries.titleBarFor</a></li>
+<li>复用组件：<a href="../components/DefaultTitleBar.html">DefaultTitleBar</a>、<a href="../components/DetailTitleBar.html">DetailTitleBar</a></li>
+</ul>
+<h2 id="注解定义">注解定义</h2>
+<pre><code class="language-kotlin"><span class="nd">@Target</span><span class="p">(</span><span class="n">AnnotationTarget</span><span class="p">.</span><span class="na">CLASS</span><span class="p">)</span>
+<span class="nd">@Retention</span><span class="p">(</span><span class="n">AnnotationRetention</span><span class="p">.</span><span class="na">RUNTIME</span><span class="p">)</span>
+<span class="kd">annotation</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PclTitleBar</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">order</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isDefault</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plugin</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+<span class="p">)</span>
+</code></pre>
+<h2 id="参数">参数</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>String</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>标题栏唯一 ID；<strong>留空时加载器使用 <code>titlebar:&lt;类全限定名&gt;</code></strong>。页面 <code>@PclPage.titleBarId</code>、按钮 <code>@PclTitleBarButton.titleBarId</code> 用这个 ID 引用</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>Int</code></td>
+<td><code>0</code></td>
+<td>排序；<code>defaultTitleBar()</code> 在多个 <code>isDefault = true</code> 的标题栏中取 <code>(order, id)</code> 最小者</td>
+</tr>
+<tr>
+<td><code>isDefault</code></td>
+<td><code>Boolean</code></td>
+<td><code>false</code></td>
+<td>作为默认标题栏（页面 <code>titleBarId</code> 为空或引用不存在时的回退目标）；多个为 true 时取排序第一个</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td><code>Boolean</code></td>
+<td><code>true</code></td>
+<td><code>false</code> 时不注册</td>
+</tr>
+<tr>
+<td><code>plugin</code></td>
+<td><code>String</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>所属插件 ID；空串为核心贡献，始终注册</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="需要实现的接口">需要实现的接口</h2>
+<pre><code class="language-kotlin"><span class="kd">interface</span><span class="w"> </span><span class="nc">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>TitleBarScope</code> 的关键成员（详见 <a href="../components/Contributions.html#titlebarscope">Contributions</a>）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>appTitle</code> / <code>pageTitle</code></td>
+<td>应用标题、当前页面标题（可被 <code>PageScope.setTitle</code> 修改）</td>
+</tr>
+<tr>
+<td><code>selectedPageId</code> / <code>route</code></td>
+<td>当前页面 ID 与路由（含参数、<code>instanceId</code>）</td>
+</tr>
+<tr>
+<td><code>pages()</code></td>
+<td>所有顶级页面（<code>topLevel = true</code>），已排序</td>
+</tr>
+<tr>
+<td><code>selectPage(pageId)</code></td>
+<td>切换到顶级页面（宿主实现为 <code>navigator.selectRoot</code>）</td>
+</tr>
+<tr>
+<td><code>canGoBack</code> / <code>back()</code> / <code>pushPage(pageId, args)</code></td>
+<td>页面栈操作</td>
+</tr>
+<tr>
+<td><code>buttons(position)</code></td>
+<td>当前标题栏该分区的按钮（含通配按钮）</td>
+</tr>
+<tr>
+<td><code>window</code> / <code>registries</code> / <code>navigator</code></td>
+<td>窗口控制、注册表、导航器</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>宿主 <code>PclApp</code> 会<strong>固定渲染每个标题栏的 END 分区按钮</strong>（默认是通配的最小化 / 关闭），标题栏切换时只做淡入淡出；传给标题栏内容的 scope 中 <code>buttons(END)</code> 为空列表，所以在标题栏内容里调用 <code>TitleBarButtonGroup(scope, END)</code> 不会重复显示。<code>START</code> / <code>CENTER</code> 分区按钮仍需在标题栏内容里显式调用 <code>TitleBarButtonGroup(scope, position)</code> 才会显示。标题栏切换时主体动画为：新标题从右侧滑入、旧标题向左滑出。</p>
+</div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>在 <code>PclApp</code> 中，标题栏每次变化都会创建作用域快照并交给 <code>AnimatedContent</code> 做动画：切换条件是标题栏 ID 是否变化，同一个标题栏 ID 被不同页面复用时不播放整条滑入动画，只更新 <code>pageTitle</code> / <code>selectedPageId</code> 等状态。</p>
+</div>
+<h2 id="示例">示例</h2>
+<h3 id="示例-1最小自定义标题栏替换默认标题栏">示例 1：最小自定义标题栏（替换默认标题栏）</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclPlugin</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Demo 插件&quot;</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DemoPlugin</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Plugin</span>
+
+<span class="nd">@PclTitleBar</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/main&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">10</span><span class="p">,</span><span class="w">            </span><span class="c1">// 比内置默认标题栏（order = 0）更靠前</span>
+<span class="w">    </span><span class="n">isDefault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">       </span><span class="c1">// 成为新的默认标题栏</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MainTitleBar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">().</span><span class="na">padding</span><span class="p">(</span><span class="n">horizontal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">            </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span>
+<span class="w">        </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">pageTitle</span><span class="p">.</span><span class="na">ifBlank</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">appTitle</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">scope</span><span class="p">.</span><span class="na">pages</span><span class="p">().</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">page</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">                </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">selectPage</span><span class="p">(</span><span class="n">page</span><span class="p">.</span><span class="na">id</span><span class="p">)</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Text</span><span class="p">(</span><span class="n">page</span><span class="p">.</span><span class="na">title</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span>
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">START</span><span class="p">)</span>
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>多个 <code>isDefault = true</code> 的标题栏共存时，<code>order</code> 更小（同 <code>order</code> 按 ID 字典序）的胜出。内置默认标题栏的 <code>order</code> 是 0，因此想替换它通常设负数，例如 <code>-10</code>。</p>
+</div>
+<h3 id="示例-2只给某个页面换标题栏isdefault--false">示例 2：只给某个页面换标题栏（<code>isDefault = false</code>）</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclTitleBar</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/plain&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">20</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PlainTitleBar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">pageTitle</span><span class="p">.</span><span class="na">ifBlank</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">appTitle</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span>
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/plain&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;极简页&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/plain&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">PlainPage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;这个页面使用自定义标题栏&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例-3复用默认标题栏--详情标题栏">示例 3：复用默认标题栏 / 详情标题栏</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclTitleBar</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/reuse-default&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ReuseDefaultBar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DefaultTitleBar</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="nd">@PclTitleBar</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/reuse-detail&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">31</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">ReuseDetailBar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DetailTitleBar</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<p>（<code>DefaultTitleBar</code>、<code>DetailTitleBar</code> 的布局见 <a href="../components/DefaultTitleBar.html">DefaultTitleBar</a> 与 <a href="../components/DetailTitleBar.html">DetailTitleBar</a>。）</p>
+<h3 id="示例-4带返回按钮与子页面入口的标题栏">示例 4：带返回按钮与子页面入口的标题栏</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclTitleBar</span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/demo-nav&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40</span><span class="p">,</span><span class="w"> </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DemoNavTitleBar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Row</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxSize</span><span class="p">(),</span><span class="w"> </span><span class="n">verticalAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alignment</span><span class="p">.</span><span class="na">CenterVertically</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">canGoBack</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">back</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;返回&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">pageTitle</span><span class="p">.</span><span class="na">ifBlank</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">appTitle</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">scope</span><span class="p">.</span><span class="na">pushPage</span><span class="p">(</span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span><span class="p">))</span>
+<span class="w">            </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;详情&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">            </span><span class="n">Spacer</span><span class="p">(</span><span class="n">Modifier</span><span class="p">.</span><span class="na">weight</span><span class="p">(</span><span class="m">1f</span><span class="p">))</span>
+<span class="w">            </span><span class="n">TitleBarButtonGroup</span><span class="p">(</span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="行为说明">行为说明</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题栏选择顺序</td>
+<td>有页面时：<code>page.titleBarId</code> 为空 → 默认标题栏；指定且存在 → 该标题栏；指定但不存在 → <code>@Core</code> 记录 <code>WARN</code> 日志 <code>page '…' references unknown titlebar '…', falling back to default</code> 并回退默认标题栏。没有页面时 → 默认标题栏</td>
+</tr>
+<tr>
+<td>默认标题栏</td>
+<td><code>isDefault = true</code> 中 <code>(order, id)</code> 最小者；否则所有已注册标题栏中 <code>(order, id)</code> 最小者；没有 → <code>null</code>（左上角显示 <code>appTitle</code> 文本）</td>
+</tr>
+<tr>
+<td>ID 自动生成</td>
+<td>注解 <code>id</code> 留空 → 注册 ID 为 <code>titlebar:&lt;类全限定名&gt;</code></td>
+</tr>
+<tr>
+<td>标题栏是否可切换</td>
+<td>标题栏不是页面；只能由页面 <code>titleBarId</code> 指定，或在默认选择时被选中。不存在「运行期给页面换标题栏」的 API（<code>PageScope.setTitle</code> 只改标题文本）</td>
+</tr>
+<tr>
+<td>按钮</td>
+<td>标题栏决定渲染哪些按钮组；按钮按 <code>titleBarId</code> 过滤（<code>&quot;&quot;</code> 通配）</td>
+</tr>
+<tr>
+<td>渲染出的标题栏</td>
+<td>宿主用 <code>key(titleBar.id)</code> 渲染标题栏内容，切换标题栏会重建该区域</td>
+</tr>
+<tr>
+<td>禁用</td>
+<td><code>enabled = false</code> 或所属插件被禁用 → 该标题栏不注册</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自定义标题栏没出现</td>
+<td><code>isDefault</code> 为 <code>false</code> 且没有页面引用它；或 <code>order</code> 不够小；或 <code>plugin</code> 未加载</td>
+<td>需要全局替换时设 <code>isDefault = true, order = -10</code>；局部替换在页面写 <code>titleBarId</code></td>
+</tr>
+<tr>
+<td>标题栏没有窗口按钮</td>
+<td>自定义内容没有调用 <code>TitleBarButtonGroup</code></td>
+<td>加上按钮组</td>
+</tr>
+<tr>
+<td>页面报 warning 并回退默认标题栏</td>
+<td><code>titleBarId</code> 拼写错误或标题栏未注册</td>
+<td>看 <code>@Core</code> 的 <code>WARN</code> 日志，核对 ID</td>
+</tr>
+<tr>
+<td>两个默认标题栏不知道谁生效</td>
+<td>多个 <code>isDefault = true</code></td>
+<td>用 <code>order</code>（越小越优先）明确优先级，或只保留一个</td>
+</tr>
+<tr>
+<td>标题栏显示 <code>appTitle</code> 纯文本</td>
+<td>没有可用的标题栏</td>
+<td>确认内置 <code>pcl:builtin</code> 的默认标题栏已注册，或自己声明 <code>isDefault = true</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>页面标题栏 ID：<a href="PclPage.html">PclPage</a></li>
+<li>按钮：<a href="PclTitleBarButton.html">PclTitleBarButton</a></li>
+<li>默认/详情标题栏与按钮组：<a href="../components/DefaultTitleBar.html">DefaultTitleBar</a>、<a href="../components/DetailTitleBar.html">DetailTitleBar</a></li>
+<li>注册表解析：<a href="../components/PclRegistries.html">PclRegistries</a></li>
+<li>返回 <a href="index.html">注解目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="PclSidebar.html"><span class="dir">上一篇</span><span>@PclSidebar</span></a><a class="next" href="PclTitleBarButton.html"><span class="dir">下一篇</span><span>@PclTitleBarButton</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/annotation/PclTitleBar.md" target="_blank" rel="noopener">doc/plugin/annotation/PclTitleBar.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#注解定义">注解定义</a></li><li class="lvl-2"><a href="#参数">参数</a></li><li class="lvl-2"><a href="#需要实现的接口">需要实现的接口</a></li><li class="lvl-2"><a href="#示例">示例</a></li><li class="lvl-3"><a href="#示例-1最小自定义标题栏替换默认标题栏">示例 1：最小自定义标题栏（替换默认标题栏）</a></li><li class="lvl-3"><a href="#示例-2只给某个页面换标题栏isdefault--false">示例 2：只给某个页面换标题栏（isDefault = false）</a></li><li class="lvl-3"><a href="#示例-3复用默认标题栏--详情标题栏">示例 3：复用默认标题栏 / 详情标题栏</a></li><li class="lvl-3"><a href="#示例-4带返回按钮与子页面入口的标题栏">示例 4：带返回按钮与子页面入口的标题栏</a></li><li class="lvl-2"><a href="#行为说明">行为说明</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

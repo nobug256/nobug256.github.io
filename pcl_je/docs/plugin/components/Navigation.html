@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>页面导航：PageRoute、PageSession、PageScope 与 PageNavigator · PCL-JE 文档</title>
+<meta name="description" content="这一组类型负责「当前显示哪个页面、如何打开子页面、如何返回、如何把参数和状态交给页面」。" />
+<meta property="og:title" content="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator · PCL-JE 文档" />
+<meta property="og:description" content="这一组类型负责「当前显示哪个页面、如何打开子页面、如何返回、如何把参数和状态交给页面」。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 组件</span><span class="sep">/</span><span class="cur">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/components/Navigation.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="Navigation.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item active" href="Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="页面导航pageroutepagesessionpagescope-与-pagenavigator">页面导航：<code>PageRoute</code>、<code>PageSession</code>、<code>PageScope</code> 与 <code>PageNavigator</code></h1>
+<p>这一组类型负责「当前显示哪个页面、如何打开子页面、如何返回、如何把参数和状态交给页面」。
+源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/plugin/Navigation.kt">Navigation.kt</a>（包 <code>org.pcl_je.plugin</code>，纯 Kotlin，不依赖任何具体页面）。</p>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>为什么要有导航栈？启动页、下载页这样的<strong>顶级页面</strong>适合固定在标题栏上；而「实例设置」这类
+页面只有在选中某个实例后才有意义，它需要<strong>参数</strong>（实例名），并且需要一个<strong>返回按钮</strong>回到来源页。
+导航器用一个全局的栈来解决这两件事：顶级页面切根，子页面入栈/出栈。</p>
+</div>
+<h2 id="一次打开由哪些对象组成">一次打开由哪些对象组成</h2>
+<pre><code class="language-text">DefaultPageNavigator（栈）
+└─ PageRoute          一次具体的打开：pageId + args + instanceId
+   └─ PageScope       交给页面和侧边栏的上下文：route / session / title / navigator
+      └─ PageSession  这次打开私有的状态容器
+</code></pre>
+<ul>
+<li><strong>同一条路由</strong>的 <code>scopeFor(route)</code> 始终返回同一个 <code>PageScope</code>，所以页面和它的侧边栏拿到的是同一个 <code>session</code>。</li>
+<li>每次 <code>push</code> 都会生成新的 <code>instanceId</code>，因此「同一页面的第二次打开」拥有全新的会话，互不影响。</li>
+<li>路由被弹出时，导航器只是从栈中移除它；若旧页面还在播放退出动画，它手里的 scope 依然可用，动画结束后随之回收。</li>
+</ul>
+<hr />
+<h2 id="pageroute"><code>PageRoute</code></h2>
+<p>描述「当前打开的是哪个页面」。</p>
+<pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">PageRoute</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">args</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyMap</span><span class="p">(),</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">instanceId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newInstanceId</span><span class="p">()</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">arg</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="o">[</span><span class="n">key</span><span class="o">]</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="n">default</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pageId</code></td>
+<td>对应 <code>@PclPage.id</code></td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>打开页面时传入的字符串参数表，推荐用来传实例 ID、筛选条件等</td>
+</tr>
+<tr>
+<td><code>instanceId</code></td>
+<td>自动生成的唯一标识（形如 <code>page-1</code>），区分同一页面的多次打开</td>
+</tr>
+<tr>
+<td><code>arg(key, default = &quot;&quot;)</code></td>
+<td>读取参数；不存在时返回 <code>default</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例构造并读取参数">示例：构造并读取参数</h3>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PageRoute</span><span class="p">(</span>
+<span class="w">    </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">)</span><span class="w">           </span><span class="c1">// &quot;BMTNII&quot;</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;world&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;overworld&quot;</span><span class="p">)</span><span class="w">  </span><span class="c1">// 没有传 world → 使用默认值</span>
+</code></pre>
+<h3 id="示例给路由生成一个字符串用作-key">示例：给路由生成一个字符串，用作 key</h3>
+<pre><code class="language-kotlin"><span class="c1">// 同一个实例、同一个页面只保留一个 Detail 路由</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">route</span><span class="p">.</span><span class="na">pageId</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">    </span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 已经在看这个实例了</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>参数只接受 <code>String</code>，复杂数据可以存到插件的状态对象里，用字符串作 key；这样路由本身保持可比较、易调试。</p>
+</div>
+<hr />
+<h2 id="pagesession"><code>PageSession</code></h2>
+<p>与一条具体路由绑定的、可观察的状态容器。页面、侧边栏以及标题栏（通过 <code>scope.route</code> 读取参数）都能使用它。</p>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">PageSession</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">T?</span>
+<span class="w">    </span><span class="kd">operator</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">clear</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">keys</span><span class="p">:</span><span class="w"> </span><span class="n">Set</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session[key]</code>（读取）</td>
+<td>按类型读取；类型不匹配时与普通 Map 一样抛 <code>ClassCastException</code></td>
+</tr>
+<tr>
+<td><code>session[key] = value</code></td>
+<td>写入；写入 <code>null</code> 等价于 <code>remove</code></td>
+</tr>
+<tr>
+<td><code>remove(key)</code></td>
+<td>删除一项</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>清空当前会话</td>
+</tr>
+<tr>
+<td><code>contains(key)</code> / <code>keys</code></td>
+<td>判断与枚举</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例页面与侧边栏共享同一个会话">示例：页面与侧边栏共享同一个会话</h3>
+<pre><code class="language-kotlin"><span class="c1">// 页面正文：写入当前选中的实例</span>
+<span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="n">selected</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">RippleBox</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="o">[</span><span class="s">&quot;selectedInstance&quot;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selected</span>
+<span class="w">    </span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;选择 BMTNII&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 同一页面的侧边栏：读同一个 session</span>
+<span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">session</span><span class="o">[</span><span class="s">&quot;selectedInstance&quot;</span><span class="o">]</span>
+<span class="w">    </span><span class="n">Text</span><span class="p">(</span><span class="n">selected</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">&quot;尚未选择实例&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p><code>PageSession</code> 只活在这条路由存在期间（包括退出动画）。回到根页面后再次 <code>push</code> 同一个页面会得到<strong>新的</strong>会话；
+想跨页面、跨启动保存的配置、缓存或列表，应放在插件的状态对象或 <code>PluginContext.dataDirectory</code> 下的文件中。</p>
+</div>
+<hr />
+<h2 id="pagescope"><code>PageScope</code></h2>
+<p>页面、侧边栏拿到的「当前页面上下文」。由导航器创建（构造函数为 <code>internal</code>），插件只需要消费它。</p>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">PageScope</span><span class="w"> </span><span class="n">internal</span><span class="w"> </span><span class="k">constructor</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">route</span><span class="p">:</span><span class="w"> </span><span class="n">PageRoute</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">navigator</span><span class="p">:</span><span class="w"> </span><span class="n">PageNavigator</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">session</span><span class="p">:</span><span class="w"> </span><span class="n">PageSession</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleState</span><span class="p">:</span><span class="w"> </span><span class="n">MutableState</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">title</span><span class="p">:</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">currentTitle</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">setTitle</span><span class="p">(</span><span class="n">title</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="n">pageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyMap</span><span class="p">()):</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">back</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">arg</span><span class="p">(</span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">):</span><span class="w"> </span><span class="kt">String</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route</code></td>
+<td>当前路由（含参数与实例 ID）</td>
+</tr>
+<tr>
+<td><code>navigator</code></td>
+<td>全局导航器；需要更多控制时可直接使用</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>本次打开的会话状态</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>页面标题（Compose <code>State&lt;String&gt;</code>），标题栏读取它自动刷新</td>
+</tr>
+<tr>
+<td><code>currentTitle</code></td>
+<td>当前标题的普通值</td>
+</tr>
+<tr>
+<td><code>setTitle(title)</code></td>
+<td>修改标题，<code>DetailTitleBar</code> / 自定义标题栏的 <code>pageTitle</code> 自动更新</td>
+</tr>
+<tr>
+<td><code>push(pageId, args)</code></td>
+<td>打开子页面（入栈）；页面不存在返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>back()</code></td>
+<td>返回上一页；已在根页面返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>arg(key, default)</code></td>
+<td>读取当前路由参数</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例页面内打开带参数的详情页修改标题返回">示例：页面内打开带参数的详情页、修改标题、返回</h3>
+<pre><code class="language-kotlin"><span class="nd">@Composable</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 标题随实例变化：进入页面时是默认标题，拿到实例后改成“实例设置 - BMTNII”</span>
+<span class="w">    </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">scope</span><span class="p">.</span><span class="na">route</span><span class="p">.</span><span class="na">instanceId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;未选择&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;实例设置 - </span><span class="si">$</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">padding</span><span class="p">(</span><span class="m">24.</span><span class="n">dp</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;当前标题：</span><span class="si">${</span><span class="n">scope</span><span class="p">.</span><span class="na">currentTitle</span><span class="si">}</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 传入参数打开详情页；返回 false 说明目标页面没有注册</span>
+<span class="w">            </span><span class="n">scope</span><span class="p">.</span><span class="na">push</span><span class="p">(</span>
+<span class="w">                </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">))</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;打开详情&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">Button</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">back</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;返回&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<hr />
+<h2 id="pagenavigator"><code>PageNavigator</code></h2>
+<p>全局页面栈的接口。默认实现是 <code>DefaultPageNavigator</code>，由 <code>PclApp</code> 创建并传给页面；测试或自定义宿主可以直接实现它。</p>
+<pre><code class="language-kotlin"><span class="kd">interface</span><span class="w"> </span><span class="nc">PageNavigator</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">current</span><span class="p">:</span><span class="w"> </span><span class="n">PageRoute?</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">canGoBack</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">stack</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PageRoute</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="n">pageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyMap</span><span class="p">()):</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">back</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">selectRoot</span><span class="p">(</span><span class="n">pageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">scopeFor</span><span class="p">(</span><span class="n">route</span><span class="p">:</span><span class="w"> </span><span class="n">PageRoute</span><span class="p">):</span><span class="w"> </span><span class="n">PageScope</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>current</code></td>
+<td>当前路由；没有任何页面时为 <code>null</code>（Compose 状态，读取方自动重组）</td>
+</tr>
+<tr>
+<td><code>canGoBack</code></td>
+<td>栈内是否多于一个页面</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>从根到栈顶的完整路由列表</td>
+</tr>
+<tr>
+<td><code>push(pageId, args)</code></td>
+<td>打开子页面入栈；页面不存在返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>back()</code></td>
+<td>弹出一页；已在根页面返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>selectRoot(pageId)</code></td>
+<td>切换到某个<strong>顶级</strong>页面并清空栈；页面不存在或不是顶级页面返回 <code>false</code></td>
+</tr>
+<tr>
+<td><code>scopeFor(route)</code></td>
+<td>获取路由对应的作用域；同一条路由多次调用返回同一实例</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例一直接使用默认实现">示例一：直接使用默认实现</h3>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclRegistries</span><span class="p">().</span><span class="na">apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 注册页面…… */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// 从指定页面开始（不存在或为 null 时回退到默认页面）</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">navigator</span><span class="p">:</span><span class="w"> </span><span class="n">PageNavigator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DefaultPageNavigator</span><span class="p">(</span>
+<span class="w">    </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">registries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">initialPageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;pcl:page/launch&quot;</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">opened</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">navigator</span><span class="p">.</span><span class="na">push</span><span class="p">(</span>
+<span class="w">    </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="s">&quot;BMTNII&quot;</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">opened</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 页面不存在，栈没有变化</span>
+<span class="p">}</span>
+
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">navigator</span><span class="p">.</span><span class="na">canGoBack</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">navigator</span><span class="p">.</span><span class="na">back</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例二用-log4j-记录导航日志的导航器">示例二：用 Log4j 记录导航日志的导航器</h3>
+<p>需要自定义行为（日志、埋点、测试桩）时实现接口，把实际工作委托给默认实现；日志走 Apache Log4j（格式见 <a href="Log4jAndErrors.html#log4j-%E6%97%A5%E5%BF%97%E8%A7%84%E8%8C%83">Log4jAndErrors</a>）：</p>
+<pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">org.apache.logging.log4j.LogManager</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.apache.logging.log4j.Logger</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Log4jNavigator</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">delegate</span><span class="p">:</span><span class="w"> </span><span class="n">PageNavigator</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageNavigator</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">logger</span><span class="p">:</span><span class="w"> </span><span class="n">Logger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LogManager</span><span class="p">.</span><span class="na">getLogger</span><span class="p">(</span><span class="s">&quot;Core&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">current</span><span class="p">:</span><span class="w"> </span><span class="n">PageRoute? </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">current</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">canGoBack</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">canGoBack</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">stack</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PageRoute</span><span class="o">&gt;</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">stack</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="n">pageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">logger</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">&quot;push </span><span class="si">$</span><span class="n">pageId</span><span class="s"> </span><span class="si">$</span><span class="n">args</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">push</span><span class="p">(</span><span class="n">pageId</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">back</span><span class="p">():</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">logger</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">&quot;back from </span><span class="si">${</span><span class="n">delegate</span><span class="p">.</span><span class="na">current</span><span class="o">?.</span><span class="na">pageId</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">back</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">selectRoot</span><span class="p">(</span><span class="n">pageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">logger</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">&quot;select root </span><span class="si">$</span><span class="n">pageId</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">selectRoot</span><span class="p">(</span><span class="n">pageId</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">scopeFor</span><span class="p">(</span><span class="n">route</span><span class="p">:</span><span class="w"> </span><span class="n">PageRoute</span><span class="p">):</span><span class="w"> </span><span class="n">PageScope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delegate</span><span class="p">.</span><span class="na">scopeFor</span><span class="p">(</span><span class="n">route</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<p>把自定义导航器传给宿主：</p>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DefaultPageNavigator</span><span class="p">(</span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">navigator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Log4jNavigator</span><span class="p">(</span><span class="n">base</span><span class="p">)</span><span class="w">   </span><span class="c1">// 日志输出形如 @Core [Log4jNavigator.push:14 INFO](...) push com.example:page/main {}</span>
+
+<span class="n">PclApp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">windowController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span><span class="p">,</span>
+<span class="w">    </span><span class="n">navigator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">navigator</span>
+<span class="p">)</span>
+</code></pre>
+<hr />
+<h2 id="defaultpagenavigator"><code>DefaultPageNavigator</code></h2>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">DefaultPageNavigator</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">registries</span><span class="p">:</span><span class="w"> </span><span class="n">PclRegistries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">initialPageId</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageNavigator</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>行为</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始化</td>
+<td>有 <code>initialPageId</code> 且该页面已注册时用页面标题作为初始标题；否则使用 <code>registries.defaultPage()</code>（<code>isDefault</code> 优先，否则 <code>order</code> 最小者）；没有任何页面时栈为空</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td>校验 <code>registries.pages[pageId]</code> 存在；每次创建 <code>PageRoute(pageId, args.toMap())</code> 与新的 <code>PageScope</code>，标题初始为页面注解的 <code>title</code></td>
+</tr>
+<tr>
+<td><code>back</code></td>
+<td>栈大小 ≤ 1 时返回 <code>false</code>；否则弹出栈顶并释放它的 scope</td>
+</tr>
+<tr>
+<td><code>selectRoot</code></td>
+<td>页面必须存在且 <code>topLevel = true</code>；已经只打开该根页面时直接返回 <code>true</code>（不重建，标题与会话保留）；否则清空旧栈并建立新根</td>
+</tr>
+<tr>
+<td><code>scopeFor</code></td>
+<td>未找到时创建一个（标题取页面注解的 <code>title</code>）；已找到时返回缓存实例</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例只能在子页面里显示的设置页">示例：只能在子页面里显示的设置页</h3>
+<pre><code class="language-kotlin"><span class="nd">@PclPage</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;详情&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;pcl:titlebar/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">topLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">DetailPage</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">PageContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">PageScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">arg</span><span class="p">(</span><span class="s">&quot;instance&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">LaunchedEffect</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">setTitle</span><span class="p">(</span><span class="s">&quot;实例设置 - </span><span class="si">$</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;正在查看 </span><span class="si">$</span><span class="n">instance</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>topLevel = false</code> 带来两个效果：</p>
+<ol>
+<li>默认标题栏的页面导航（<code>scope.pages()</code>）<strong>不会</strong>显示它；</li>
+<li><code>selectRoot(&quot;com.example:page/detail&quot;)</code> 会返回 <code>false</code>，只能通过 <code>push</code> 打开。</li>
+</ol>
+<p>返回则由标题栏完成：<code>titleBarId = &quot;pcl:titlebar/detail&quot;</code> 使用内置的 <code>DetailTitleBar</code>，当 <code>canGoBack</code> 为 true 时显示返回箭头并调用 <code>back()</code>。</p>
+<h3 id="示例用-pclapp-指定初始页面">示例：用 <code>PclApp</code> 指定初始页面</h3>
+<pre><code class="language-kotlin"><span class="n">PclApp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">,</span>
+<span class="w">    </span><span class="n">windowController</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">controller</span><span class="p">,</span>
+<span class="w">    </span><span class="n">navigator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DefaultPageNavigator</span><span class="p">(</span>
+<span class="w">        </span><span class="n">registries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">,</span>
+<span class="w">        </span><span class="n">initialPageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;pcl:page/download&quot;</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre>
+<hr />
+<h2 id="常见组合与坑">常见组合与坑</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顶部 Tab 切换</td>
+<td><code>scope.selectPage(page.id)</code>（<code>TitleBarScope</code>），只对顶级页面生效</td>
+</tr>
+<tr>
+<td>打开详情子页</td>
+<td><code>scope.push(&quot;...id...&quot;, mapOf(&quot;instance&quot; to id))</code>（页面内用 <code>PageScope.push</code>，标题栏用 <code>TitleBarScope.pushPage</code>）</td>
+</tr>
+<tr>
+<td>详情页返回</td>
+<td><code>scope.back()</code>（<code>PageScope</code> / <code>TitleBarScope</code> 都有；按钮场景用 <code>scope.navigator?.back()</code>）</td>
+</tr>
+<tr>
+<td>子页面动态标题</td>
+<td>在页面里 <code>LaunchedEffect(...) { scope.setTitle(&quot;...&quot;) }</code>，标题栏读 <code>scope.pageTitle</code></td>
+</tr>
+<tr>
+<td>页面与侧边栏共享选择项</td>
+<td>写 <code>scope.session[&quot;key&quot;]</code>，两边取同一个 <code>PageScope</code></td>
+</tr>
+<tr>
+<td>禁用选择已不存在的页面</td>
+<td><code>push</code> / <code>selectRoot</code> 都返回 <code>false</code>，不会改栈</td>
+</tr>
+<tr>
+<td>想持久化状态</td>
+<td>写到插件自己的状态对象或 <code>PluginContext.dataDirectory</code> 下的文件</td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-caution" role="note"><p class="doc-alert-title">Caution</p>
+<p>不要长期持有某个 <code>PageScope</code> 并期望它在页面被弹出后继续有效；它代表「这一次打开」。跨页面的状态请放在插件级对象里。</p>
+</div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>宿主渲染与标题栏解析：<a href="PclApp.html">PclApp</a></li>
+<li>详情标题栏：<a href="DetailTitleBar.html">DetailTitleBar</a></li>
+<li>页面与侧边栏注解：<a href="../annotation/PclPage.html"><code>@PclPage</code></a>、<a href="../annotation/PclSidebar.html"><code>@PclSidebar</code></a></li>
+<li>作用域成员：<a href="Contributions.html">Contributions</a></li>
+<li>返回 <a href="index.html">组件目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="Contributions.html"><span class="dir">上一篇</span><span>贡献接口、作用域与 WindowController</span></a><span class="spacer"></span></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/components/Navigation.md" target="_blank" rel="noopener">doc/plugin/components/Navigation.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#一次打开由哪些对象组成">一次打开由哪些对象组成</a></li><li class="lvl-2"><a href="#pageroute">PageRoute</a></li><li class="lvl-3"><a href="#示例构造并读取参数">示例：构造并读取参数</a></li><li class="lvl-3"><a href="#示例给路由生成一个字符串用作-key">示例：给路由生成一个字符串，用作 key</a></li><li class="lvl-2"><a href="#pagesession">PageSession</a></li><li class="lvl-3"><a href="#示例页面与侧边栏共享同一个会话">示例：页面与侧边栏共享同一个会话</a></li><li class="lvl-2"><a href="#pagescope">PageScope</a></li><li class="lvl-3"><a href="#示例页面内打开带参数的详情页修改标题返回">示例：页面内打开带参数的详情页、修改标题、返回</a></li><li class="lvl-2"><a href="#pagenavigator">PageNavigator</a></li><li class="lvl-3"><a href="#示例一直接使用默认实现">示例一：直接使用默认实现</a></li><li class="lvl-3"><a href="#示例二用-log4j-记录导航日志的导航器">示例二：用 Log4j 记录导航日志的导航器</a></li><li class="lvl-2"><a href="#defaultpagenavigator">DefaultPageNavigator</a></li><li class="lvl-3"><a href="#示例只能在子页面里显示的设置页">示例：只能在子页面里显示的设置页</a></li><li class="lvl-3"><a href="#示例用-pclapp-指定初始页面">示例：用 PclApp 指定初始页面</a></li><li class="lvl-2"><a href="#常见组合与坑">常见组合与坑</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

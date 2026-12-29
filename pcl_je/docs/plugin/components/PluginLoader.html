@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PluginLoader、PluginBootstrap 与 LoadedPlugins · PCL-JE 文档</title>
+<meta name="description" content="org.pclje.plugin.loader（JVM 侧）中的加载入口：发现插件与贡献类 → 注册 → 调用生命周期 → 冻结注册表 → 返回可关闭的 LoadedPlugins。" />
+<meta property="og:title" content="PluginLoader、PluginBootstrap 与 LoadedPlugins · PCL-JE 文档" />
+<meta property="og:description" content="org.pclje.plugin.loader（JVM 侧）中的加载入口：发现插件与贡献类 → 注册 → 调用生命周期 → 冻结注册表 → 返回可关闭的 LoadedPlugins。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 组件</span><span class="sep">/</span><span class="cur">PluginLoader、PluginBootstrap 与 LoadedPlugins</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/components/PluginLoader.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="PluginLoader.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item active" href="PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="pluginloaderpluginbootstrap-与-loadedplugins"><code>PluginLoader</code>、<code>PluginBootstrap</code> 与 <code>LoadedPlugins</code></h1>
+<p><code>org.pcl_je.plugin.loader</code>（JVM 侧）中的加载入口：发现插件与贡献类 → 注册 → 调用生命周期 → 冻结注册表 → 返回可关闭的 <code>LoadedPlugins</code>。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/jvmMain/kotlin/org/pcl_je/plugin/loader/PluginLoader.kt">PluginLoader.kt</a></li>
+<li>配置：<a href="PluginConfigLoader.html">PluginConfigLoader</a></li>
+<li>生命周期：<a href="PluginManager.html">PluginManager</a></li>
+</ul>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#pluginbootstrap"><code>PluginBootstrap</code></a></li>
+<li><a href="#pluginloader"><code>PluginLoader</code></a></li>
+<li><a href="#loadedplugins"><code>LoadedPlugins</code></a></li>
+<li><a href="#%E5%8A%A0%E8%BD%BD%E6%B5%81%E7%A8%8B">加载流程</a></li>
+<li><a href="#%E7%B1%BB%E5%8A%A0%E8%BD%BD%E4%B8%8E%E5%A4%96%E9%83%A8-jar">类加载与外部 jar</a></li>
+<li><a href="#%E9%94%99%E8%AF%AF%E4%B8%8E%E6%97%A5%E5%BF%97">错误与日志</a></li>
+<li><a href="#%E7%A4%BA%E4%BE%8B">示例</a></li>
+</ol>
+<hr />
+<h2 id="pluginbootstrap"><code>PluginBootstrap</code></h2>
+<p>一键加载的最简入口，桌面端 <code>Main.kt</code> 就用它。</p>
+<pre><code class="language-kotlin"><span class="kd">object</span><span class="w"> </span><span class="nc">PluginBootstrap</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span>
+<span class="w">        </span><span class="n">configPath</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="n">config</span><span class="p">:</span><span class="w"> </span><span class="n">PluginLoadConfig? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">        </span><span class="n">rootClassLoader</span><span class="p">:</span><span class="w"> </span><span class="n">ClassLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoader</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">.</span><span class="na">classLoader</span><span class="p">,</span>
+<span class="w">        </span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">):</span><span class="w"> </span><span class="n">LoadedPlugins</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>configPath</code></td>
+<td>传给 <code>PluginConfigLoader.load(configPath, rootClassLoader, log)</code> 的显式路径；<code>config</code> 非空时忽略</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>直接提供配置，跳过配置文件查找</td>
+</tr>
+<tr>
+<td><code>rootClassLoader</code></td>
+<td>classpath 扫描与资源查找使用的父类加载器</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>加载日志输出回调；日志统一走 Apache Log4j，格式见 <a href="Log4jAndErrors.html#log4j-%E6%97%A5%E5%BF%97%E8%A7%84%E8%8C%83">Log4jAndErrors</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例最简加载与自定义路径">示例：最简加载与自定义路径</h3>
+<pre><code class="language-kotlin"><span class="c1">// 走配置文件查找流程（显式参数 → 系统属性 → 工作目录 plugins.json → classpath → 默认）</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginBootstrap</span><span class="p">.</span><span class="na">load</span><span class="p">()</span>
+
+<span class="c1">// 指定配置文件</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">loaded2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginBootstrap</span><span class="p">.</span><span class="na">load</span><span class="p">(</span><span class="n">configPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;conf/plugins.json&quot;</span><span class="p">)</span>
+
+<span class="c1">// 直接用代码构造的配置，跳过文件查找</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">loaded3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginBootstrap</span><span class="p">.</span><span class="na">load</span><span class="p">(</span>
+<span class="w">    </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoadConfig</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pluginDirectories</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">&quot;my-plugins&quot;</span><span class="p">),</span>
+<span class="w">        </span><span class="n">failOnError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre>
+<h3 id="示例在-main-中使用并确保退出时关闭">示例：在 <code>main</code> 中使用并确保退出时关闭</h3>
+<pre><code class="language-kotlin"><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginBootstrap</span><span class="p">.</span><span class="na">load</span><span class="p">()</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 启动应用；loaded.registries 已是冻结的只读注册表</span>
+<span class="w">        </span><span class="n">runApp</span><span class="p">(</span><span class="n">loaded</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">loaded</span><span class="p">.</span><span class="na">close</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>PluginBootstrap.load</code> 内部一定先构造配置（若未传 <code>config</code>，则调用 <code>PluginConfigLoader.load</code>），再调用 <code>PluginLoader(...).load()</code>。失败时是否抛异常取决于配置里的 <code>failOnError</code>。</p>
+</div>
+<hr />
+<h2 id="pluginloader"><code>PluginLoader</code></h2>
+<p>可复用的加载器对象（每次 <code>load()</code> 都产生新的结果）。在测试里或需要自定义加载时机时直接使用。</p>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">PluginLoader</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="p">:</span><span class="w"> </span><span class="n">PluginLoadConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoadConfig</span><span class="p">.</span><span class="na">DEFAULT</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">rootClassLoader</span><span class="p">:</span><span class="w"> </span><span class="n">ClassLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoader</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">.</span><span class="na">classLoader</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">log</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">load</span><span class="p">():</span><span class="w"> </span><span class="n">LoadedPlugins</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config</code></td>
+<td>加载配置</td>
+</tr>
+<tr>
+<td><code>rootClassLoader</code></td>
+<td>父类加载器：扫描它的 <code>java.class.path</code> 与 URL（默认系统类加载器）</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>日志输出回调（由 <code>Core</code> 以 Log4j 统一格式输出）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例在测试中加载-fixture">示例：在测试中加载 fixture</h3>
+<pre><code class="language-kotlin"><span class="c1">// 假设测试 fixture 已把插件 jar 放进临时目录</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">tempDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">nio</span><span class="p">.</span><span class="na">file</span><span class="p">.</span><span class="na">Files</span><span class="p">.</span><span class="na">createTempDirectory</span><span class="p">(</span><span class="s">&quot;pcl-plugins-test&quot;</span><span class="p">).</span><span class="na">toFile</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">jar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">java</span><span class="p">.</span><span class="na">io</span><span class="p">.</span><span class="na">File</span><span class="p">(</span><span class="n">tempDir</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fixture-plugin.jar&quot;</span><span class="p">)</span>
+<span class="c1">// ... 构建或复制 jar 到 jar 路径 ...</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoadConfig</span><span class="p">(</span>
+<span class="w">    </span><span class="n">scanClasspath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">              </span><span class="c1">// 只看外部 jar，测试更稳定</span>
+<span class="w">    </span><span class="n">pluginDirectories</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">tempDir</span><span class="p">.</span><span class="na">absolutePath</span><span class="p">),</span>
+<span class="w">    </span><span class="n">pluginDataDirectory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tempDir</span><span class="p">.</span><span class="na">resolve</span><span class="p">(</span><span class="s">&quot;data&quot;</span><span class="p">).</span><span class="na">absolutePath</span><span class="p">,</span>
+<span class="w">    </span><span class="n">failOnError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoader</span><span class="p">(</span><span class="n">config</span><span class="p">).</span><span class="na">load</span><span class="p">()</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">loaded</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">metadata</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span><span class="w">   </span><span class="c1">// 插件已注册并启用</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">.</span><span class="na">pages</span><span class="p">.</span><span class="na">all</span><span class="p">().</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="p">})</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">loaded</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w">                      </span><span class="c1">// 调用 manager.shutdown() 并关闭 URLClassLoader</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>测试插件加载时把 <code>scanClasspath</code> 设为 <code>false</code> 可以避免扫描当前测试类路径上的其他类；<code>failOnError = true</code> 让任何加载错误直接失败，便于定位。</p>
+</div>
+<hr />
+<h2 id="loadedplugins"><code>LoadedPlugins</code></h2>
+<pre><code class="language-kotlin"><span class="kd">class</span><span class="w"> </span><span class="nc">LoadedPlugins</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">registries</span><span class="p">:</span><span class="w"> </span><span class="n">PclRegistries</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">manager</span><span class="p">:</span><span class="w"> </span><span class="n">PluginManager</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="p">:</span><span class="w"> </span><span class="n">PluginLoadConfig</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">internal</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">classLoader</span><span class="p">:</span><span class="w"> </span><span class="n">URLClassLoader? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">plugins</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">PluginInfo</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">close</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registries</code></td>
+<td>加载完成后已冻结的注册表</td>
+</tr>
+<tr>
+<td><code>manager</code></td>
+<td>插件管理器（可查询状态、运行期 <code>enable</code>/<code>disable</code>）</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>实际使用的配置</td>
+</tr>
+<tr>
+<td><code>plugins</code></td>
+<td><code>manager.plugins()</code> 的快照</td>
+</tr>
+<tr>
+<td><code>close()</code></td>
+<td>调用 <code>manager.shutdown()</code>，然后关闭外部 jar 的 <code>URLClassLoader</code>（忽略关闭异常）</td>
+</tr>
+<tr>
+<td><code>classLoader</code></td>
+<td>实现细节：<code>pluginDirectories</code> 中 jar 的共享类加载器；没有外部 jar 时为 <code>null</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例查询状态与安全关闭">示例：查询状态与安全关闭</h3>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginBootstrap</span><span class="p">.</span><span class="na">load</span><span class="p">()</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">loaded</span><span class="p">.</span><span class="na">plugins</span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;</span><span class="si">${</span><span class="n">info</span><span class="p">.</span><span class="na">metadata</span><span class="p">.</span><span class="na">id</span><span class="si">}</span><span class="s">: </span><span class="si">${</span><span class="n">info</span><span class="p">.</span><span class="na">state</span><span class="si">}</span><span class="s"> (来源 </span><span class="si">${</span><span class="n">info</span><span class="p">.</span><span class="na">source</span><span class="si">}</span><span class="s">)&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;页面：</span><span class="si">${</span><span class="n">loaded</span><span class="p">.</span><span class="na">registries</span><span class="p">.</span><span class="na">pages</span><span class="p">.</span><span class="na">all</span><span class="p">().</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">title</span><span class="w"> </span><span class="p">}</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;已禁用：</span><span class="si">${</span><span class="n">loaded</span><span class="p">.</span><span class="na">config</span><span class="p">.</span><span class="na">disabledPlugins</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// 运行期禁用某个插件（不会撤销界面注册，只会调用 onDisable）</span>
+<span class="w">    </span><span class="n">loaded</span><span class="p">.</span><span class="na">manager</span><span class="p">.</span><span class="na">disable</span><span class="p">(</span><span class="s">&quot;com.example:demo&quot;</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">loaded</span><span class="p">.</span><span class="na">close</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre>
+<div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
+<p>关闭应用时调用 <code>close()</code>；<code>Main.kt</code> 在两个位置调用了它：窗口 <code>onCloseRequest</code> 与 <code>DisposableEffect(Unit){ onDispose { loaded.close() } }</code>。重复调用是幂等的：插件都已是 <code>DISABLED</code> 后不会再触发 <code>onDisable</code>，<code>URLClassLoader.close()</code> 也可重复调用。</p>
+</div>
+<hr />
+<h2 id="加载流程">加载流程</h2>
+<p><code>PluginLoader.load()</code> 依次执行：</p>
+<ol>
+<li><strong>收集外部 jar</strong>：遍历 <code>config.pluginDirectories</code>（相对路径解析到当前工作目录；不存在/非目录被跳过），递归找出所有 <code>.jar</code> 文件（路径排序后的列表，去重）。</li>
+<li><strong>创建类加载器</strong>：若找到 jar，创建一个 <code>URLClassLoader(jarUrls, rootClassLoader)</code>，<strong>父优先</strong>（先找应用类路径，再找插件 jar）；否则为 <code>null</code>。</li>
+<li><strong>扫描候选类</strong>：
+<ul>
+<li>外部 jar 中的类（扫描 jar 条目，跳过 <code>META-INF/</code>、<code>module-info</code>、<code>package-info</code>、类名含 <code>$</code> 的嵌套/匿名类）；</li>
+<li><code>config.scanClasspath == true</code> 时，扫描 <code>rootClassLoader</code> 可见的类路径（<code>java.class.path</code> 与父 <code>URLClassLoader</code> 的 URL），按 <code>scanPackages</code> 过滤（类名等于包名或以 <code>&lt;包名&gt;.</code> 开头）；</li>
+<li><code>config.explicitPlugins</code> 中的类名；若不在已收集集合里，最后用 <code>Class.forName(className, false, 外部加载器或 root)</code> 兜底。</li>
+<li>用 <code>putIfAbsent</code> 合并：同时出现在外部 jar 与类路径的同名类，<strong>外部 jar 优先</strong>。</li>
+</ul>
+</li>
+<li><strong>第一遍：注册插件类</strong>（标注 <code>@PclPlugin</code> 的候选）：
+<ul>
+<li>注解 <code>id</code> 为空白时回退为类全名；</li>
+<li><code>enabled == false</code> 或 <code>id ∈ disabledPlugins</code> → <code>Core</code> 记录 <code>skipped disabled plugin &lt;id&gt; (&lt;类名&gt;)</code> 并跳过；</li>
+<li>类未实现 <code>Plugin</code> 接口 → <code>Core</code> 记录 <code>ERROR</code>：<code>@PclPlugin class &lt;类名&gt; must implement org.pcl_je.plugin.Plugin</code>；</li>
+<li>实例化（<code>getDeclaredConstructor().apply { isAccessible = true }.newInstance()</code>）并 <code>manager.register(...)</code>，显示名留空时用 <code>id</code>，<code>source</code> 为类名。</li>
+<li>没有任何 <code>@PclPlugin</code> 注解的显式类 → <code>Core</code> 记录 <code>explicit plugin &lt;类名&gt; is missing @PclPlugin annotation</code>。</li>
+</ul>
+</li>
+<li><strong>第二遍：发现贡献类</strong>（<code>discoverContributions == true</code> 时）：依次处理 <code>@PclPage</code> → <code>@PclSidebar</code> → <code>@PclTitleBar</code> → <code>@PclTitleBarButton</code>：
+<ul>
+<li>注解 <code>enabled == false</code>、<code>plugin ∈ disabledPlugins</code> → 跳过（<code>Core</code> 记录 <code>skipped page/sidebar/titlebar/titlebar button …: owning plugin '&lt;id&gt;' is not loaded</code>）；</li>
+<li><code>plugin</code> 非空且不属于已注册插件 ID → 同样跳过；</li>
+<li>其余实例化（无参构造即可，构造器自动设可访问）并校验实现的接口（页面 / 侧边栏 / 标题栏 / 按钮），再登记到对应注册表；</li>
+<li>ID：页面与按钮必填；侧边栏空白回退类名；标题栏空白回退 <code>&quot;titlebar:&lt;类名&gt;&quot;</code>；同一类上的多个贡献注解都会处理（后注册的重复 ID 会抛 <code>RegisterConflictError</code>）。</li>
+<li>贡献类实现接口的 <code>iconSvg</code> 会读入对应的 <code>PageDescriptor.iconSvg</code> / <code>TitleBarButtonDescriptor.iconSvg</code>。</li>
+</ul>
+</li>
+<li><strong>调用生命周期</strong>：<code>manager.loadAll()</code>（按 <code>order</code> 升序调用 <code>onLoad</code> → <code>onEnable</code>）。</li>
+<li><strong>冻结注册表</strong>：<code>registries.freeze()</code>。</li>
+<li><strong>统计日志</strong>：<code>Core</code> 输出 <code>loaded &lt;N&gt; plugins, pages=&lt;a&gt; sidebars=&lt;b&gt; titlebars=&lt;c&gt; titlebarButtons=&lt;d&gt;</code>。</li>
+<li>返回 <code>LoadedPlugins(registries, manager, config, 外部类加载器)</code>。</li>
+</ol>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>第一遍只注册 <code>@PclPlugin</code> 类，第二遍才处理贡献——所以一个插件可以把自己的页面、侧边栏、标题栏放在任意包/类里，只要 <code>plugin = &quot;&lt;该插件 id&gt;&quot;</code>；但贡献类的 <code>plugin</code> 必须指向一个<strong>已注册</strong>的插件 ID，否则会被跳过并记录日志。</p>
+</div>
+<hr />
+<h2 id="类加载与外部-jar">类加载与外部 jar</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外部 jar 来源</td>
+<td><code>pluginDirectories</code> 下的 <code>.jar</code>（递归、路径排序、去重）。不存在/非目录的目录会被跳过</td>
+</tr>
+<tr>
+<td>类加载器</td>
+<td>所有外部 jar 共用一个 <code>URLClassLoader</code>，父类加载器是 <code>rootClassLoader</code>；父优先</td>
+</tr>
+<tr>
+<td>应用类路径</td>
+<td><code>scanClasspath = true</code> 时才会扫描；扫描的是 <code>java.class.path</code> 与父 URL 类加载器中的 URL（类路径本身并不会被整体加载，而是逐个类按包过滤）</td>
+</tr>
+<tr>
+<td>jar 内嵌套 jar</td>
+<td>不加载</td>
+</tr>
+<tr>
+<td>嵌套类 / 匿名类</td>
+<td>文件名含 <code>$</code> 的被跳过</td>
+</tr>
+<tr>
+<td>重复类</td>
+<td>同名类已收集过则保留先发现的（外部 jar 优先于类路径）</td>
+</tr>
+<tr>
+<td>显式指定</td>
+<td><code>explicitPlugins</code> 的类即使包不在 <code>scanPackages</code> 内也会被检查；有 <code>@PclPlugin</code> 就当插件，否则记一条日志</td>
+</tr>
+<tr>
+<td>共享依赖</td>
+<td>外部 jar 的依赖（父加载器里没有的类）需要和插件 jar 放在同一目录（都会被加入 URLClassLoader）</td>
+</tr>
+<tr>
+<td>热重载</td>
+<td>不支持；修改插件后重新加载/重启应用</td>
+</tr>
+<tr>
+<td>关闭</td>
+<td><code>LoadedPlugins.close()</code> 关闭外部 jar 的类加载器，并调用所有已启用插件的 <code>onDisable</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="doc-alert doc-alert-important" role="note"><p class="doc-alert-title">Important</p>
+<p>类加载是父优先的。如果插件 jar 里打包了与应用<strong>同名</strong>的类（例如重复打包了应用 API），实际加载的是父加载器中的版本。</p>
+</div>
+<hr />
+<h2 id="错误与日志">错误与日志</h2>
+<p>所有日志都走 Apache Log4j，完整格式为 <code>@$name [$class.$functionName:$line $logLevel](yyyy-mm-dd HH:MM:SS'MS) $message</code>（见 <a href="Log4jAndErrors.html#log4j-%E6%97%A5%E5%BF%97%E8%A7%84%E8%8C%83">Log4jAndErrors</a>）；加载器自己的日志 <code>$name</code> 统一为 <code>Core</code>。下表 <code>$message</code> 只列正文：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>$message</code></th>
+<th>级别</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>failed to load class …</code> / <code>failed to instantiate …</code> / <code>failed to load plugin 'x': &lt;msg&gt;</code></td>
+<td><code>ERROR</code></td>
+<td>类/实例化/注册/扫描失败</td>
+<td><code>failed to load class com.example.Foo from ...: &lt;msg&gt;</code></td>
+</tr>
+<tr>
+<td><code>explicit plugin &lt;类名&gt; is missing @PclPlugin annotation</code></td>
+<td><code>WARN</code></td>
+<td>explicitPlugins 的类没有 <code>@PclPlugin</code></td>
+<td><code>explicit plugin com.example.X is missing @PclPlugin annotation</code></td>
+</tr>
+<tr>
+<td><code>skipped disabled plugin &lt;id&gt; (&lt;类名&gt;)</code></td>
+<td><code>INFO</code></td>
+<td>被配置或注解禁用的插件</td>
+<td>不注册、不启用</td>
+</tr>
+<tr>
+<td><code>skipped page/sidebar/titlebar/titlebar button …</code></td>
+<td><code>WARN</code></td>
+<td>贡献类被禁用或其归属插件未加载</td>
+<td>不注册</td>
+</tr>
+<tr>
+<td><code>failed to enable &lt;id&gt;: &lt;message&gt;</code></td>
+<td><code>ERROR</code></td>
+<td>生命周期抛出异常</td>
+<td><code>manager</code> 记录状态 <code>FAILED</code></td>
+</tr>
+<tr>
+<td><code>enabled &lt;id&gt; …</code> / <code>disabled &lt;id&gt;</code></td>
+<td><code>INFO</code></td>
+<td>生命周期成功</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>invalid JSON: …</code> 等配置日志</td>
+<td><code>ERROR</code> / <code>WARN</code></td>
+<td>配置文件读取/解析问题</td>
+<td>见 <a href="PluginConfigLoader.html">PluginConfigLoader</a></td>
+</tr>
+<tr>
+<td><code>page '…' references unknown titlebar '…', falling back to default</code></td>
+<td><code>WARN</code></td>
+<td>页面引用了不存在的标题栏</td>
+<td>回退默认标题栏，见 <a href="PclRegistries.html#titlebarfor">PclRegistries</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>当 <code>config.failOnError == true</code> 时，加载错误会抛出：优先抛原始异常（如类加载/实例化异常），没有原始异常时抛 <code>IllegalStateException</code>；生命周期异常由 <code>PluginManager</code> 重抛。</p>
+<h3 id="示例捕获加载失败">示例：捕获加载失败</h3>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PluginLoader</span><span class="p">(</span><span class="n">PluginLoadConfig</span><span class="p">(</span><span class="n">failOnError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)).</span><span class="na">load</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="n">Throwable</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">&quot;插件加载失败：</span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="na">message</span><span class="si">}</span><span class="s">&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="na">printStackTrace</span><span class="p">()</span>
+<span class="w">    </span><span class="kc">null</span>
+<span class="p">}</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="k">return</span>
+</code></pre>
+<div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
+<p><code>RegisterConflictError</code> 继承 <code>Error</code> 而不是 <code>Exception</code>，只捕获 <code>Exception</code> 会漏掉它。</p>
+</div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p>日志行示例：<code>@Core [PluginManager.load:59 INFO](2026-12-26 13:52:05'214) enabled com.example:demo (Demo 插件 1.0.0) &lt;- com.example.demo.DemoPlugin</code>。插件自己的日志用插件显示名作为 <code>$name</code>，如 <code>@SimplePlugin</code>。</p>
+</div>
+<hr />
+<h2 id="示例">示例</h2>
+<h3 id="示例配置多个加载目录与禁用">示例：配置多个加载目录与禁用</h3>
+<pre><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;scanPackages&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;org.pcl_je&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;com.example&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;pluginDirectories&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;plugins&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;plugins-dev&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;disabledPlugins&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;com.example:demo&quot;</span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例组合多个加载器应用启动并加载额外插件">示例：组合多个加载器（应用启动并加载额外插件）</h3>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoader</span><span class="p">(</span><span class="n">PluginLoadConfig</span><span class="p">(</span><span class="n">pluginDirectories</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span><span class="p">())).</span><span class="na">load</span><span class="p">()</span>
+<span class="c1">// base.registries 已冻结，无法再追加贡献点；需要追加时应该在加载前把所有目录/类写进配置，</span>
+<span class="c1">// 或者在 Plugin 的 onLoad 中注册。</span>
+</code></pre>
+<div class="doc-alert doc-alert-tip" role="note"><p class="doc-alert-title">Tip</p>
+<p>需要「运行期加载新插件」目前不支持：注册表在加载完成后已冻结。请修改配置后重启，或使用 <code>PluginManager</code> 禁用/启用已加载的插件。</p>
+</div>
+<h3 id="示例pluginloader-与-pluginbootstrap-的关系">示例：<code>PluginLoader</code> 与 <code>PluginBootstrap</code> 的关系</h3>
+<pre><code class="language-kotlin"><span class="c1">// PluginBootstrap 的实现思路等价于：</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginConfigLoader</span><span class="p">.</span><span class="na">load</span><span class="p">(</span><span class="n">configPath</span><span class="p">,</span><span class="w"> </span><span class="n">rootClassLoader</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PluginLoader</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">rootClassLoader</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">).</span><span class="na">load</span><span class="p">()</span>
+</code></pre>
+<h2 id="相关">相关</h2>
+<ul>
+<li>配置：<a href="PluginConfigLoader.html">PluginConfigLoader</a></li>
+<li>生命周期：<a href="PluginManager.html">PluginManager</a></li>
+<li>冻结与查询：<a href="PclRegistries.html">PclRegistries</a></li>
+<li>宿主界面：<a href="PclApp.html">PclApp</a></li>
+<li>返回 <a href="index.html">组件目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="PluginConfigLoader.html"><span class="dir">上一篇</span><span>PluginConfigLoader 与 PluginLoadConfig</span></a><a class="next" href="BuiltinContributions.html"><span class="dir">下一篇</span><span>内置贡献点与 BuiltinPlugin</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/components/PluginLoader.md" target="_blank" rel="noopener">doc/plugin/components/PluginLoader.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#目录">目录</a></li><li class="lvl-2"><a href="#pluginbootstrap">PluginBootstrap</a></li><li class="lvl-3"><a href="#示例最简加载与自定义路径">示例：最简加载与自定义路径</a></li><li class="lvl-3"><a href="#示例在-main-中使用并确保退出时关闭">示例：在 main 中使用并确保退出时关闭</a></li><li class="lvl-2"><a href="#pluginloader">PluginLoader</a></li><li class="lvl-3"><a href="#示例在测试中加载-fixture">示例：在测试中加载 fixture</a></li><li class="lvl-2"><a href="#loadedplugins">LoadedPlugins</a></li><li class="lvl-3"><a href="#示例查询状态与安全关闭">示例：查询状态与安全关闭</a></li><li class="lvl-2"><a href="#加载流程">加载流程</a></li><li class="lvl-2"><a href="#类加载与外部-jar">类加载与外部 jar</a></li><li class="lvl-2"><a href="#错误与日志">错误与日志</a></li><li class="lvl-3"><a href="#示例捕获加载失败">示例：捕获加载失败</a></li><li class="lvl-2"><a href="#示例">示例</a></li><li class="lvl-3"><a href="#示例配置多个加载目录与禁用">示例：配置多个加载目录与禁用</a></li><li class="lvl-3"><a href="#示例组合多个加载器应用启动并加载额外插件">示例：组合多个加载器（应用启动并加载额外插件）</a></li><li class="lvl-3"><a href="#示例pluginloader-与-pluginbootstrap-的关系">示例：PluginLoader 与 PluginBootstrap 的关系</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

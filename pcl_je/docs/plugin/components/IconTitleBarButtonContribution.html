@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IconTitleBarButtonContribution · PCL-JE 文档</title>
+<meta name="description" content="org.pclje.ui.plugin.host.IconTitleBarButtonContribution 是一个写「图标 + 点击动作」按钮的抽象基类。它实现 TitleBarButtonContribution：渲染一个方形圆角按钮，内含 13dp 的 SVG 图标，点击时调用 onClick(scope)。" />
+<meta property="og:title" content="IconTitleBarButtonContribution · PCL-JE 文档" />
+<meta property="og:description" content="org.pclje.ui.plugin.host.IconTitleBarButtonContribution 是一个写「图标 + 点击动作」按钮的抽象基类。它实现 TitleBarButtonContribution：渲染一个方形圆角按钮，内含 13dp 的 SVG 图标，点击时调用 onClick(scope)。" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>插件 · 组件</span><span class="sep">/</span><span class="cur">IconTitleBarButtonContribution</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/plugin/components/IconTitleBarButtonContribution.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="IconTitleBarButtonContribution.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">30 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group" open><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item active" href="IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 30 篇 · 同步于 2026-12-29<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="icontitlebarbuttoncontribution"><code>IconTitleBarButtonContribution</code></h1>
+<p><code>org.pcl_je.ui.plugin.host.IconTitleBarButtonContribution</code> 是一个写「图标 + 点击动作」按钮的抽象基类。它实现 <code>TitleBarButtonContribution</code>：渲染一个方形圆角按钮，内含 13dp 的 SVG 图标，点击时调用 <code>onClick(scope)</code>。</p>
+<ul>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/plugin/host/IconTitleBarButtonContribution.kt">IconTitleBarButtonContribution.kt</a></li>
+<li>按钮接口：<a href="Contributions.html#titlebarbuttoncontribution">Contributions</a></li>
+<li>内置窗口按钮：<a href="BuiltinContributions.html">BuiltinContributions</a></li>
+</ul>
+<h2 id="类签名">类签名</h2>
+<pre><code class="language-kotlin"><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">IconTitleBarButtonContribution</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonContribution</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span>
+
+<span class="w">    </span><span class="kd">open</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSize</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">13.</span><span class="n">dp</span>
+
+<span class="w">    </span><span class="kd">open</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">tintColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="k">get</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span>
+
+<span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onClick</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span>
+
+<span class="w">    </span><span class="nd">@Composable</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">Content</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>成员</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iconSvg</code></td>
+<td>按钮图标的备选来源（SVG 文本）。基类优先使用 <code>scope.descriptor.iconSvg</code>（来自按钮接口实例或手动注册时传入），若为空或空白才用这里的 <code>iconSvg</code></td>
+</tr>
+<tr>
+<td><code>iconSize</code></td>
+<td>图标边长，默认 <code>13.dp</code>；按钮外壳为 <code>iconSize + 15.dp</code>（默认 28dp），点击区域为圆角 15dp 的 <code>RippleBox</code></td>
+</tr>
+<tr>
+<td><code>tintColor</code></td>
+<td>图标着色，默认白色（<code>ColorFilter.tint</code>）</td>
+</tr>
+<tr>
+<td><code>onClick(scope)</code></td>
+<td>点击回调，<code>protected</code>；由 <code>Content</code> 在点击时调用</td>
+</tr>
+<tr>
+<td><code>Content(scope)</code></td>
+<td>渲染实现：<code>RippleBox</code> + <code>Image(svgStringToPainter(...))</code>，内容描述取 <code>descriptor.tooltip</code>，为空时用 <code>descriptor.id</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="示例带图标的按钮返回上一页">示例：带图标的按钮（返回上一页）</h3>
+<pre><code class="language-kotlin"><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">BACK_SVG</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s">&quot;&quot;&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path fill=&quot;#FFFFFF&quot; d=&quot;M15 5l-7 7 7 7z&quot;/&gt;&lt;/svg&gt;&quot;&quot;&quot;</span>
+
+<span class="nd">@PclTitleBarButton</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/back&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;pcl:titlebar/detail&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">START</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;返回上一页&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">BackTitleBarButton</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IconTitleBarButtonContribution</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BACK_SVG</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onClick</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">navigator</span><span class="o">?.</span><span class="na">back</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例自定义图标大小与颜色最大化--还原">示例：自定义图标大小与颜色（最大化 / 还原）</h3>
+<pre><code class="language-kotlin"><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">MAXIMIZE_SVG</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s">&quot;&quot;&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;10&quot; height=&quot;10&quot; rx=&quot;1.5&quot; fill=&quot;none&quot; stroke=&quot;#FFFFFF&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&quot;&quot;&quot;</span>
+
+<span class="nd">@PclTitleBarButton</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/maximize&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;最大化 / 还原&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">MaximizeTitleBarButton</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IconTitleBarButtonContribution</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAXIMIZE_SVG</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSize</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12.</span><span class="n">dp</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">tintColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="m">0</span><span class="n">xFFDDE7FF</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onClick</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">window</span><span class="p">.</span><span class="na">toggleMaximize</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例按钮里打开子页面">示例：按钮里打开子页面</h3>
+<pre><code class="language-kotlin"><span class="kd">private</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">INFO_SVG</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s">&quot;&quot;&quot;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 16&quot;&gt;&lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6.5&quot; fill=&quot;none&quot; stroke=&quot;#FFFFFF&quot; stroke-width=&quot;1.4&quot;/&gt;&lt;path fill=&quot;#FFFFFF&quot; d=&quot;M7.2 7h1.6v4.2H7.2zM7.2 4.8h1.6v1.4H7.2z&quot;/&gt;&lt;/svg&gt;&quot;&quot;&quot;</span>
+
+<span class="nd">@PclTitleBarButton</span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/info&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">START</span><span class="p">,</span>
+<span class="w">    </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">90</span><span class="p">,</span>
+<span class="w">    </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;打开详情&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:demo&quot;</span>
+<span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">InfoTitleBarButton</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IconTitleBarButtonContribution</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">iconSvg</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INFO_SVG</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">onClick</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span><span class="w"> </span><span class="n">TitleBarButtonScope</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">scope</span><span class="p">.</span><span class="na">navigator</span><span class="o">?.</span><span class="na">push</span><span class="p">(</span>
+<span class="w">            </span><span class="n">pageId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:page/detail&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">args</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mapOf</span><span class="p">(</span><span class="s">&quot;from&quot;</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">selectedPageId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="示例手动注册时使用图标设置器">示例：手动注册时使用图标设置器</h3>
+<pre><code class="language-kotlin"><span class="n">context</span><span class="p">.</span><span class="na">registries</span><span class="p">.</span><span class="na">titleBarButtons</span><span class="p">.</span><span class="na">register</span><span class="p">(</span>
+<span class="w">    </span><span class="n">TitleBarButtonDescriptor</span><span class="p">(</span>
+<span class="w">        </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar-button/manual&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">order</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">40</span><span class="p">,</span>
+<span class="w">        </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TitleBarButtonPosition</span><span class="p">.</span><span class="na">END</span><span class="p">,</span>
+<span class="w">        </span><span class="n">titleBarId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;com.example:titlebar/minimal&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">tooltip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;手动按钮&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="n">iconSvg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INFO_SVG</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="c1">// 方式 1：直接绘制自己的按钮</span>
+<span class="w">        </span><span class="n">TextButton</span><span class="p">(</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scope</span><span class="p">.</span><span class="na">window</span><span class="p">.</span><span class="na">close</span><span class="p">()</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;×&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span>
+</code></pre>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>IconTitleBarButtonContribution</code> 的 <code>Content</code> 会优先使用 <code>scope.descriptor.iconSvg</code>（来自 <code>TitleBarButtonContribution</code> 实例的 <code>iconSvg</code> 属性，加载器会把它写入描述符）。因此如果你在子类里覆盖了 <code>iconSvg</code>，注解加载时描述符里已经有值，两处一致即可；想动态换图标，只能通过自定义 <code>TitleBarButtonContribution</code>（直接读 <code>scope</code> 或其他状态），因为基类本身不做动态切换。</p>
+</div>
+<h2 id="常见问题">常见问题</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按钮看不见</td>
+<td><code>iconSvg</code> 为空或非 SVG；描述符里是空白，基类回退后仍为空</td>
+<td>提供一个有效 SVG 字符串，或直接使用 <code>TitleBarButtonContribution</code> 设文字</td>
+</tr>
+<tr>
+<td>图标颜色不随主题</td>
+<td><code>tintColor</code> 默认白色，且 <code>ColorFilter.tint</code> 会覆盖 SVG 自带颜色</td>
+<td>覆盖 <code>tintColor</code> 或自定义 <code>Content</code></td>
+</tr>
+<tr>
+<td>点击没反应</td>
+<td><code>onClick</code> 里用的 <code>scope.navigator</code> 为 <code>null</code>（例如脱离 <code>PclApp</code> 单独测试时）</td>
+<td>在完整 <code>PclApp</code> 环境里验证；或空安全处理</td>
+</tr>
+<tr>
+<td>桌面测试不弹窗</td>
+<td><code>WindowController</code> 是测试桩</td>
+<td>用 <code>FakeWindowController</code> 记录调用</td>
+</tr>
+<tr>
+<td>图标只显示一角 / 被放大或裁剪（例如窗口最小化、关闭按钮）</td>
+<td><code>SvgPainter</code> 用 <code>setContainerSize</code> 强制改尺寸会破坏已有 <code>viewBox</code> 的 SVG</td>
+<td>保持 SVG 的 <code>viewBox</code> 不变，只改根 <code>&lt;svg&gt;</code> 的 <code>width</code> / <code>height</code>（<code>svgStringToPainter</code> 已按此处理，无需在插件里额外缩放）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="相关">相关</h2>
+<ul>
+<li>默认标题栏与按钮组：<a href="DefaultTitleBar.html">DefaultTitleBar</a></li>
+<li>详情标题栏：<a href="DetailTitleBar.html">DetailTitleBar</a></li>
+<li>按钮作用域：<a href="Contributions.html#titlebarbuttonscope">Contributions</a></li>
+<li>返回 <a href="index.html">组件目录</a> · <a href="../index.html">插件文档引导</a> · <a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="DetailTitleBar.html"><span class="dir">上一篇</span><span>DetailTitleBar</span></a><a class="next" href="Log4jAndErrors.html"><span class="dir">下一篇</span><span>Log4j 日志与异常</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/plugin/components/IconTitleBarButtonContribution.md" target="_blank" rel="noopener">doc/plugin/components/IconTitleBarButtonContribution.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#类签名">类签名</a></li><li class="lvl-3"><a href="#示例带图标的按钮返回上一页">示例：带图标的按钮（返回上一页）</a></li><li class="lvl-3"><a href="#示例自定义图标大小与颜色最大化--还原">示例：自定义图标大小与颜色（最大化 / 还原）</a></li><li class="lvl-3"><a href="#示例按钮里打开子页面">示例：按钮里打开子页面</a></li><li class="lvl-3"><a href="#示例手动注册时使用图标设置器">示例：手动注册时使用图标设置器</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
