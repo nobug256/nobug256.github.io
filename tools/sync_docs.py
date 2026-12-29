@@ -859,16 +859,20 @@ def git_snapshot(cfg: dict) -> str:
     return "unknown"
 
 
-def commit_and_push(cfg: dict, message: str, push: bool) -> bool:
+def commit_and_push(cfg: dict, source_commit: str, page_count: int, push: bool) -> bool:
     section = cfg["section_dir"]
     add = run_git(["add", "--", section], check=False)
     if add.returncode != 0:
         log("git add 失败：{}".format((add.stderr or add.stdout).strip()), "ERROR")
         return False
     status = run_git(["status", "--porcelain", "--", section], check=False)
-    if not status.stdout.strip():
+    changed_lines = [ln for ln in (status.stdout or "").splitlines() if ln.strip()]
+    if not changed_lines:
         log("pcl_je/ 无变化，跳过提交", "INFO")
         return False
+    message = "docs(pcl_je): sync from PCL-JE@{} ({} 篇, {} 个文件变化)".format(
+        source_commit, page_count, len(changed_lines)
+    )
     commit = run_git(["commit", "-m", message, "--", section], check=False)
     if commit.returncode != 0:
         log("git commit 失败：{}".format((commit.stderr or commit.stdout).strip()), "ERROR")
@@ -1086,17 +1090,12 @@ def sync(no_git: bool = False, push: bool = True, check_only: bool = False) -> i
     save_state(state)
 
     log("同步完成：文档 {} 篇，更新 {} 个文件，删除 {} 个文件".format(len(pages), len(changed), len(removed)), "INFO")
-    if not changed and not removed:
-        return 0
 
     if no_git:
         log("--no-git：跳过 git 操作", "INFO")
         return 0
 
-    message = "docs(pcl_je): sync from PCL-JE@{} ({} 篇, {} 个文件变化)".format(
-        source_commit, len(pages), len(changed) + len(removed)
-    )
-    commit_and_push(cfg, message, push)
+    commit_and_push(cfg, source_commit, len(pages), push)
     return 0
 
 
