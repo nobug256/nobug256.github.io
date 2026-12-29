@@ -1,0 +1,13 @@
+{
+  "doc_dir": "E:\\Kotlin\\PCL_JE\\doc",
+  "doc_repo_dir": "E:\\Kotlin\\PCL_JE",
+  "repo_url": "https://github.com/nobug256/PCL-Java-Edition",
+  "repo_branch": "main",
+  "doc_repo_path": "doc",
+  "section_dir": "pcl_je",
+  "git_remote": "origin",
+  "git_branch": "main",
+  "debounce_seconds": 3,
+  "push_retries": 3,
+  "push_retry_delay_seconds": 5
+}

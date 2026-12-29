@@ -3,3 +3,8 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 *.log
+
+tools/logs/
+tools/.sync.lock
+tools/__pycache__/
+tools/*.pyc

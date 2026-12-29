@@ -1,0 +1,119 @@
+/* =========================================================
+   PCL-JE 宣传页专用样式（复用主站 assets/css/style.css 的变量与组件）
+   ========================================================= */
+
+.p-hero {
+  position: relative;
+  padding: calc(var(--nav-h) + 74px) 0 56px;
+}
+.p-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+.p-hero .hero-title { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.p-hero .hero-lead { max-width: 680px; color: var(--text-dim); font-size: 17px; line-height: 1.8; }
+.p-hero .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+.doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.24s var(--ease), border-color 0.24s, background-color 0.24s;
+}
+.doc-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+  text-decoration: none;
+}
+.doc-card .dc-head { display: flex; align-items: center; gap: 10px; }
+.doc-card .dc-title { font-weight: 700; font-size: 16px; color: var(--text); }
+.doc-card .dc-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.doc-card .dc-desc { font-size: 13.5px; color: var(--text-dim); line-height: 1.7; }
+.doc-card .dc-go { font-size: 13px; color: var(--a2); margin-top: 4px; }
+
+.p-code {
+  position: relative;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-soft) 88%, var(--a1) 4%);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "JetBrains Mono", monospace;
+  font-size: 13.2px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  overflow-x: auto;
+  text-align: left;
+}
+.p-code .tok-k { color: #c4b5fd; }
+.p-code .tok-s { color: #86efac; }
+.p-code .tok-c { color: var(--text-faint); }
+.p-code .tok-f { color: #67e8f9; }
+[data-theme="light"] .p-code .tok-k { color: #7c3aed; }
+[data-theme="light"] .p-code .tok-s { color: #15803d; }
+[data-theme="light"] .p-code .tok-f { color: #0e7490; }
+
+.p-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 26px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .p-split { grid-template-columns: 1fr; }
+}
+
+.p-steps { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.p-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  color: var(--text-dim);
+}
+.p-step .num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.p-step b { color: var(--text); font-weight: 600; }
+
+.p-meta {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.p-meta span b { color: var(--text-dim); font-weight: 600; }
