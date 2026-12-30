@@ -2,7 +2,7 @@
 
 `org.pcl_je.launcherMc` 中的微软正版登录：设备码（Device Code）流程 → 微软令牌 → Xbox Live → XSTS → Minecraft 令牌 → 档案，以及离线账号辅助函数。
 
-- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)（第六节、第七节）
+- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)
 - 启动入口：[Launcher.md](Launcher.md)
 - 日志规范：[Log4jAndErrors](../plugin/components/Log4jAndErrors.md)
 - 返回 [启动器文档引导](README.md)

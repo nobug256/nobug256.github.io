@@ -2,7 +2,7 @@
 
 `org.pcl_je.launcherMc` 的两个阻塞式启动函数：`launchMc` 直接拼命令行启动，`launchMcFromJson` 读取版本 JSON + 版本设置后交给 `launchMc`；以及配套的 Java 运行时选择、版本 JSON 合并、参数处理。
 
-- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)（第一、七之二、八、九、十、十一节）
+- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)
 - 版本与设置：[Versions.md](Versions.md)
 - 账号登录：[MicrosoftAuth.md](MicrosoftAuth.md)
 - 日志规范：[Log4jAndErrors](../plugin/components/Log4jAndErrors.md)

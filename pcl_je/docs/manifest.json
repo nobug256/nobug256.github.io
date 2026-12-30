@@ -1,8 +1,8 @@
 {
   "project": "PCL-JE",
-  "synced_at": "2026-12-29",
-  "source_commit": "c483934",
-  "doc_hash": "9e3e8a5338f5766e27ee6de08f61dc31422ae6d83b1186ba23c77f33f17c07e7",
+  "synced_at": "2026-12-30",
+  "source_commit": "7b029b2",
+  "doc_hash": "84dfd35706f6e25950e2a3cb1644cf00c4f8de7fcd25b9fd2611239645af2b66",
   "page_count": 30,
   "groups": [
     {
@@ -43,19 +43,19 @@
           "title": "启动入口：launchMc 与 launchMcFromJson",
           "route": "launcher/Launcher.html",
           "source": "launcher/Launcher.md",
-          "updated": "2026-12-29"
+          "updated": "2026-12-30"
         },
         {
           "title": "微软账号登录与离线账号",
           "route": "launcher/MicrosoftAuth.html",
           "source": "launcher/MicrosoftAuth.md",
-          "updated": "2026-12-29"
+          "updated": "2026-12-30"
         },
         {
           "title": "版本扫描、版本隔离与版本设置",
           "route": "launcher/Versions.html",
           "source": "launcher/Versions.md",
-          "updated": "2026-12-29"
+          "updated": "2026-12-30"
         }
       ]
     },

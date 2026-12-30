@@ -2,7 +2,7 @@
 
 `org.pcl_je.launcherMc` 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：`getVersionList`、`VersionInfo`、`detectIsolatedGameDir`、`resolveGameDir`、`VersionSettings`。
 
-- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)（第四节、第五节）
+- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)
 - 启动入口：[Launcher.md](Launcher.md)
 - 日志规范：[Log4jAndErrors](../plugin/components/Log4jAndErrors.md)
 - 返回 [启动器文档引导](README.md)
