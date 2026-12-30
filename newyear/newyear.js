@@ -431,12 +431,14 @@
     window.setInterval(update, 500);
   })();
 
-  /* ---------- 9. danmaku ---------- */
+  /* ---------- 9. danmaku (live server + local fallback) ---------- */
   (function initDanmaku() {
     var stage = $('#danmakuStage');
     var layer = $('#danmakuLayer');
     var emptyEl = $('#danmakuEmpty');
     var countEl = $('#danmakuCount');
+    var statusEl = $('#danmakuStatus');
+    var statusTextEl = $('#danmakuStatusText');
     var card = $('#danmakuCard');
     var form = $('#danmakuForm');
     var input = $('#danmakuInput');
@@ -446,6 +448,7 @@
     if (!stage || !layer || !form || !input) return;
 
     var KEY = 'nobug256-newyear-danmaku-v1';
+    var CLIENT_KEY = 'nobug256-newyear-client-id-v1';
     var COLORS = ['gold', 'red', 'pink', 'jade', 'sky', 'violet', 'cream'];
     var SEEDS = [
       { text: '新年快乐！愿新岁胜旧年', color: 'gold' },
@@ -465,24 +468,80 @@
       '今年也要去看一场烟花', '早点睡，多喝水，少生气', '前路浩浩荡荡，万事尽可期待'
     ];
 
-    var list = storageGet(KEY, null);
-    if (!Array.isArray(list) || !list.length) {
-      list = SEEDS.slice();
-      storageSet(KEY, list);
+    var localList = storageGet(KEY, null);
+    if (!Array.isArray(localList) || !localList.length) {
+      localList = SEEDS.slice();
+      storageSet(KEY, localList);
     }
+
+    var liveCfg = window.NEWYEAR_LIVE || null;
+    var liveBase = normalizeBase(liveCfg && liveCfg.base);
+    var liveConfigured = !!liveBase;
+    var apiUrl = liveConfigured ? liveBase + '/api/danmaku' : '';
+    var wsUrl = liveConfigured ? liveBase.replace(/^http/i, 'ws') + '/ws' : '';
+
+    var clientId = '';
+    try { clientId = localStorage.getItem(CLIENT_KEY) || ''; } catch (e) { clientId = ''; }
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(clientId)) {
+      clientId = 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(CLIENT_KEY, clientId); } catch (e) { /* ignore */ }
+    }
+
+    var liveItems = [];
+    var liveSeen = Object.create(null);
+    var liveMode = false;
+    var wsOpen = false;
+    var ws = null;
+    var wsFailedOnce = false;
+    var restFailedOnce = false;
+    var onlineCount = 0;
+    var reconnectAttempts = 0;
+    var reconnectTimer = null;
+    var initialSpawned = false;
+    var sending = false;
 
     var cursor = 0;
     var active = 0;
     var paused = false;
     var laneCursor = 0;
 
+    function normalizeBase(raw) {
+      if (typeof raw !== 'string') return '';
+      var s = raw.trim().replace(/\/+$/, '');
+      if (!/^https?:\/\/[^/]+$/i.test(s)) return '';
+      return s;
+    }
+
+    function setStatus(state, text) {
+      if (statusEl) statusEl.dataset.state = state;
+      if (statusTextEl) statusTextEl.textContent = text;
+    }
+
+    function refreshStatus() {
+      if (!liveConfigured) { setStatus('local', '本地模式 · 仅本机可见'); return; }
+      var wsConnecting = !!(ws && ws.readyState === 0);
+      if (wsOpen) {
+        setStatus('live', '实时在线 · ' + Math.max(1, onlineCount) + ' 人在线');
+        return;
+      }
+      if (wsConnecting) { setStatus('connecting', '正在连接实时弹幕…'); return; }
+      if (liveMode) { setStatus('reconnecting', '实时重连中 · 本地兜底'); return; }
+      if (wsFailedOnce || restFailedOnce) { setStatus('offline', '实时离线 · 本地模式'); return; }
+      setStatus('connecting', '正在连接实时弹幕…');
+    }
+
     function updateCount() {
       if (countEl) countEl.textContent = active + ' 条在飞';
       if (emptyEl) emptyEl.classList.toggle('is-hidden', active > 0);
     }
 
+    function currentList() {
+      return liveMode ? liveItems : localList;
+    }
+
     function nextItem() {
-      var arr = list.length ? list : SEEDS;
+      var arr = currentList();
+      if (!arr.length) return null;
       cursor = cursor % arr.length;
       var item = arr[cursor];
       cursor = (cursor + 1) % arr.length;
@@ -502,7 +561,7 @@
 
       var mobile = window.innerWidth < 600;
       var laneH = mobile ? 36 : 42;
-      var topPad = mobile ? 48 : 54;
+      var topPad = mobile ? 50 : 56;
       var bottomPad = 16;
       var lanes = Math.max(1, Math.floor((stage.clientHeight - topPad - bottomPad) / laneH));
       var lane = laneCursor % lanes;
@@ -542,9 +601,151 @@
       if (lenEl) lenEl.textContent = String((input.value || '').length);
     }
 
-    function saveList() {
-      if (list.length > 80) list = list.slice(list.length - 80);
-      storageSet(KEY, list);
+    function saveLocalList() {
+      if (localList.length > 80) localList = localList.slice(localList.length - 80);
+      storageSet(KEY, localList);
+    }
+
+    function kickSpawn() {
+      if (initialSpawned) return;
+      initialSpawned = true;
+      window.setTimeout(function () { var it = nextItem(); if (it) spawn(it); }, 160);
+      window.setTimeout(function () { var it = nextItem(); if (it) spawn(it); }, 820);
+      window.setTimeout(function () { var it = nextItem(); if (it) spawn(it); }, 1650);
+    }
+
+    function addLiveItem(item, spawnNow) {
+      if (!item || item.id == null) return false;
+      var idKey = String(item.id);
+      if (liveSeen[idKey]) return false;
+      liveSeen[idKey] = true;
+      var clean = {
+        id: item.id,
+        text: String(item.text || '').slice(0, 36),
+        color: COLORS.indexOf(item.color) >= 0 ? item.color : 'gold',
+        createdAt: Number(item.createdAt) || Date.now()
+      };
+      liveItems.push(clean);
+      if (liveItems.length > 200) {
+        var old = liveItems.shift();
+        if (old) delete liveSeen[String(old.id)];
+      }
+      if (spawnNow) spawn(clean);
+      if (!initialSpawned) kickSpawn();
+      return true;
+    }
+
+    function loadHistory(spawnNew) {
+      if (!liveConfigured || typeof fetch === 'undefined') return;
+      var opts = { method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store' };
+      var timer = null;
+      if (typeof AbortController !== 'undefined') {
+        var ac = new AbortController();
+        opts.signal = ac.signal;
+        timer = window.setTimeout(function () { try { ac.abort(); } catch (e) { /* ignore */ } }, 5000);
+      }
+      fetch(apiUrl + '?limit=80', opts)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (timer) window.clearTimeout(timer);
+          if (!data || !Array.isArray(data.items)) return;
+          restFailedOnce = false;
+          liveMode = true;
+          if (typeof data.online === 'number') onlineCount = data.online;
+          data.items.forEach(function (item) { addLiveItem(item, !!spawnNew); });
+          liveItems.sort(function (a, b) {
+            return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0) || (Number(a.id) || 0) - (Number(b.id) || 0);
+          });
+          if (!initialSpawned) kickSpawn();
+          refreshStatus();
+        })
+        .catch(function () {
+          if (timer) window.clearTimeout(timer);
+          if (!liveMode) { restFailedOnce = true; refreshStatus(); }
+        });
+    }
+
+    function scheduleReconnect() {
+      if (!liveConfigured) return;
+      window.clearTimeout(reconnectTimer);
+      reconnectAttempts++;
+      var delay = Math.min(15000, 800 * Math.pow(1.7, Math.min(reconnectAttempts - 1, 5))) + Math.random() * 400;
+      reconnectTimer = window.setTimeout(connectWs, delay);
+    }
+
+    function connectWs() {
+      if (!liveConfigured || typeof WebSocket === 'undefined') return;
+      if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+      window.clearTimeout(reconnectTimer);
+      try {
+        ws = new WebSocket(wsUrl + '?clientId=' + encodeURIComponent(clientId));
+      } catch (e) {
+        ws = null;
+        wsFailedOnce = true;
+        refreshStatus();
+        scheduleReconnect();
+        return;
+      }
+      ws.onopen = function () {
+        wsOpen = true;
+        wsFailedOnce = false;
+        reconnectAttempts = 0;
+        liveMode = true;
+        try { ws.send(JSON.stringify({ type: 'hello', clientId: clientId })); } catch (e) { /* ignore */ }
+        refreshStatus();
+        loadHistory(false);
+        if (!initialSpawned) kickSpawn();
+      };
+      ws.onmessage = function (ev) {
+        var msg;
+        try { msg = JSON.parse(String(ev.data)); } catch (e) { return; }
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'hello') {
+          liveMode = true;
+          if (typeof msg.online === 'number') onlineCount = msg.online;
+          refreshStatus();
+          return;
+        }
+        if (msg.type === 'online') {
+          if (typeof msg.count === 'number') onlineCount = msg.count;
+          if (wsOpen) refreshStatus();
+          return;
+        }
+        if (msg.type === 'danmaku' && msg.item) {
+          liveMode = true;
+          addLiveItem(msg.item, true);
+          refreshStatus();
+          return;
+        }
+        if (msg.type === 'error' && msg.error) showToast(String(msg.error));
+      };
+      ws.onclose = function () {
+        var wasOpen = wsOpen;
+        wsOpen = false;
+        ws = null;
+        if (!wasOpen && !liveMode) wsFailedOnce = true;
+        refreshStatus();
+        scheduleReconnect();
+      };
+      ws.onerror = function () { /* onclose follows */ };
+      refreshStatus();
+    }
+
+    function fallbackSend(text, color, announce) {
+      var localItem = { text: text, color: color, own: true, createdAt: Date.now() };
+      localList.push(localItem);
+      saveLocalList();
+      if (liveMode) {
+        liveItems.push({
+          id: 'local-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+          text: text, color: color, createdAt: localItem.createdAt
+        });
+      }
+      spawn(localItem);
+      if (announce) showToast('实时服务不可用，弹幕仅本机可见');
     }
 
     form.addEventListener('submit', function (e) {
@@ -558,15 +759,71 @@
       if (text.length > 36) text = text.slice(0, 36);
       var checked = form.querySelector('input[name="dmColor"]:checked');
       var color = checked ? checked.value : 'gold';
-      var item = { text: text, color: color, own: true, createdAt: Date.now() };
-      list.push(item);
-      saveList();
+
+      function clearInput() {
+        input.value = '';
+        updateLen();
+        input.focus();
+      }
+
+      if (!liveConfigured) {
+        var item = { text: text, color: color, own: true, createdAt: Date.now() };
+        localList.push(item);
+        saveLocalList();
+        if (paused) setPaused(false);
+        spawn(item);
+        clearInput();
+        showToast('弹幕已发射 ✦（本地模式）');
+        return;
+      }
+
+      if (sending) return;
+      sending = true;
       if (paused) setPaused(false);
-      spawn(item);
-      input.value = '';
-      updateLen();
-      input.focus();
-      showToast('弹幕已发射 ✦');
+
+      if (typeof fetch === 'undefined') {
+        sending = false;
+        clearInput();
+        fallbackSend(text, color, true);
+        return;
+      }
+
+      fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Client-Id': clientId },
+        body: JSON.stringify({ text: text, color: color, clientId: clientId })
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { res: res, data: data || {} };
+          });
+        })
+        .then(function (result) {
+          sending = false;
+          var data = result.data;
+          if (!result.res.ok || !data.ok) {
+            if (result.res.status === 429 || result.res.status === 400) {
+              showToast(String(data.error || '发送失败，请稍后再试'));
+              input.focus();
+              return;
+            }
+            throw new Error(data.error || ('HTTP ' + result.res.status));
+          }
+          liveMode = true;
+          restFailedOnce = false;
+          wsFailedOnce = false;
+          if (typeof data.online === 'number') onlineCount = data.online;
+          addLiveItem(data.item, true);
+          refreshStatus();
+          clearInput();
+          showToast('弹幕已发射，所有在线访客可见 ✦');
+        })
+        .catch(function () {
+          sending = false;
+          clearInput();
+          if (!liveMode) { restFailedOnce = true; refreshStatus(); }
+          fallbackSend(text, color, true);
+        });
     });
 
     input.addEventListener('input', updateLen);
@@ -590,21 +847,44 @@
 
     updateLen();
     updateCount();
-    window.setTimeout(function () { spawn(nextItem()); }, 160);
-    window.setTimeout(function () { spawn(nextItem()); }, 820);
-    window.setTimeout(function () { spawn(nextItem()); }, 1650);
+    refreshStatus();
+
+    if (liveConfigured) {
+      connectWs();
+      loadHistory(false);
+      window.setTimeout(function () {
+        if (!liveMode) kickSpawn();
+      }, 2600);
+    } else {
+      kickSpawn();
+    }
 
     window.setInterval(function () {
       if (paused || doc.hidden) return;
       if (active >= 26) return;
-      spawn(nextItem());
+      var it = nextItem();
+      if (it) spawn(it);
     }, 1450);
+
+    window.setInterval(function () {
+      if (liveConfigured && liveMode && !wsOpen && !doc.hidden) loadHistory(true);
+    }, 5000);
+
+    window.setInterval(function () {
+      if (ws && ws.readyState === 1) {
+        try { ws.send(JSON.stringify({ type: 'ping' })); } catch (e) { /* ignore */ }
+      }
+    }, 20000);
+
+    window.addEventListener('online', function () {
+      if (liveConfigured && !wsOpen) connectWs();
+    });
 
     window.addEventListener('storage', function (e) {
       if (e.key !== KEY) return;
       var next = null;
       try { next = JSON.parse(e.newValue || 'null'); } catch (err) { next = null; }
-      if (Array.isArray(next) && next.length) { list = next; cursor = 0; }
+      if (Array.isArray(next) && next.length) { localList = next; cursor = 0; }
     });
   })();
 

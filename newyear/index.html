@@ -150,14 +150,17 @@
       <div class="section-head reveal">
         <span class="kicker">01 — 弹幕</span>
         <h2 class="section-title">把祝福刷满夜空</h2>
-        <p class="section-sub">写一句话，让它从屏幕右边飞进来。发过的弹幕会留在这台设备上。</p>
+        <p class="section-sub">写一句话，让它从屏幕右边飞进来。连上实时服务后，所有在线访客都能看到你的弹幕。</p>
       </div>
 
       <div class="danmaku-card card reveal" id="danmakuCard">
         <div class="danmaku-stage" id="danmakuStage" aria-label="新年弹幕展示区">
           <div class="stage-top">
             <span class="stage-live"><i></i> NEW YEAR LIVE</span>
-            <span class="stage-count" id="danmakuCount">0 条在飞</span>
+            <span class="stage-meta">
+              <span class="stage-status" id="danmakuStatus" data-state="local" title="弹幕连接状态"><i></i><span id="danmakuStatusText">本地模式 · 仅本机可见</span></span>
+              <span class="stage-count" id="danmakuCount">0 条在飞</span>
+            </span>
           </div>
           <div class="danmaku-layer" id="danmakuLayer" aria-hidden="true"></div>
           <div class="stage-empty" id="danmakuEmpty">弹幕正在赶来的路上…</div>
@@ -434,6 +437,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="live-config.js"></script>
 <script src="newyear.js"></script>
 </body>
 </html>
