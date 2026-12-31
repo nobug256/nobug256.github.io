@@ -51,7 +51,7 @@ fun ScrollBox(
 - `canScroll = state.maxValue > 0 && viewportSize.height > 0`。当内容可滚动时目标可见度为 `1f`，内容不再溢出或尚未完成测量时为 `0f`。
 - 可见度通过 `animateFloatAsState(..., tween(scrollbarFadeMillis))` 过渡：内容溢出被消除（例如窗口或容器变高）时滚动条渐隐，重新溢出时渐显，不再瞬时移除/出现。
 - 可见度以乘法叠加到滑块颜色的 alpha 上绘制（`thumbColor.copy(alpha = thumbColor.alpha * visibility)`）；可见度为 0 时不绘制滑块。
-- 隐藏期间不响应指针事件：`pointerInput` 以 `canScroll` 为 key，`canScroll = false` 时直接返回，不会拦截内容区域的滚轮/点击事件。
+- 隐藏期间不响应指针事件：只有 `canScroll = true` 时才通过 `Modifier.then(...)` 给 `Canvas` 挂载 `pointerInput`；`canScroll = false` 时不挂载指针输入修饰符，不会拦截下层内容区域的滚轮/点击事件。
 - 滚动条 `Canvas` 始终保留在组合中，不会因 `maxValue == 0` 被移除；同时 `LaunchedEffect(canScroll)` 在 `canScroll` 变为 `false` 时重置 `scrollbarHovered` 与 `scrollbarPressed`，修复了悬停或拖拽期间内容变得无需滚动时交互状态残留、下次出现时颜色错误的问题。
 
 ### 颜色状态

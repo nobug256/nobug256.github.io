@@ -160,7 +160,7 @@
 <li><code>canScroll = state.maxValue &gt; 0 &amp;&amp; viewportSize.height &gt; 0</code>。当内容可滚动时目标可见度为 <code>1f</code>，内容不再溢出或尚未完成测量时为 <code>0f</code>。</li>
 <li>可见度通过 <code>animateFloatAsState(..., tween(scrollbarFadeMillis))</code> 过渡：内容溢出被消除（例如窗口或容器变高）时滚动条渐隐，重新溢出时渐显，不再瞬时移除/出现。</li>
 <li>可见度以乘法叠加到滑块颜色的 alpha 上绘制（<code>thumbColor.copy(alpha = thumbColor.alpha * visibility)</code>）；可见度为 0 时不绘制滑块。</li>
-<li>隐藏期间不响应指针事件：<code>pointerInput</code> 以 <code>canScroll</code> 为 key，<code>canScroll = false</code> 时直接返回，不会拦截内容区域的滚轮/点击事件。</li>
+<li>隐藏期间不响应指针事件：只有 <code>canScroll = true</code> 时才通过 <code>Modifier.then(...)</code> 给 <code>Canvas</code> 挂载 <code>pointerInput</code>；<code>canScroll = false</code> 时不挂载指针输入修饰符，不会拦截下层内容区域的滚轮/点击事件。</li>
 <li>滚动条 <code>Canvas</code> 始终保留在组合中，不会因 <code>maxValue == 0</code> 被移除；同时 <code>LaunchedEffect(canScroll)</code> 在 <code>canScroll</code> 变为 <code>false</code> 时重置 <code>scrollbarHovered</code> 与 <code>scrollbarPressed</code>，修复了悬停或拖拽期间内容变得无需滚动时交互状态残留、下次出现时颜色错误的问题。</li>
 </ul>
 <h3 id="颜色状态">颜色状态</h3>
