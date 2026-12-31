@@ -2,7 +2,7 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "2ae752e",
-  "doc_hash": "d39dcecd3173fe86770489066d8e0af6c5f51c45e69481a32d27955cd5dfad51",
+  "doc_hash": "b779ee01ddf713b6cd3bae38e568155b610ffa9156c0cc7a6cc26459559aa42f",
   "page_count": 32,
   "groups": [
     {
@@ -13,7 +13,7 @@
           "title": "PCL Java Edition 文档",
           "route": "index.html",
           "source": "README.md",
-          "updated": "2026-12-29"
+          "updated": "2026-12-31"
         },
         {
           "title": "命名规则",

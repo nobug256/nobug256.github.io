@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>PCL Java Edition 文档 · PCL-JE 文档</title>
-<meta name="description" content="每个目录都有各自的引导文件：plugin/README.md、plugin/annotation/README.md、plugin/components/README.md、launcher/README.md。" />
+<meta name="description" content="每个目录都有各自的引导文件：plugin/README.md、plugin/annotation/README.md、plugin/components/README.md、ui/README.md、launcher/README.md。" />
 <meta property="og:title" content="PCL Java Edition 文档 · PCL-JE 文档" />
-<meta property="og:description" content="每个目录都有各自的引导文件：plugin/README.md、plugin/annotation/README.md、plugin/components/README.md、launcher/README.md。" />
+<meta property="og:description" content="每个目录都有各自的引导文件：plugin/README.md、plugin/annotation/README.md、plugin/components/README.md、ui/README.md、launcher/README.md。" />
 <meta property="og:type" content="article" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
 <script>document.documentElement.classList.add("js");</script>
@@ -115,6 +115,16 @@
 <td>插件开发者</td>
 </tr>
 <tr>
+<td><a href="ui/index.html">ui/README.md</a></td>
+<td>UI 组件文档引导：通用 Compose 组件列表</td>
+<td>界面开发者 / 贡献者</td>
+</tr>
+<tr>
+<td><a href="ui/components/CollapsibleRippleBox.html">ui/components/CollapsibleRippleBox.md</a></td>
+<td>可折叠 <code>RippleBox</code>：标题、左右箭头、箭头旋转动画、展开/收起动画与参数表</td>
+<td>界面开发者 / 贡献者</td>
+</tr>
+<tr>
 <td><a href="launcher/index.html">launcher/README.md</a></td>
 <td>启动器文档引导：目录结构、按任务快速检索、启动流程、设计约束与已知限制</td>
 <td>启动器 / 启动页开发者</td>
@@ -146,7 +156,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>每个目录都有各自的引导文件：<code>plugin/README.md</code>、<code>plugin/annotation/README.md</code>、<code>plugin/components/README.md</code>、<code>launcher/README.md</code>。</p>
+<p>每个目录都有各自的引导文件：<code>plugin/README.md</code>、<code>plugin/annotation/README.md</code>、<code>plugin/components/README.md</code>、<code>ui/README.md</code>、<code>launcher/README.md</code>。</p>
 <h2 id="doc-目录结构">doc 目录结构</h2>
 <pre><code class="language-text">doc/
 ├─ README.md                  # 本文件：文档总引导
@@ -157,6 +167,10 @@
 │  ├─ Versions.md             # getVersionList / 版本隔离 / VersionSettings
 │  ├─ Launcher.md             # launchMc / launchMcFromJson / Java 选择 / 常见问题
 │  └─ MicrosoftAuth.md        # 微软设备码登录、刷新令牌、离线账号
+├─ ui/                        # 通用 Compose UI 组件文档
+│  ├─ README.md               # UI 组件文档引导
+│  └─ components/
+│     └─ CollapsibleRippleBox.md  # 可折叠 RippleBox 的参数、行为与示例
 └─ plugin/
    ├─ README.md               # 插件文档引导
    ├─ tutorial.md             # 插件教程
@@ -204,7 +218,7 @@
 <h2 id="文档约定">文档约定</h2>
 <ul>
 <li>面向使用者的说明写进根目录 <code>README.md</code> 与 <code>doc/plugin/tutorial.md</code>；面向开发者的精确签名按条目拆到 <code>doc/plugin/annotation/</code>、<code>doc/plugin/components/</code> 与 <code>doc/launcher/</code>。</li>
-<li>新增注解时在 <code>doc/plugin/annotation/</code> 下新增同名 <code>.md</code> 并登记到该目录的 <code>README.md</code>；新增组件 / 接口文档时在 <code>doc/plugin/components/</code> 下新增文件并登记到该目录的 <code>README.md</code>；启动器 API 改动时更新 <code>doc/launcher/</code> 下对应文档并登记到该目录的 <code>README.md</code>。</li>
+<li>新增注解时在 <code>doc/plugin/annotation/</code> 下新增同名 <code>.md</code> 并登记到该目录的 <code>README.md</code>；新增组件 / 接口文档时在 <code>doc/plugin/components/</code> 下新增文件并登记到该目录的 <code>README.md</code>；通用 UI 组件（<code>ui/components/</code>）改动时更新 <code>doc/ui/components/</code> 下对应文档并登记到 <code>doc/ui/README.md</code>；启动器 API 改动时更新 <code>doc/launcher/</code> 下对应文档并登记到该目录的 <code>README.md</code>。</li>
 <li>文档使用 GitHub Flavored Markdown，并可使用 <code>[!NOTE]</code>、<code>[!TIP]</code>、<code>[!IMPORTANT]</code>、<code>[!WARNING]</code>、<code>[!CAUTION]</code> 提醒块。</li>
 <li>代码示例与当前源码保持同步：修改注解、接口或配置字段时，请同步更新本目录下的文档。</li>
 </ul>

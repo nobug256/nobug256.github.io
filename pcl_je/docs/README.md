@@ -21,6 +21,8 @@
 | [plugin/annotation/README.md](plugin/annotation/README.md) | 注解速查与公共规则；每个注解一篇：`PclPlugin` / `PclPage` / `PclSidebar` / `PclTitleBar` / `PclTitleBarButton` | 插件开发者 |
 | [plugin/components/README.md](plugin/components/README.md) | 组件速查；接口与作用域、描述符、导航（`PageScope` / `PageSession` / `PageNavigator`）、注册表、生命周期、配置、加载器、`PclApp`、`DefaultTitleBar`、`DetailTitleBar`、按钮基类、内置 ID、异常与 Log4j 日志 | 插件开发者 / 贡献者 |
 | [plugin/components/Config.md](plugin/components/Config.md) | 通用 JSON 配置 API：`Config`、`ConfigNode`、`json()` / `toJson()`、类型转换、持久化与日志 | 插件开发者 |
+| [ui/README.md](ui/README.md) | UI 组件文档引导：通用 Compose 组件列表 | 界面开发者 / 贡献者 |
+| [ui/components/CollapsibleRippleBox.md](ui/components/CollapsibleRippleBox.md) | 可折叠 `RippleBox`：标题、左右箭头、箭头旋转动画、展开/收起动画与参数表 | 界面开发者 / 贡献者 |
 | [launcher/README.md](launcher/README.md) | 启动器文档引导：目录结构、按任务快速检索、启动流程、设计约束与已知限制 | 启动器 / 启动页开发者 |
 | [launcher/Versions.md](launcher/Versions.md) | 版本扫描与设置：`getVersionList`、可启动判定、版本隔离、`VersionSettings`（`settings.json`）、库与资源按版本区分 | 启动器 / 实例管理开发者 |
 | [launcher/Launcher.md](launcher/Launcher.md) | 启动入口：`launchMcFromJson`、`launchMc`、Java 运行时选择、版本 JSON 继承合并、参数与变量替换、natives 处理、常见问题 | 启动器 / 启动页开发者 |
@@ -28,7 +30,7 @@
 | [naming-conventions.md](naming-conventions.md) | 包、类、文件、注解参数、贡献点 ID、资源与配置的命名约定 | 所有贡献者 |
 | [contributing.md](contributing.md) | 开发环境、分支与提交规范、PR 检查清单、架构约束、新增扩展点的流程 | 所有贡献者 |
 
-每个目录都有各自的引导文件：`plugin/README.md`、`plugin/annotation/README.md`、`plugin/components/README.md`、`launcher/README.md`。
+每个目录都有各自的引导文件：`plugin/README.md`、`plugin/annotation/README.md`、`plugin/components/README.md`、`ui/README.md`、`launcher/README.md`。
 
 ## doc 目录结构
 
@@ -42,6 +44,10 @@ doc/
 │  ├─ Versions.md             # getVersionList / 版本隔离 / VersionSettings
 │  ├─ Launcher.md             # launchMc / launchMcFromJson / Java 选择 / 常见问题
 │  └─ MicrosoftAuth.md        # 微软设备码登录、刷新令牌、离线账号
+├─ ui/                        # 通用 Compose UI 组件文档
+│  ├─ README.md               # UI 组件文档引导
+│  └─ components/
+│     └─ CollapsibleRippleBox.md  # 可折叠 RippleBox 的参数、行为与示例
 └─ plugin/
    ├─ README.md               # 插件文档引导
    ├─ tutorial.md             # 插件教程
@@ -90,6 +96,6 @@ doc/
 ## 文档约定
 
 - 面向使用者的说明写进根目录 `README.md` 与 `doc/plugin/tutorial.md`；面向开发者的精确签名按条目拆到 `doc/plugin/annotation/`、`doc/plugin/components/` 与 `doc/launcher/`。
-- 新增注解时在 `doc/plugin/annotation/` 下新增同名 `.md` 并登记到该目录的 `README.md`；新增组件 / 接口文档时在 `doc/plugin/components/` 下新增文件并登记到该目录的 `README.md`；启动器 API 改动时更新 `doc/launcher/` 下对应文档并登记到该目录的 `README.md`。
+- 新增注解时在 `doc/plugin/annotation/` 下新增同名 `.md` 并登记到该目录的 `README.md`；新增组件 / 接口文档时在 `doc/plugin/components/` 下新增文件并登记到该目录的 `README.md`；通用 UI 组件（`ui/components/`）改动时更新 `doc/ui/components/` 下对应文档并登记到 `doc/ui/README.md`；启动器 API 改动时更新 `doc/launcher/` 下对应文档并登记到该目录的 `README.md`。
 - 文档使用 GitHub Flavored Markdown，并可使用 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]` 提醒块。
 - 代码示例与当前源码保持同步：修改注解、接口或配置字段时，请同步更新本目录下的文档。
