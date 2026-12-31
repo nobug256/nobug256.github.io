@@ -50,7 +50,7 @@ fun PclProgressBar(
 - 始终先画底轨：`Color.White.copy(alpha = 0.10f)`，铺满 `size`。
 - 不确定模式（`indeterminateOffset != null`）：高亮段宽度为 `(size.width * 0.35f).coerceAtLeast(size.height)`，左边界 `(size.width - segmentWidth) * indeterminateOffset`，颜色 `PclControlPalette.accent`。偏移从 0 到 1 意味着高亮段从最左扫到最右。
 - 确定模式（`indeterminateOffset == null` 且 `fraction > 0f`）：填充宽度为 `(size.width * fraction).coerceAtLeast(size.height).coerceAtMost(size.width)`，颜色 `PclControlPalette.accent`。`fraction <= 0f` 时不绘制填充。
-- 填充最小宽度等于轨道高度（`height`），所以进度很小时仍显示一个圆头短条；进度为 0 时则完全不画。
+- 填充最小宽度等于 `Canvas` 高度（`size.height`，通常即 `height` 参数），所以进度很小时仍显示一个圆头短条；进度为 0 时则完全不画。
 - 轨道圆角半径取 `size.height / 2f`，不依赖 `height` 参数本身。
 
 ### 其他

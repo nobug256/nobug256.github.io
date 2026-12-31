@@ -138,7 +138,7 @@
 <li>始终先画底轨：<code>Color.White.copy(alpha = 0.10f)</code>，铺满 <code>size</code>。</li>
 <li>不确定模式（<code>indeterminateOffset != null</code>）：高亮段宽度为 <code>(size.width * 0.35f).coerceAtLeast(size.height)</code>，左边界 <code>(size.width - segmentWidth) * indeterminateOffset</code>，颜色 <code>PclControlPalette.accent</code>。偏移从 0 到 1 意味着高亮段从最左扫到最右。</li>
 <li>确定模式（<code>indeterminateOffset == null</code> 且 <code>fraction &gt; 0f</code>）：填充宽度为 <code>(size.width * fraction).coerceAtLeast(size.height).coerceAtMost(size.width)</code>，颜色 <code>PclControlPalette.accent</code>。<code>fraction &lt;= 0f</code> 时不绘制填充。</li>
-<li>填充最小宽度等于轨道高度（<code>height</code>），所以进度很小时仍显示一个圆头短条；进度为 0 时则完全不画。</li>
+<li>填充最小宽度等于 <code>Canvas</code> 高度（<code>size.height</code>，通常即 <code>height</code> 参数），所以进度很小时仍显示一个圆头短条；进度为 0 时则完全不画。</li>
 <li>轨道圆角半径取 <code>size.height / 2f</code>，不依赖 <code>height</code> 参数本身。</li>
 </ul>
 <h3 id="其他">其他</h3>
