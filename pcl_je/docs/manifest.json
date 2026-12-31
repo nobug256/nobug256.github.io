@@ -2,8 +2,8 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "doc_hash": "40cebc9a5dab20c6e9816bd21fbdd12dabec49df8e8293aad8dbf708125a9ed1",
-  "page_count": 37,
+  "doc_hash": "52563c3d80a7c1ddaf0a08015cbddc5f18fa6b166835b567e50a8c00fbdacbab",
+  "page_count": 41,
   "groups": [
     {
       "id": "",
@@ -241,6 +241,30 @@
           "title": "CollapsibleRippleBox（可折叠 RippleBox）",
           "route": "ui/components/CollapsibleRippleBox.html",
           "source": "ui/components/CollapsibleRippleBox.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclDropdown（PCL 风格下拉选择框）",
+          "route": "ui/components/PclDropdown.html",
+          "source": "ui/components/PclDropdown.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclPickerField 及配套内部辅助（选择器触发器与图标）",
+          "route": "ui/components/PclPickerField.html",
+          "source": "ui/components/PclPickerField.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclProgressBar（PCL 风格进度条）",
+          "route": "ui/components/PclProgressBar.html",
+          "source": "ui/components/PclProgressBar.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclSlider（PCL 风格滑块）",
+          "route": "ui/components/PclSlider.html",
+          "source": "ui/components/PclSlider.md",
           "updated": "2026-12-31"
         },
         {
