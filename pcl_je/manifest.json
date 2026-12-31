@@ -4,7 +4,7 @@
   "repo": "https://github.com/nobug256/PCL-Java-Edition",
   "docs_entry": "docs/index.html",
   "synced_at": "2026-12-31",
-  "source_commit": "f96ad58",
+  "source_commit": "8ed66e9",
   "page_count": 33,
   "groups": [
     {
@@ -30,17 +30,12 @@
     {
       "id": "plugin/components",
       "label": "插件 · 组件",
-      "count": 15
+      "count": 17
     },
     {
       "id": "ui",
       "label": "ui",
       "count": 1
-    },
-    {
-      "id": "ui/components",
-      "label": "ui/components",
-      "count": 2
     }
   ]
 }

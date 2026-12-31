@@ -1,8 +1,8 @@
 {
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
-  "source_commit": "f96ad58",
-  "doc_hash": "bdf257eb03540f331cbbd03d7453f662d0853a2a33def20c3291c024acb4d088",
+  "source_commit": "8ed66e9",
+  "doc_hash": "951fa1df2117163901029651a646d6c1c0a1039bec577d6422f9c7ab6c58a416",
   "page_count": 33,
   "groups": [
     {
@@ -130,6 +130,12 @@
           "updated": "2026-12-26"
         },
         {
+          "title": "CollapsibleRippleBox（可折叠 RippleBox）",
+          "route": "plugin/components/CollapsibleRippleBox.html",
+          "source": "plugin/components/CollapsibleRippleBox.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "Config、ConfigNode 与 JSON 工具",
           "route": "plugin/components/Config.html",
           "source": "plugin/components/Config.md",
@@ -184,6 +190,12 @@
           "updated": "2026-12-26"
         },
         {
+          "title": "ScrollBox（带自定义滚动条的滚动容器）",
+          "route": "plugin/components/ScrollBox.html",
+          "source": "plugin/components/ScrollBox.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "内置贡献点与 BuiltinPlugin",
           "route": "plugin/components/BuiltinContributions.html",
           "source": "plugin/components/BuiltinContributions.md",
@@ -223,24 +235,6 @@
           "title": "UI 组件文档",
           "route": "ui/index.html",
           "source": "ui/README.md",
-          "updated": "2026-12-31"
-        }
-      ]
-    },
-    {
-      "id": "ui/components",
-      "label": "ui/components",
-      "items": [
-        {
-          "title": "CollapsibleRippleBox（可折叠 RippleBox）",
-          "route": "ui/components/CollapsibleRippleBox.html",
-          "source": "ui/components/CollapsibleRippleBox.md",
-          "updated": "2026-12-31"
-        },
-        {
-          "title": "ScrollBox（带自定义滚动条的滚动容器）",
-          "route": "ui/components/ScrollBox.html",
-          "source": "ui/components/ScrollBox.md",
           "updated": "2026-12-31"
         }
       ]
