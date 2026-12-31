@@ -3,9 +3,9 @@
   "title": "PCL-JE 文档",
   "repo": "https://github.com/nobug256/PCL-Java-Edition",
   "docs_entry": "docs/index.html",
-  "synced_at": "2026-12-30",
-  "source_commit": "7b029b2",
-  "page_count": 30,
+  "synced_at": "2026-12-31",
+  "source_commit": "2ae752e",
+  "page_count": 32,
   "groups": [
     {
       "id": "",
@@ -31,6 +31,16 @@
       "id": "plugin/components",
       "label": "插件 · 组件",
       "count": 15
+    },
+    {
+      "id": "ui",
+      "label": "ui",
+      "count": 1
+    },
+    {
+      "id": "ui/components",
+      "label": "ui/components",
+      "count": 1
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
   "project": "PCL-JE",
-  "synced_at": "2026-12-30",
-  "source_commit": "7b029b2",
-  "doc_hash": "84dfd35706f6e25950e2a3cb1644cf00c4f8de7fcd25b9fd2611239645af2b66",
-  "page_count": 30,
+  "synced_at": "2026-12-31",
+  "source_commit": "2ae752e",
+  "doc_hash": "d39dcecd3173fe86770489066d8e0af6c5f51c45e69481a32d27955cd5dfad51",
+  "page_count": 32,
   "groups": [
     {
       "id": "",
@@ -212,6 +212,30 @@
           "route": "plugin/components/Navigation.html",
           "source": "plugin/components/Navigation.md",
           "updated": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "ui",
+      "items": [
+        {
+          "title": "UI 组件文档",
+          "route": "ui/index.html",
+          "source": "ui/README.md",
+          "updated": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "ui/components",
+      "label": "ui/components",
+      "items": [
+        {
+          "title": "CollapsibleRippleBox（可折叠 RippleBox）",
+          "route": "ui/components/CollapsibleRippleBox.html",
+          "source": "ui/components/CollapsibleRippleBox.md",
+          "updated": "2026-12-31"
         }
       ]
     }
