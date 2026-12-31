@@ -52,6 +52,8 @@ GROUP_LABELS = {
     "plugin": "插件",
     "plugin/annotation": "插件 · 注解",
     "plugin/components": "插件 · 组件",
+	"ui/components": "UI · 组件",
+	"ui": "UI"
 }
 
 FAVICON = (
