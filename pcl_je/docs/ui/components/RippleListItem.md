@@ -58,7 +58,6 @@ fun RippleListItem(
 ## 示例
 
 ```kotlin
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width

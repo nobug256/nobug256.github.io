@@ -32,7 +32,7 @@ fun SimpleListItem(onClick: () -> Unit, text: String, selected: Boolean = false,
 - **状态管理**：`selected` 完全由调用方控制，组件内没有选中状态；`sizePx` 与动画值 `widthAnim` 为内部记忆状态。
 - **主题 token**：指示条与选中文字使用 `PclControlPalette.accent`（即 `longMaoBlue`），未选中文字使用 `org.pcl_je.ui.theme.textColor`，悬停色直接使用 `longMaoBlue`。
 - **日志**：组合时记录 trace 日志（text、selected），动画开始与点击时记录 debug 日志，Logger 名为 `"Core"`。
-- **布局注意**：默认尺寸 130dp × 30dp；当通过 `modifier` 改成更大高度时（如 `Selection.kt` 中的 `fillMaxWidth().height(100.dp)`），内部 [Button](Button.md) 会使用测得的尺寸作为宽高，并叠加 5dp 的上下内边距，最终按钮由 [Button](Button.md) 的固定宽高参数决定其绘制区域。
+- **布局注意**：默认尺寸 130dp × 30dp；当通过 `modifier` 改成其他尺寸时（如 `Selection.kt` 中的 `fillMaxWidth().height(100.dp)`），内部 [Button](Button.md) 仍会把测得的 `sizePx` 换算为 `width` / `height` 传入，并额外叠加 `padding(vertical = 5.dp)` 与 `fillMaxWidth()`，因此按钮的最终尺寸受外部测量结果和内边距共同影响。
 
 ## 示例
 

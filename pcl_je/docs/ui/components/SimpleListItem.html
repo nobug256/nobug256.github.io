@@ -126,7 +126,7 @@
 <li><strong>状态管理</strong>：<code>selected</code> 完全由调用方控制，组件内没有选中状态；<code>sizePx</code> 与动画值 <code>widthAnim</code> 为内部记忆状态。</li>
 <li><strong>主题 token</strong>：指示条与选中文字使用 <code>PclControlPalette.accent</code>（即 <code>longMaoBlue</code>），未选中文字使用 <code>org.pcl_je.ui.theme.textColor</code>，悬停色直接使用 <code>longMaoBlue</code>。</li>
 <li><strong>日志</strong>：组合时记录 trace 日志（text、selected），动画开始与点击时记录 debug 日志，Logger 名为 <code>&quot;Core&quot;</code>。</li>
-<li><strong>布局注意</strong>：默认尺寸 130dp × 30dp；当通过 <code>modifier</code> 改成更大高度时（如 <code>Selection.kt</code> 中的 <code>fillMaxWidth().height(100.dp)</code>），内部 <a href="Button.html">Button</a> 会使用测得的尺寸作为宽高，并叠加 5dp 的上下内边距，最终按钮由 <a href="Button.html">Button</a> 的固定宽高参数决定其绘制区域。</li>
+<li><strong>布局注意</strong>：默认尺寸 130dp × 30dp；当通过 <code>modifier</code> 改成其他尺寸时（如 <code>Selection.kt</code> 中的 <code>fillMaxWidth().height(100.dp)</code>），内部 <a href="Button.html">Button</a> 仍会把测得的 <code>sizePx</code> 换算为 <code>width</code> / <code>height</code> 传入，并额外叠加 <code>padding(vertical = 5.dp)</code> 与 <code>fillMaxWidth()</code>，因此按钮的最终尺寸受外部测量结果和内边距共同影响。</li>
 </ul>
 <h2 id="示例">示例</h2>
 <pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.Column</span>
