@@ -34,12 +34,12 @@
     },
     {
       "id": "ui",
-      "label": "ui",
+      "label": "UI",
       "count": 1
     },
     {
       "id": "ui/components",
-      "label": "ui/components",
+      "label": "UI · 组件",
       "count": 18
     }
   ]

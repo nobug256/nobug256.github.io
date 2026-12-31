@@ -2,7 +2,7 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "doc_hash": "b631b7ee3d56f4cbd1249060eddc0e85d0d6d02cf19ee0ab90186cf7aa473e16",
+  "doc_hash": "834b79a241ecb054bc214591386377db910b2ad1fe678f79b19802affd90a697",
   "page_count": 49,
   "groups": [
     {
@@ -217,7 +217,7 @@
     },
     {
       "id": "ui",
-      "label": "ui",
+      "label": "UI",
       "items": [
         {
           "title": "UI 组件文档",
@@ -229,7 +229,7 @@
     },
     {
       "id": "ui/components",
-      "label": "ui/components",
+      "label": "UI · 组件",
       "items": [
         {
           "title": "Button（带图标与悬停变色的按钮）",
