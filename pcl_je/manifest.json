@@ -30,12 +30,17 @@
     {
       "id": "plugin/components",
       "label": "插件 · 组件",
-      "count": 17
+      "count": 15
     },
     {
       "id": "ui",
       "label": "ui",
       "count": 1
+    },
+    {
+      "id": "ui/components",
+      "label": "ui/components",
+      "count": 2
     }
   ]
 }
