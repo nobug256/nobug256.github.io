@@ -28,4 +28,4 @@
 ## 相关入口
 
 - [文档索引](../README.md)
-- [源码目录](../../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/)
+- [源码目录](../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/)
