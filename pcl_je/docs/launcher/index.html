@@ -78,7 +78,7 @@
 <h2 id="目录结构">目录结构</h2>
 <pre><code class="language-text">doc/launcher/
 ├─ README.md            # 本文件：引导与导航
-├─ Versions.md          # 版本扫描（getVersionList）、可启动判定、版本隔离、版本设置
+├─ Versions.md          # 版本扫描（getVersionList）、可启动判定、PCL 版本配置（config.v1.yml）、版本隔离、版本设置
 ├─ Launcher.md          # launchMc / launchMcFromJson、Java 选择、参数与常见问题
 └─ MicrosoftAuth.md     # 微软设备码登录、刷新令牌、离线账号与错误码
 </code></pre>
@@ -98,6 +98,10 @@
 <tr>
 <td>判断一个文件夹是不是可启动版本（<code>xxx.json</code> + <code>xxx.jar</code>）</td>
 <td><a href="Versions.html#%E5%8F%AF%E5%90%AF%E5%8A%A8%E5%88%A4%E5%AE%9A">Versions · 可启动判定</a></td>
+</tr>
+<tr>
+<td>读取 PCL 写入的版本信息（<code>PCL/config.v1.yml</code>：Fabric/Forge/NeoForge、启动次数等）</td>
+<td><a href="Versions.html#pcl-%E7%89%88%E6%9C%AC%E9%85%8D%E7%BD%AEconfigv1yml">Versions · PCL 版本配置</a></td>
 </tr>
 <tr>
 <td>改某个版本的内存 / 窗口 / Java / 附加参数</td>
@@ -135,7 +139,7 @@
 </table></div>
 <h2 id="一次启动都发生了什么">一次启动都发生了什么</h2>
 <ol>
-<li><code>getVersionList(versionsDir)</code> 扫描 <code>versions/</code>，只把「<code>&lt;文件夹名&gt;.json</code> + <code>&lt;文件夹名&gt;.jar</code> 齐全且 JSON 可解析」的文件夹当作可启动版本；</li>
+<li><code>getVersionList(versionsDir)</code> 扫描 <code>versions/</code>，只把「<code>&lt;文件夹名&gt;.json</code> + <code>&lt;文件夹名&gt;.jar</code> 齐全且 JSON 可解析」的文件夹当作可启动版本，同时解析 <code>PCL/config.v1.yml</code> 填进 <code>VersionInfo.pclConfig</code>；</li>
 <li><code>launchMcFromJson(...)</code> 解析版本 JSON（含 <code>inheritsFrom</code> 递归合并），再叠加 <code>versions/&lt;版本名&gt;/settings.json</code> 的版本设置；</li>
 <li>按 JSON 的 <code>javaVersion.majorVersion</code> 选出匹配的 Java；</li>
 <li>只按<strong>本版本 JSON</strong> 收集 <code>libraries</code>（不串用其他版本的库），解压匹配当前架构的 natives，解析资源索引 <code>assetIndex.id</code>；</li>
@@ -153,7 +157,7 @@
 <tbody>
 <tr>
 <td><code>org.pcl_je.launcherMc</code>（<code>shared/src/commonMain/kotlin/org/pcl_je/launcherMc/</code>）</td>
-<td>全部启动器逻辑：<code>launchMc</code>、<code>launchMcFromJson</code>、<code>getVersionList</code>、<code>VersionInfo</code>、<code>VersionSettings</code>、微软登录、Java 探测</td>
+<td>全部启动器逻辑：<code>launchMc</code>、<code>launchMcFromJson</code>、<code>getVersionList</code>、<code>VersionInfo</code>、<code>PclVersionConfig</code>、<code>VersionSettings</code>、微软登录、Java 探测</td>
 </tr>
 <tr>
 <td><code>shared/src/jvmTest/kotlin/org/pcl_je/launcherMc/</code></td>
@@ -167,6 +171,7 @@
 <h2 id="设计约束与已知限制">设计约束与已知限制</h2>
 <ul>
 <li><strong>版本隔离自动判定</strong>：版本文件夹里出现 <code>mods</code> / <code>saves</code> / <code>options.txt</code> / <code>servers.dat</code> / <code>config</code> / <code>screenshots</code> / <code>resourcepacks</code> / <code>shaderpacks</code> 任一，就把该文件夹当作独立游戏目录；否则用 <code>versions/</code> 的上一级（根 <code>.minecraft</code>）。可用 <code>VersionSettings.gameDir</code> / <code>isolateGameDir</code> 覆盖。</li>
+<li><strong>PCL 版本配置只读</strong>：扫描时解析 <code>versions/&lt;版本名&gt;/PCL/config.v1.yml</code>（扁平 YAML，不引入 YAML 依赖），全部 key 映射到 <code>PclVersionConfig</code>，未知 key 进 <code>extra</code>；启动器不回写该文件。</li>
 <li><strong>库与资源按版本区分</strong>：只取本版本 JSON 声明的 <code>libraries</code>；路径优先 <code>downloads.artifact.path</code> / <code>downloads.classifiers[classifier].path</code>，否则按 Maven 坐标（<code>group/artifact/version/classifier</code>）计算；资源走版本 JSON 的 <code>assets</code> / <code>assetIndex.id</code>。</li>
 <li><strong>不绑死 Java</strong>：显式指定 &gt; 当前 JVM &gt; <code>JAVA_HOME</code> &gt; <code>&lt;gameRoot&gt;/jre</code>、<code>runtime</code> &gt; PATH &gt; 常见 JDK 安装目录，按版本要求的 <code>majorVersion</code> 匹配。</li>
 <li><strong>正版登录不落盘</strong>：<code>loginMicrosoft</code> 只返回 <code>MicrosoftAccount</code>，刷新令牌与账号保存由调用方决定（仓库目前没有账号系统）。</li>

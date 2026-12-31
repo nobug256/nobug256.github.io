@@ -41,7 +41,7 @@
 | [ui/components/PclDatePicker.md](ui/components/PclDatePicker.md) | 日历式日期选择器与 `PclDate`：值校验、年月翻页、日期网格与范围约束 | 界面开发者 / 贡献者 |
 | [ui/components/PclTimePicker.md](ui/components/PclTimePicker.md) | 时/分双列时间选择器与 `PclTime`：12/24 小时制、分钟步进与值校验 | 界面开发者 / 贡献者 |
 | [launcher/README.md](launcher/README.md) | 启动器文档引导：目录结构、按任务快速检索、启动流程、设计约束与已知限制 | 启动器 / 启动页开发者 |
-| [launcher/Versions.md](launcher/Versions.md) | 版本扫描与设置：`getVersionList`、可启动判定、版本隔离、`VersionSettings`（`settings.json`）、库与资源按版本区分 | 启动器 / 实例管理开发者 |
+| [launcher/Versions.md](launcher/Versions.md) | 版本扫描与设置：`getVersionList`、可启动判定、PCL 版本配置（`PCL/config.v1.yml` / `PclVersionConfig`）、版本隔离、`VersionSettings`（`settings.json`）、库与资源按版本区分 | 启动器 / 实例管理开发者 |
 | [launcher/Launcher.md](launcher/Launcher.md) | 启动入口：`launchMcFromJson`、`launchMc`、Java 运行时选择、版本 JSON 继承合并、参数与变量替换、natives 处理、常见问题 | 启动器 / 启动页开发者 |
 | [launcher/MicrosoftAuth.md](launcher/MicrosoftAuth.md) | 微软账号登录：设备码流程、`MicrosoftAccount`、刷新令牌、XSTS 错误码、离线账号 | 启动器 / 账号系统开发者 |
 | [naming-conventions.md](naming-conventions.md) | 包、类、文件、注解参数、贡献点 ID、资源与配置的命名约定 | 所有贡献者 |
@@ -58,7 +58,7 @@ doc/
 ├─ naming-conventions.md      # 命名规则
 ├─ launcher/                  # 启动器文档（版本扫描、版本设置、启动入口、微软登录）
 │  ├─ README.md               # 启动器文档引导
-│  ├─ Versions.md             # getVersionList / 版本隔离 / VersionSettings
+│  ├─ Versions.md             # getVersionList / PCL 版本配置 / 版本隔离 / VersionSettings
 │  ├─ Launcher.md             # launchMc / launchMcFromJson / Java 选择 / 常见问题
 │  └─ MicrosoftAuth.md        # 微软设备码登录、刷新令牌、离线账号
 ├─ ui/                        # 通用 Compose UI 组件文档

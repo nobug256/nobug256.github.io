@@ -2,7 +2,7 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "f7c3ba1",
-  "doc_hash": "9efed28fe3d12672fe2a7273cbc56914c9f2d2166927873e563390e64b13ea3d",
+  "doc_hash": "4e5d6b6f1e72e2fed38bc357a5d4158f76c58114804ef77d5208547070532d58",
   "page_count": 49,
   "groups": [
     {
@@ -37,7 +37,7 @@
           "title": "启动器文档引导",
           "route": "launcher/index.html",
           "source": "launcher/README.md",
-          "updated": "2026-12-29"
+          "updated": "2026-12-31"
         },
         {
           "title": "启动入口：launchMc 与 launchMcFromJson",
