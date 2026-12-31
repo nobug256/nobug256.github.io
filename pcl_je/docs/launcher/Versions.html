@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>版本扫描、版本隔离与版本设置 · PCL-JE 文档</title>
-<meta name="description" content="org.pclje.launcherMc 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：getVersionList、VersionInfo、detectIsolatedGameDir、resolveGameDir、VersionSettings。" />
+<meta name="description" content="org.pclje.launcherMc 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：getVersionList、VersionInfo、PclVersionConfig、detectIsolatedGameDir、resolveGameDir、VersionSettings。" />
 <meta property="og:title" content="版本扫描、版本隔离与版本设置 · PCL-JE 文档" />
-<meta property="og:description" content="org.pclje.launcherMc 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：getVersionList、VersionInfo、detectIsolatedGameDir、resolveGameDir、VersionSettings。" />
+<meta property="og:description" content="org.pclje.launcherMc 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：getVersionList、VersionInfo、PclVersionConfig、detectIsolatedGameDir、resolveGameDir、VersionSettings。" />
 <meta property="og:type" content="article" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
 <script>document.documentElement.classList.add("js");</script>
@@ -68,9 +68,9 @@
   <main class="doc-main">
     <article class="doc-article">
 <h1 id="版本扫描版本隔离与版本设置">版本扫描、版本隔离与版本设置</h1>
-<p><code>org.pcl_je.launcherMc</code> 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：<code>getVersionList</code>、<code>VersionInfo</code>、<code>detectIsolatedGameDir</code>、<code>resolveGameDir</code>、<code>VersionSettings</code>。</p>
+<p><code>org.pcl_je.launcherMc</code> 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：<code>getVersionList</code>、<code>VersionInfo</code>、<code>PclVersionConfig</code>、<code>detectIsolatedGameDir</code>、<code>resolveGameDir</code>、<code>VersionSettings</code>。</p>
 <ul>
-<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt">Launcher.kt</a></li>
+<li>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt">Launcher.kt</a>、<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/launcherMc/PclVersionConfig.kt">PclVersionConfig.kt</a></li>
 <li>启动入口：<a href="Launcher.html">Launcher.md</a></li>
 <li>日志规范：<a href="../plugin/components/Log4jAndErrors.html">Log4jAndErrors</a></li>
 <li>返回 <a href="index.html">启动器文档引导</a></li>
@@ -80,6 +80,7 @@
 <li><a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a></li>
 <li><a href="#%E5%8F%AF%E5%90%AF%E5%8A%A8%E5%88%A4%E5%AE%9A">可启动判定</a></li>
 <li><a href="#getversionlist">getVersionList</a></li>
+<li><a href="#pcl-%E7%89%88%E6%9C%AC%E9%85%8D%E7%BD%AEconfigv1yml">PCL 版本配置（config.v1.yml）</a></li>
 <li><a href="#%E7%89%88%E6%9C%AC%E9%9A%94%E7%A6%BB">版本隔离</a></li>
 <li><a href="#%E7%89%88%E6%9C%AC%E8%AE%BE%E7%BD%AE">版本设置</a></li>
 <li><a href="#%E5%BA%93%E4%B8%8E%E8%B5%84%E6%BA%90%E5%A6%82%E4%BD%95%E6%8C%89%E7%89%88%E6%9C%AC%E5%8C%BA%E5%88%86">库与资源如何按版本区分</a></li>
@@ -104,6 +105,10 @@
 <span class="c1">// 3. 版本隔离：版本文件夹里有 mods / options.txt 就自动用它当游戏目录</span>
 <span class="kd">val</span><span class="w"> </span><span class="nv">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">versions</span><span class="p">.</span><span class="na">first</span><span class="p">()</span>
 <span class="kd">val</span><span class="w"> </span><span class="nv">gameDir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">resolveGameDir</span><span class="p">(</span><span class="n">versionsDir</span><span class="p">,</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="na">dir</span><span class="p">,</span><span class="w"> </span><span class="n">settings</span><span class="p">)</span>
+
+<span class="c1">// 4. 读取 PCL 写入的 versions/&lt;版本名&gt;/PCL/config.v1.yml（没有则为 null）</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">pcl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">version</span><span class="p">.</span><span class="na">pclConfig</span>
+<span class="n">logger</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">&quot;PCL 信息：&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">pcl</span><span class="o">?.</span><span class="na">info</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">&quot;&lt;无配置&gt;&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;，Fabric=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">pcl</span><span class="o">?.</span><span class="na">versionFabric</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">&quot;&lt;无&gt;&quot;</span><span class="p">))</span>
 </code></pre>
 <hr />
 <h2 id="可启动判定">可启动判定</h2>
@@ -146,6 +151,9 @@
 </tr>
 </tbody>
 </table></div>
+<div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
+<p><code>PCL/config.v1.yml</code> 不参与可启动判定：只有 PCL 配置、缺少 <code>&lt;id&gt;.json</code> / <code>&lt;id&gt;.jar</code> 的文件夹仍然不可启动，但用 <code>onlyLaunchable = false</code> 扫描时 <a href="#pcl-%E7%89%88%E6%9C%AC%E9%85%8D%E7%BD%AEconfigv1yml">VersionInfo.pclConfig</a> 照样会被解析出来。</p>
+</div>
 <p><code>VersionInfo</code> 字段：</p>
 <pre><code class="language-kotlin"><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">VersionInfo</span><span class="p">(</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 文件夹名</span>
@@ -157,11 +165,14 @@
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">inheritsFrom</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">mainClass</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
 <span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">lastModified</span><span class="p">:</span><span class="w"> </span><span class="kt">Long</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0L</span><span class="p">,</span><span class="w">    </span><span class="c1">// 文件夹修改时间</span>
-<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isolatedGameDir</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w">  </span><span class="c1">// 是否像 PCL 一样做了版本隔离</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isolatedGameDir</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="c1">// 是否像 PCL 一样做了版本隔离</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pclConfigFile</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pclVersionConfigFile</span><span class="p">(</span><span class="n">dir</span><span class="p">),</span><span class="w"> </span><span class="c1">// versions/&lt;id&gt;/PCL/config.v1.yml</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">pclConfig</span><span class="p">:</span><span class="w"> </span><span class="n">PclVersionConfig? </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="w">  </span><span class="c1">// 解析后的 PCL 版本配置，没有文件/为空时为 null</span>
 <span class="p">)</span>
 </code></pre>
 <div class="doc-alert doc-alert-note" role="note"><p class="doc-alert-title">Note</p>
-<p><code>launchable</code> 与 <code>isolatedGameDir</code> 在扫描时就计算好；<code>type</code> / <code>inheritsFrom</code> / <code>mainClass</code> 来自版本 JSON 顶层字段，缺失为 <code>null</code>。</p>
+<p><code>launchable</code> 与 <code>isolatedGameDir</code> 在扫描时就计算好；<code>type</code> / <code>inheritsFrom</code> / <code>mainClass</code> 来自版本 JSON 顶层字段，缺失为 <code>null</code>；<code>pclConfig</code> 在扫描时读取 <code>PCL/config.v1.yml</code>，文件不存在或没有任何有效 key 时为 <code>null</code>。</p>
+<p><code>VersionInfo</code> 还提供 <code>hasPclConfig</code> 与每个 PCL key 的顶层快捷属性（<code>pclState</code>、<code>pclInfo</code>、<code>pclVersionFabric</code> …），见 <a href="#pcl-%E7%89%88%E6%9C%AC%E9%85%8D%E7%BD%AEconfigv1yml">PCL 版本配置</a>。</p>
 </div>
 <hr />
 <h2 id="getversionlist">getVersionList</h2>
@@ -236,6 +247,174 @@
 <div class="doc-alert doc-alert-warning" role="note"><p class="doc-alert-title">Warning</p>
 <p>没做版本隔离时，根目录 <code>.minecraft/mods</code> 里的模组会被所有版本一起加载。例如根目录留着一个 <code>fabric-api-0.115.0+1.21.1.jar</code>，启动 26.3 时 Fabric 会报 <code>fabric-api 0.115.0+1.21.1 {depends minecraft @ [&gt;=1.21- &lt;1.21.2-]}</code> 冲突。看到这种「26.3 加载了 1.21.1 的东西」的日志，先检查 <code>gameDir</code> 是不是被解析到了根目录。</p>
 </div>
+<hr />
+<h2 id="pcl-版本配置configv1yml">PCL 版本配置（config.v1.yml）</h2>
+<p>PCL2 会把每个版本的识别结果写到 <code>versions/&lt;版本名&gt;/PCL/config.v1.yml</code>。<code>getVersionList</code> / <code>getVersion</code> 扫描时会顺带解析它，放进 <code>VersionInfo.pclConfig</code>。</p>
+<pre><code class="language-kotlin"><span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PCL_VERSION_CONFIG_DIR_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;PCL&quot;</span>
+<span class="kd">const</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">PCL_VERSION_CONFIG_FILE_NAME</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;config.v1.yml&quot;</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">pclVersionConfigFile</span><span class="p">(</span><span class="n">versionDir</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">):</span><span class="w"> </span><span class="n">File</span><span class="w">       </span><span class="c1">// versions/&lt;id&gt;/PCL/config.v1.yml</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">loadPclVersionConfig</span><span class="p">(</span><span class="n">versionDir</span><span class="p">:</span><span class="w"> </span><span class="n">File</span><span class="p">):</span><span class="w"> </span><span class="n">PclVersionConfig? </span><span class="w"> </span><span class="c1">// 文件不存在 / 解析为空 → null</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">parsePclYaml</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">):</span><span class="w"> </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="o">&gt;</span><span class="w">     </span><span class="c1">// 扁平 YAML → key/value 原始标量</span>
+</code></pre>
+<h3 id="字段与-key-对照">字段与 key 对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>yml key</th>
+<th><code>PclVersionConfig</code> 字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>State</code></td>
+<td><code>state</code></td>
+<td><code>Int?</code></td>
+<td>版本状态码（PCL 内部用，9 = 已安装正式版等）</td>
+</tr>
+<tr>
+<td><code>Info</code></td>
+<td><code>info</code></td>
+<td><code>String</code></td>
+<td>版本描述，如 <code>正式版 26.3, Fabric 0.20.1</code></td>
+</tr>
+<tr>
+<td><code>Logo</code></td>
+<td><code>logo</code></td>
+<td><code>String</code></td>
+<td>版本图标（PCL 里通常是 <code>pack://…</code> 资源地址）</td>
+</tr>
+<tr>
+<td><code>ReleaseTime</code></td>
+<td><code>releaseTime</code></td>
+<td><code>String</code></td>
+<td>发布时间，形如 <code>2026-09-15 19:23</code></td>
+</tr>
+<tr>
+<td><code>VersionFabric</code></td>
+<td><code>versionFabric</code></td>
+<td><code>String</code></td>
+<td>Fabric Loader 版本</td>
+</tr>
+<tr>
+<td><code>VersionLegacyFabric</code></td>
+<td><code>versionLegacyFabric</code></td>
+<td><code>String</code></td>
+<td>Legacy Fabric 版本</td>
+</tr>
+<tr>
+<td><code>VersionQuilt</code></td>
+<td><code>versionQuilt</code></td>
+<td><code>String</code></td>
+<td>Quilt 版本</td>
+</tr>
+<tr>
+<td><code>VersionLabyMod</code></td>
+<td><code>versionLabyMod</code></td>
+<td><code>String</code></td>
+<td>LabyMod 版本</td>
+</tr>
+<tr>
+<td><code>VersionOptiFine</code></td>
+<td><code>versionOptiFine</code></td>
+<td><code>String</code></td>
+<td>OptiFine 版本</td>
+</tr>
+<tr>
+<td><code>VersionLiteLoader</code></td>
+<td><code>versionLiteLoader</code></td>
+<td><code>String</code></td>
+<td>LiteLoader 版本；PCL 写 <code>false</code> 时归一成空串</td>
+</tr>
+<tr>
+<td><code>VersionForge</code></td>
+<td><code>versionForge</code></td>
+<td><code>String</code></td>
+<td>Forge 版本</td>
+</tr>
+<tr>
+<td><code>VersionNeoForge</code></td>
+<td><code>versionNeoForge</code></td>
+<td><code>String</code></td>
+<td>NeoForge 版本</td>
+</tr>
+<tr>
+<td><code>VersionCleanroom</code></td>
+<td><code>versionCleanroom</code></td>
+<td><code>String</code></td>
+<td>Cleanroom 版本</td>
+</tr>
+<tr>
+<td><code>VersionVanillaName</code></td>
+<td><code>versionVanillaName</code></td>
+<td><code>String</code></td>
+<td>原版版本名，如 <code>26.3</code></td>
+</tr>
+<tr>
+<td><code>VersionVanilla</code></td>
+<td><code>versionVanilla</code></td>
+<td><code>String</code></td>
+<td>原版完整版本号，如 <code>26.3.0</code></td>
+</tr>
+<tr>
+<td><code>VersionArgumentIndieV2</code></td>
+<td><code>versionArgumentIndieV2</code></td>
+<td><code>Boolean</code></td>
+<td>是否使用新版（V2）版本独立参数</td>
+</tr>
+<tr>
+<td><code>VersionLaunchCount</code></td>
+<td><code>versionLaunchCount</code></td>
+<td><code>Int</code></td>
+<td>启动次数统计</td>
+</tr>
+<tr>
+<td>其它未知 key</td>
+<td><code>extra</code></td>
+<td><code>Map&lt;String, String&gt;</code></td>
+<td>原样保留，兼容 PCL 后续新增字段</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>VersionInfo</code> 上的顶层快捷访问：<code>pclState</code>、<code>pclInfo</code>、<code>pclLogo</code>、<code>pclReleaseTime</code>、<code>pclVersionFabric</code>、<code>pclVersionLegacyFabric</code>、<code>pclVersionQuilt</code>、<code>pclVersionLabyMod</code>、<code>pclVersionOptiFine</code>、<code>pclVersionLiteLoader</code>、<code>pclVersionForge</code>、<code>pclVersionNeoForge</code>、<code>pclVersionCleanroom</code>、<code>pclVersionVanillaName</code>、<code>pclVersionVanilla</code>、<code>pclVersionArgumentIndieV2</code>、<code>pclVersionLaunchCount</code>（配置缺失时均为 <code>null</code>），以及 <code>hasPclConfig</code>。</p>
+<h3 id="示例文件">示例文件</h3>
+<pre><code class="language-yaml"><span class="nt">State</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9</span>
+<span class="nt">Info</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;正式版</span><span class="nv"> </span><span class="s">26.3,</span><span class="nv"> </span><span class="s">Fabric</span><span class="nv"> </span><span class="s">0.20.1&#39;</span>
+<span class="nt">Logo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pack://application:,,,/Plain Craft Launcher 2;component/Images/Blocks/Fabric.png</span>
+<span class="nt">ReleaseTime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-09-15 19:23</span>
+<span class="nt">VersionFabric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.20.1</span>
+<span class="nt">VersionLegacyFabric</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionQuilt</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionLabyMod</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionOptiFine</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionLiteLoader</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">VersionForge</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionNeoForge</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionCleanroom</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;&#39;</span>
+<span class="nt">VersionVanillaName</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">26.3</span>
+<span class="nt">VersionVanilla</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">26.3.0</span>
+<span class="nt">VersionArgumentIndieV2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">VersionLaunchCount</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">38</span>
+</code></pre>
+<h3 id="解析规则">解析规则</h3>
+<ul>
+<li>不引入 YAML 依赖，按 PCL 的扁平格式逐行解析（只取顶层 <code>Key: Value</code>）。</li>
+<li>支持 UTF-8 BOM、空行、<code>#</code> 注释行、行尾 <code> # 注释</code>；缩进的子层级行直接跳过。</li>
+<li>单引号字符串按 YAML 规则还原 <code>''</code> → <code>'</code>；双引号字符串处理 <code>\&quot;</code>、<code>\\</code>、<code>\n</code>、<code>\t</code>、<code>\r</code>。</li>
+<li>普通标量 <code>~</code> / <code>null</code> 归一成空串；<code>true</code> / <code>false</code> 在布尔字段上按布尔解析。</li>
+<li>文件缺失、读取失败、或没有任何有效 key（只有注释/空行）→ <code>pclConfig = null</code>，不影响其他字段。</li>
+<li>解析成功时打 <code>DEBUG</code> 日志（info / fabric / forge / neoforge / vanilla / launchCount）；文件存在但解析为空时打 <code>WARN</code>。</li>
+</ul>
+<pre><code class="language-kotlin"><span class="kd">val</span><span class="w"> </span><span class="nv">info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getVersionList</span><span class="p">(</span><span class="n">versionsDir</span><span class="p">).</span><span class="na">first</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;BC-26.3&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">info</span><span class="p">.</span><span class="na">hasPclConfig</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">cfg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">pclConfig</span><span class="o">!!</span>
+<span class="w">    </span><span class="n">logger</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="n">cfg</span><span class="p">.</span><span class="na">info</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;，Fabric=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cfg</span><span class="p">.</span><span class="na">versionFabric</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;，启动次数=&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cfg</span><span class="p">.</span><span class="na">versionLaunchCount</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="c1">// 或者用快捷属性</span>
+<span class="n">logger</span><span class="p">.</span><span class="na">info</span><span class="p">(</span><span class="s">&quot;原版：&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">pclVersionVanilla</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;，Fabric：&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">info</span><span class="p">.</span><span class="na">pclVersionFabric</span><span class="p">)</span>
+</code></pre>
 <hr />
 <h2 id="版本设置">版本设置</h2>
 <p>每个版本一份设置，保存在 <code>versions/&lt;版本名&gt;/settings.json</code>（文件名常量 <code>VERSION_SETTINGS_FILE_NAME = &quot;settings.json&quot;</code>，路径函数 <code>versionSettingsFile(versionDir)</code>）。</p>
@@ -381,6 +560,16 @@
 <td>解析失败回退默认值并打 <code>WARN</code></td>
 <td>修复 JSON 或删除文件让它重建</td>
 </tr>
+<tr>
+<td><code>pclConfig</code> 是 <code>null</code></td>
+<td>版本文件夹下没有 <code>PCL/config.v1.yml</code>，或文件只有注释/空行</td>
+<td>确认路径是 <code>versions/&lt;id&gt;/PCL/config.v1.yml</code>；看 <code>@Core</code> 的 <code>WARN</code> / <code>DEBUG</code> 日志</td>
+</tr>
+<tr>
+<td>PCL 里没装的加载器在配置里是 <code>''</code> / <code>false</code></td>
+<td>PCL 用空串表示未安装</td>
+<td><code>versionFabric</code> 等字段为空串即表示未安装，<code>versionLiteLoader</code> 的 <code>false</code> 已归一成空串</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="相关">相关</h2>
@@ -400,7 +589,7 @@
 
   <aside class="doc-toc" aria-label="本页目录">
     <p class="toc-title">本页目录</p>
-    <ul><li class="lvl-2"><a href="#目录">目录</a></li><li class="lvl-2"><a href="#快速开始">快速开始</a></li><li class="lvl-2"><a href="#可启动判定">可启动判定</a></li><li class="lvl-2"><a href="#getversionlist">getVersionList</a></li><li class="lvl-2"><a href="#版本隔离">版本隔离</a></li><li class="lvl-2"><a href="#版本设置">版本设置</a></li><li class="lvl-3"><a href="#读写-api">读写 API</a></li><li class="lvl-3"><a href="#normalized-规则">normalized() 规则</a></li><li class="lvl-3"><a href="#settingsjson-示例">settings.json 示例</a></li><li class="lvl-2"><a href="#库与资源如何按版本区分">库与资源如何按版本区分</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
+    <ul><li class="lvl-2"><a href="#目录">目录</a></li><li class="lvl-2"><a href="#快速开始">快速开始</a></li><li class="lvl-2"><a href="#可启动判定">可启动判定</a></li><li class="lvl-2"><a href="#getversionlist">getVersionList</a></li><li class="lvl-2"><a href="#版本隔离">版本隔离</a></li><li class="lvl-2"><a href="#pcl-版本配置configv1yml">PCL 版本配置（config.v1.yml）</a></li><li class="lvl-3"><a href="#字段与-key-对照">字段与 key 对照</a></li><li class="lvl-3"><a href="#示例文件">示例文件</a></li><li class="lvl-3"><a href="#解析规则">解析规则</a></li><li class="lvl-2"><a href="#版本设置">版本设置</a></li><li class="lvl-3"><a href="#读写-api">读写 API</a></li><li class="lvl-3"><a href="#normalized-规则">normalized() 规则</a></li><li class="lvl-3"><a href="#settingsjson-示例">settings.json 示例</a></li><li class="lvl-2"><a href="#库与资源如何按版本区分">库与资源如何按版本区分</a></li><li class="lvl-2"><a href="#常见问题">常见问题</a></li><li class="lvl-2"><a href="#相关">相关</a></li></ul>
   </aside>
 </div>
 

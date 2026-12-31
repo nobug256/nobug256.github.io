@@ -1,8 +1,8 @@
 {
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
-  "source_commit": "8ed66e9",
-  "doc_hash": "0a0d663c9398b6f9eff8d62adaab15d17aa4e8d2b798111033ae250ea34d20ad",
+  "source_commit": "f7c3ba1",
+  "doc_hash": "9efed28fe3d12672fe2a7273cbc56914c9f2d2166927873e563390e64b13ea3d",
   "page_count": 49,
   "groups": [
     {
@@ -55,7 +55,7 @@
           "title": "版本扫描、版本隔离与版本设置",
           "route": "launcher/Versions.html",
           "source": "launcher/Versions.md",
-          "updated": "2026-12-30"
+          "updated": "2026-12-31"
         }
       ]
     },

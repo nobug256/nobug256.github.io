@@ -1,8 +1,8 @@
 # 版本扫描、版本隔离与版本设置
 
-`org.pcl_je.launcherMc` 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：`getVersionList`、`VersionInfo`、`detectIsolatedGameDir`、`resolveGameDir`、`VersionSettings`。
+`org.pcl_je.launcherMc` 中与「有哪些版本、每个版本怎么隔离、每个版本怎么设置」相关的 API：`getVersionList`、`VersionInfo`、`PclVersionConfig`、`detectIsolatedGameDir`、`resolveGameDir`、`VersionSettings`。
 
-- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)
+- 源码：[Launcher.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/Launcher.kt)、[PclVersionConfig.kt](../../shared/src/commonMain/kotlin/org/pcl_je/launcherMc/PclVersionConfig.kt)
 - 启动入口：[Launcher.md](Launcher.md)
 - 日志规范：[Log4jAndErrors](../plugin/components/Log4jAndErrors.md)
 - 返回 [启动器文档引导](README.md)
@@ -12,10 +12,11 @@
 1. [快速开始](#快速开始)
 2. [可启动判定](#可启动判定)
 3. [getVersionList](#getversionlist)
-4. [版本隔离](#版本隔离)
-5. [版本设置](#版本设置)
-6. [库与资源如何按版本区分](#库与资源如何按版本区分)
-7. [常见问题](#常见问题)
+4. [PCL 版本配置（config.v1.yml）](#pcl-版本配置configv1yml)
+5. [版本隔离](#版本隔离)
+6. [版本设置](#版本设置)
+7. [库与资源如何按版本区分](#库与资源如何按版本区分)
+8. [常见问题](#常见问题)
 
 ---
 
@@ -39,6 +40,10 @@ val settings = updateVersionSettings(versionsDir, "BC-26.3") { old ->
 // 3. 版本隔离：版本文件夹里有 mods / options.txt 就自动用它当游戏目录
 val version = versions.first()
 val gameDir = resolveGameDir(versionsDir, version.dir, settings)
+
+// 4. 读取 PCL 写入的 versions/<版本名>/PCL/config.v1.yml（没有则为 null）
+val pcl = version.pclConfig
+logger.info("PCL 信息：" + (pcl?.info ?: "<无配置>") + "，Fabric=" + (pcl?.versionFabric ?: "<无>"))
 ```
 
 ---
@@ -59,6 +64,9 @@ fun isLaunchableVersionDir(dir: File): Boolean
 | JSON 语法错误 / 根不是对象 | ❌ 跳过 | `WARN` 版本 JSON 解析失败 |
 | 空文件夹（PCL 的 `natives`、只有配置没有 jar 的目录） | ❌ 跳过 | `DEBUG` |
 
+> [!NOTE]
+> `PCL/config.v1.yml` 不参与可启动判定：只有 PCL 配置、缺少 `<id>.json` / `<id>.jar` 的文件夹仍然不可启动，但用 `onlyLaunchable = false` 扫描时 [VersionInfo.pclConfig](#pcl-版本配置configv1yml) 照样会被解析出来。
+
 `VersionInfo` 字段：
 
 ```kotlin
@@ -72,12 +80,16 @@ data class VersionInfo(
     val inheritsFrom: String? = null,
     val mainClass: String? = null,
     val lastModified: Long = 0L,    // 文件夹修改时间
-    val isolatedGameDir: Boolean = false  // 是否像 PCL 一样做了版本隔离
+    val isolatedGameDir: Boolean = false, // 是否像 PCL 一样做了版本隔离
+    val pclConfigFile: File = pclVersionConfigFile(dir), // versions/<id>/PCL/config.v1.yml
+    val pclConfig: PclVersionConfig? = null  // 解析后的 PCL 版本配置，没有文件/为空时为 null
 )
 ```
 
 > [!NOTE]
-> `launchable` 与 `isolatedGameDir` 在扫描时就计算好；`type` / `inheritsFrom` / `mainClass` 来自版本 JSON 顶层字段，缺失为 `null`。
+> `launchable` 与 `isolatedGameDir` 在扫描时就计算好；`type` / `inheritsFrom` / `mainClass` 来自版本 JSON 顶层字段，缺失为 `null`；`pclConfig` 在扫描时读取 `PCL/config.v1.yml`，文件不存在或没有任何有效 key 时为 `null`。
+>
+> `VersionInfo` 还提供 `hasPclConfig` 与每个 PCL key 的顶层快捷属性（`pclState`、`pclInfo`、`pclVersionFabric` …），见 [PCL 版本配置](#pcl-版本配置configv1yml)。
 
 ---
 
@@ -121,6 +133,87 @@ fun resolveGameDir(versionsDir: File, versionDir: File, settings: VersionSetting
 
 > [!WARNING]
 > 没做版本隔离时，根目录 `.minecraft/mods` 里的模组会被所有版本一起加载。例如根目录留着一个 `fabric-api-0.115.0+1.21.1.jar`，启动 26.3 时 Fabric 会报 `fabric-api 0.115.0+1.21.1 {depends minecraft @ [>=1.21- <1.21.2-]}` 冲突。看到这种「26.3 加载了 1.21.1 的东西」的日志，先检查 `gameDir` 是不是被解析到了根目录。
+
+---
+
+## PCL 版本配置（config.v1.yml）
+
+PCL2 会把每个版本的识别结果写到 `versions/<版本名>/PCL/config.v1.yml`。`getVersionList` / `getVersion` 扫描时会顺带解析它，放进 `VersionInfo.pclConfig`。
+
+```kotlin
+const val PCL_VERSION_CONFIG_DIR_NAME = "PCL"
+const val PCL_VERSION_CONFIG_FILE_NAME = "config.v1.yml"
+
+fun pclVersionConfigFile(versionDir: File): File       // versions/<id>/PCL/config.v1.yml
+fun loadPclVersionConfig(versionDir: File): PclVersionConfig?  // 文件不存在 / 解析为空 → null
+fun parsePclYaml(text: String): Map<String, String>     // 扁平 YAML → key/value 原始标量
+```
+
+### 字段与 key 对照
+
+| yml key | `PclVersionConfig` 字段 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| `State` | `state` | `Int?` | 版本状态码（PCL 内部用，9 = 已安装正式版等） |
+| `Info` | `info` | `String` | 版本描述，如 `正式版 26.3, Fabric 0.20.1` |
+| `Logo` | `logo` | `String` | 版本图标（PCL 里通常是 `pack://…` 资源地址） |
+| `ReleaseTime` | `releaseTime` | `String` | 发布时间，形如 `2026-09-15 19:23` |
+| `VersionFabric` | `versionFabric` | `String` | Fabric Loader 版本 |
+| `VersionLegacyFabric` | `versionLegacyFabric` | `String` | Legacy Fabric 版本 |
+| `VersionQuilt` | `versionQuilt` | `String` | Quilt 版本 |
+| `VersionLabyMod` | `versionLabyMod` | `String` | LabyMod 版本 |
+| `VersionOptiFine` | `versionOptiFine` | `String` | OptiFine 版本 |
+| `VersionLiteLoader` | `versionLiteLoader` | `String` | LiteLoader 版本；PCL 写 `false` 时归一成空串 |
+| `VersionForge` | `versionForge` | `String` | Forge 版本 |
+| `VersionNeoForge` | `versionNeoForge` | `String` | NeoForge 版本 |
+| `VersionCleanroom` | `versionCleanroom` | `String` | Cleanroom 版本 |
+| `VersionVanillaName` | `versionVanillaName` | `String` | 原版版本名，如 `26.3` |
+| `VersionVanilla` | `versionVanilla` | `String` | 原版完整版本号，如 `26.3.0` |
+| `VersionArgumentIndieV2` | `versionArgumentIndieV2` | `Boolean` | 是否使用新版（V2）版本独立参数 |
+| `VersionLaunchCount` | `versionLaunchCount` | `Int` | 启动次数统计 |
+| 其它未知 key | `extra` | `Map<String, String>` | 原样保留，兼容 PCL 后续新增字段 |
+
+`VersionInfo` 上的顶层快捷访问：`pclState`、`pclInfo`、`pclLogo`、`pclReleaseTime`、`pclVersionFabric`、`pclVersionLegacyFabric`、`pclVersionQuilt`、`pclVersionLabyMod`、`pclVersionOptiFine`、`pclVersionLiteLoader`、`pclVersionForge`、`pclVersionNeoForge`、`pclVersionCleanroom`、`pclVersionVanillaName`、`pclVersionVanilla`、`pclVersionArgumentIndieV2`、`pclVersionLaunchCount`（配置缺失时均为 `null`），以及 `hasPclConfig`。
+
+### 示例文件
+
+```yaml
+State: 9
+Info: '正式版 26.3, Fabric 0.20.1'
+Logo: pack://application:,,,/Plain Craft Launcher 2;component/Images/Blocks/Fabric.png
+ReleaseTime: 2026-09-15 19:23
+VersionFabric: 0.20.1
+VersionLegacyFabric: ''
+VersionQuilt: ''
+VersionLabyMod: ''
+VersionOptiFine: ''
+VersionLiteLoader: false
+VersionForge: ''
+VersionNeoForge: ''
+VersionCleanroom: ''
+VersionVanillaName: 26.3
+VersionVanilla: 26.3.0
+VersionArgumentIndieV2: true
+VersionLaunchCount: 38
+```
+
+### 解析规则
+
+- 不引入 YAML 依赖，按 PCL 的扁平格式逐行解析（只取顶层 `Key: Value`）。
+- 支持 UTF-8 BOM、空行、`#` 注释行、行尾 ` # 注释`；缩进的子层级行直接跳过。
+- 单引号字符串按 YAML 规则还原 `''` → `'`；双引号字符串处理 `\"`、`\\`、`\n`、`\t`、`\r`。
+- 普通标量 `~` / `null` 归一成空串；`true` / `false` 在布尔字段上按布尔解析。
+- 文件缺失、读取失败、或没有任何有效 key（只有注释/空行）→ `pclConfig = null`，不影响其他字段。
+- 解析成功时打 `DEBUG` 日志（info / fabric / forge / neoforge / vanilla / launchCount）；文件存在但解析为空时打 `WARN`。
+
+```kotlin
+val info = getVersionList(versionsDir).first { it.id == "BC-26.3" }
+if (info.hasPclConfig) {
+    val cfg = info.pclConfig!!
+    logger.info(cfg.info + "，Fabric=" + cfg.versionFabric + "，启动次数=" + cfg.versionLaunchCount)
+}
+// 或者用快捷属性
+logger.info("原版：" + info.pclVersionVanilla + "，Fabric：" + info.pclVersionFabric)
+```
 
 ---
 
@@ -210,6 +303,8 @@ fun updateVersionSettings(versionsDir: File, versionId: String, transform: (Vers
 | 设置改了不生效 | 改了内存但调用时显式传了 `maxMemoryMb` 等参数（显式参数优先） | 去掉显式参数，或改调用处的值 |
 | `updateVersionSettings(versionsDir, id, …)` 抛异常 | 版本文件夹不存在 | 先用 `getVersion` 确认 id |
 | settings.json 写坏了 | 解析失败回退默认值并打 `WARN` | 修复 JSON 或删除文件让它重建 |
+| `pclConfig` 是 `null` | 版本文件夹下没有 `PCL/config.v1.yml`，或文件只有注释/空行 | 确认路径是 `versions/<id>/PCL/config.v1.yml`；看 `@Core` 的 `WARN` / `DEBUG` 日志 |
+| PCL 里没装的加载器在配置里是 `''` / `false` | PCL 用空串表示未安装 | `versionFabric` 等字段为空串即表示未安装，`versionLiteLoader` 的 `false` 已归一成空串 |
 
 ## 相关
 
