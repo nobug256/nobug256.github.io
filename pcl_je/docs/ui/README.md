@@ -6,8 +6,8 @@
 
 | 组件 | 职责 | 文档 |
 | --- | --- | --- |
-| `CollapsibleRippleBox` | 基于 `RippleBox` 的可折叠容器：可自定义标题、左右箭头、箭头旋转与内容展开动画 | [CollapsibleRippleBox.md](../plugin/components/CollapsibleRippleBox.md) |
-| `ScrollBox` | 以 `Box` 为基底的垂直滚动容器：自定义滚动条、悬停/按压颜色反馈、自动渐显/渐隐与状态重置 | [ScrollBox.md](../plugin/components/ScrollBox.md) |
+| `CollapsibleRippleBox` | 基于 `RippleBox` 的可折叠容器：可自定义标题、左右箭头、箭头旋转与内容展开动画 | [CollapsibleRippleBox.md](components/CollapsibleRippleBox.md) |
+| `ScrollBox` | 以 `Box` 为基底的垂直滚动容器：自定义滚动条、悬停/按压颜色反馈、自动渐显/渐隐与状态重置 | [ScrollBox.md](components/ScrollBox.md) |
 
 ## 相关入口
 
