@@ -1,9 +1,9 @@
 {
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
-  "source_commit": "2ae752e",
-  "doc_hash": "b779ee01ddf713b6cd3bae38e568155b610ffa9156c0cc7a6cc26459559aa42f",
-  "page_count": 32,
+  "source_commit": "f96ad58",
+  "doc_hash": "289f0b8c8fb6602de3f150f90c1b6492a7b414da21eaa27aa4146159c852e602",
+  "page_count": 33,
   "groups": [
     {
       "id": "",
@@ -235,6 +235,12 @@
           "title": "CollapsibleRippleBox（可折叠 RippleBox）",
           "route": "ui/components/CollapsibleRippleBox.html",
           "source": "ui/components/CollapsibleRippleBox.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "ScrollBox（带自定义滚动条的滚动容器）",
+          "route": "ui/components/ScrollBox.html",
+          "source": "ui/components/ScrollBox.md",
           "updated": "2026-12-31"
         }
       ]

@@ -23,6 +23,7 @@
 | [plugin/components/Config.md](plugin/components/Config.md) | 通用 JSON 配置 API：`Config`、`ConfigNode`、`json()` / `toJson()`、类型转换、持久化与日志 | 插件开发者 |
 | [ui/README.md](ui/README.md) | UI 组件文档引导：通用 Compose 组件列表 | 界面开发者 / 贡献者 |
 | [ui/components/CollapsibleRippleBox.md](ui/components/CollapsibleRippleBox.md) | 可折叠 `RippleBox`：标题、左右箭头、箭头旋转动画、展开/收起动画与参数表 | 界面开发者 / 贡献者 |
+| [ui/components/ScrollBox.md](ui/components/ScrollBox.md) | 自定义滚动条滚动容器：参数表、渐显/渐隐动画、颜色状态、鼠标交互与状态重置 | 界面开发者 / 贡献者 |
 | [launcher/README.md](launcher/README.md) | 启动器文档引导：目录结构、按任务快速检索、启动流程、设计约束与已知限制 | 启动器 / 启动页开发者 |
 | [launcher/Versions.md](launcher/Versions.md) | 版本扫描与设置：`getVersionList`、可启动判定、版本隔离、`VersionSettings`（`settings.json`）、库与资源按版本区分 | 启动器 / 实例管理开发者 |
 | [launcher/Launcher.md](launcher/Launcher.md) | 启动入口：`launchMcFromJson`、`launchMc`、Java 运行时选择、版本 JSON 继承合并、参数与变量替换、natives 处理、常见问题 | 启动器 / 启动页开发者 |
@@ -47,7 +48,8 @@ doc/
 ├─ ui/                        # 通用 Compose UI 组件文档
 │  ├─ README.md               # UI 组件文档引导
 │  └─ components/
-│     └─ CollapsibleRippleBox.md  # 可折叠 RippleBox 的参数、行为与示例
+│     ├─ CollapsibleRippleBox.md  # 可折叠 RippleBox 的参数、行为与示例
+│     └─ ScrollBox.md             # 自定义滚动条滚动容器的参数、动画、交互与示例
 └─ plugin/
    ├─ README.md               # 插件文档引导
    ├─ tutorial.md             # 插件教程

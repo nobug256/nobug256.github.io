@@ -4,8 +4,8 @@
   "repo": "https://github.com/nobug256/PCL-Java-Edition",
   "docs_entry": "docs/index.html",
   "synced_at": "2026-12-31",
-  "source_commit": "2ae752e",
-  "page_count": 32,
+  "source_commit": "f96ad58",
+  "page_count": 33,
   "groups": [
     {
       "id": "",
@@ -40,7 +40,7 @@
     {
       "id": "ui/components",
       "label": "ui/components",
-      "count": 1
+      "count": 2
     }
   ]
 }
