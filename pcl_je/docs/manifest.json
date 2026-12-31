@@ -2,8 +2,8 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "doc_hash": "bdf257eb03540f331cbbd03d7453f662d0853a2a33def20c3291c024acb4d088",
-  "page_count": 33,
+  "doc_hash": "40cebc9a5dab20c6e9816bd21fbdd12dabec49df8e8293aad8dbf708125a9ed1",
+  "page_count": 37,
   "groups": [
     {
       "id": "",
@@ -232,15 +232,39 @@
       "label": "ui/components",
       "items": [
         {
+          "title": "Button（带图标与悬停变色的按钮）",
+          "route": "ui/components/Button.html",
+          "source": "ui/components/Button.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "CollapsibleRippleBox（可折叠 RippleBox）",
           "route": "ui/components/CollapsibleRippleBox.html",
           "source": "ui/components/CollapsibleRippleBox.md",
           "updated": "2026-12-31"
         },
         {
+          "title": "RippleBox（悬停扩散与点击水波纹容器）",
+          "route": "ui/components/RippleBox.html",
+          "source": "ui/components/RippleBox.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "RippleListItem（双行列表项：图标 + 标题 + 副标题）",
+          "route": "ui/components/RippleListItem.html",
+          "source": "ui/components/RippleListItem.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "ScrollBox（带自定义滚动条的滚动容器）",
           "route": "ui/components/ScrollBox.html",
           "source": "ui/components/ScrollBox.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "SimpleListItem（带左侧选中指示条的简洁列表项）",
+          "route": "ui/components/SimpleListItem.html",
+          "source": "ui/components/SimpleListItem.md",
           "updated": "2026-12-31"
         }
       ]

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RippleBox（悬停扩散与点击水波纹容器） · PCL-JE 文档</title>
+<meta name="description" content="源码：RippleBox.kt" />
+<meta property="og:title" content="RippleBox（悬停扩散与点击水波纹容器） · PCL-JE 文档" />
+<meta property="og:description" content="源码：RippleBox.kt" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>ui/components</span><span class="sep">/</span><span class="cur">RippleBox（悬停扩散与点击水波纹容器）</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/ui/components/RippleBox.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="RippleBox.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">37 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../../plugin/index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../../plugin/tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../../plugin/annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../../plugin/annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../../plugin/annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../../plugin/annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../../plugin/annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../../plugin/annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="../../plugin/components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="../../plugin/components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="../../plugin/components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="../../plugin/components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="../../plugin/components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="../../plugin/components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="../../plugin/components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="../../plugin/components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="../../plugin/components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="../../plugin/components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="../../plugin/components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="../../plugin/components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="../../plugin/components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="../../plugin/components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="../../plugin/components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+<details class="nav-group"><summary>ui<span class="g-count">1</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="UI 组件文档" data-path="ui/README.md">UI 组件文档</a></li></ul></details>
+<details class="nav-group" open><summary>ui/components<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="Button.html" data-title="Button（带图标与悬停变色的按钮）" data-path="ui/components/Button.md">Button（带图标与悬停变色的按钮）</a></li><li><a class="nav-item" href="CollapsibleRippleBox.html" data-title="CollapsibleRippleBox（可折叠 RippleBox）" data-path="ui/components/CollapsibleRippleBox.md">CollapsibleRippleBox（可折叠 RippleBox）</a></li><li><a class="nav-item active" href="RippleBox.html" data-title="RippleBox（悬停扩散与点击水波纹容器）" data-path="ui/components/RippleBox.md">RippleBox（悬停扩散与点击水波纹容器）</a></li><li><a class="nav-item" href="RippleListItem.html" data-title="RippleListItem（双行列表项：图标 + 标题 + 副标题）" data-path="ui/components/RippleListItem.md">RippleListItem（双行列表项：图标 + 标题 + 副标题）</a></li><li><a class="nav-item" href="ScrollBox.html" data-title="ScrollBox（带自定义滚动条的滚动容器）" data-path="ui/components/ScrollBox.md">ScrollBox（带自定义滚动条的滚动容器）</a></li><li><a class="nav-item" href="SimpleListItem.html" data-title="SimpleListItem（带左侧选中指示条的简洁列表项）" data-path="ui/components/SimpleListItem.md">SimpleListItem（带左侧选中指示条的简洁列表项）</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 37 篇 · 同步于 2026-12-31<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="ripplebox悬停扩散与点击水波纹容器">RippleBox（悬停扩散与点击水波纹容器）</h1>
+<p>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt">RippleBox.kt</a></p>
+<p>以 <code>Box</code> 为基底的可点击容器：指针进入/离开时从指针位置向外扩散一个圆形的悬停颜色遮罩，边框颜色同步过渡，点击时使用 Material3 ripple 绘制按压水波纹。可分别禁用悬停动画与点击动画。</p>
+<h2 id="签名">签名</h2>
+<pre><code class="language-kotlin"><span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RippleBox</span><span class="p">(</span>
+<span class="w">    </span><span class="n">onClick</span><span class="p">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
+
+<span class="w">    </span><span class="n">backgroundColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">,</span>
+<span class="w">    </span><span class="n">hoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.12f</span><span class="p">),</span>
+<span class="w">    </span><span class="n">pressColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.24f</span><span class="p">),</span>
+
+<span class="w">    </span><span class="n">borderColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">,</span>
+<span class="w">    </span><span class="n">borderHoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">borderColor</span><span class="p">,</span>
+<span class="w">    </span><span class="n">borderWidth</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.</span><span class="n">dp</span><span class="p">,</span>
+
+<span class="w">    </span><span class="n">shape</span><span class="p">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">,</span>
+<span class="w">    </span><span class="n">hoverExpandMillis</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">180</span><span class="p">,</span>
+
+<span class="w">    </span><span class="n">disableHoverAnimation</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">disableClickAnimation</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+
+<span class="w">    </span><span class="n">onHover</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Float</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">    </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="n">BoxScope</span><span class="p">.()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">)</span>
+</code></pre>
+<h2 id="参数">参数</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onClick</code></td>
+<td><code>{}</code></td>
+<td>点击回调，由 <code>Modifier.clickable</code> 触发；点击时先写一条 debug 日志再调用</td>
+</tr>
+<tr>
+<td><code>modifier</code></td>
+<td><code>Modifier</code></td>
+<td>作用于外层 <code>Box</code>；尺寸由调用方决定。内部再依次追加 <code>clip</code>、<code>pointerInput</code>、<code>background</code>、<code>drawBehind</code>、<code>border</code>、<code>clickable</code></td>
+</tr>
+<tr>
+<td><code>backgroundColor</code></td>
+<td><code>Color.Transparent</code></td>
+<td>静止态背景色，始终通过 <code>Modifier.background</code> 绘制</td>
+</tr>
+<tr>
+<td><code>hoverColor</code></td>
+<td><code>Color.White.copy(alpha = 0.12f)</code></td>
+<td>悬停扩散圆的颜色</td>
+</tr>
+<tr>
+<td><code>pressColor</code></td>
+<td><code>Color.White.copy(alpha = 0.24f)</code></td>
+<td>点击水波纹颜色，通过 <code>ripple(color = pressColor)</code> 创建并 <code>remember(pressColor)</code></td>
+</tr>
+<tr>
+<td><code>borderColor</code></td>
+<td><code>Color.Transparent</code></td>
+<td>边框静止态颜色</td>
+</tr>
+<tr>
+<td><code>borderHoverColor</code></td>
+<td><code>borderColor</code></td>
+<td>边框悬停态颜色，默认与 <code>borderColor</code> 相同</td>
+</tr>
+<tr>
+<td><code>borderWidth</code></td>
+<td><code>1.dp</code></td>
+<td>边框宽度</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td><code>CircleShape</code></td>
+<td>容器形状：用于 <code>clip(shape)</code> 裁剪悬停圆与背景，也用于 <code>border</code></td>
+</tr>
+<tr>
+<td><code>hoverExpandMillis</code></td>
+<td><code>180</code></td>
+<td>悬停进度与边框颜色过渡的动画时长（毫秒），使用 <code>tween</code></td>
+</tr>
+<tr>
+<td><code>disableHoverAnimation</code></td>
+<td><code>false</code></td>
+<td>为 <code>true</code> 时禁用悬停动画：不安装指针 Enter/Exit 监听、不绘制悬停扩散圆，也不绘制边框（见行为说明）</td>
+</tr>
+<tr>
+<td><code>disableClickAnimation</code></td>
+<td><code>false</code></td>
+<td>为 <code>true</code> 时 <code>clickable</code> 的 indication 传 <code>null</code>，不显示按压水波纹，点击回调仍然生效</td>
+</tr>
+<tr>
+<td><code>onHover</code></td>
+<td><code>{}</code></td>
+<td>悬停进度回调，参数为 <code>0f</code>–<code>1f</code> 的动画值；在每次组合时以当前 <code>hoverProgress</code> 调用</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>{}</code></td>
+<td>容器内容，作用域为 <code>BoxScope</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="行为说明">行为说明</h2>
+<h3 id="状态与动画">状态与动画</h3>
+<ul>
+<li>内部 <code>remember</code> 一个 <code>MutableInteractionSource</code>，通过 <code>collectIsHoveredAsState()</code> 得到 <code>isHovered</code>；同时用 <code>remember</code> 保存 <code>enterPosition</code> / <code>exitPosition</code>（<code>Offset?</code>）。</li>
+<li><code>hoverProgress</code> 使用 <code>animateFloatAsState(targetValue = if (isHovered) 1f else 0f, animationSpec = tween(hoverExpandMillis), label = &quot;hoverExpand&quot;)</code>。</li>
+<li>边框颜色 <code>animatedBorderColor</code> 使用 <code>animateColorAsState(targetValue = if (isHovered) borderHoverColor else borderColor, animationSpec = tween(hoverExpandMillis), label = &quot;borderColor&quot;)</code>。</li>
+<li>悬停扩散圆在 <code>drawBehind</code> 中绘制，条件为 <code>hoverProgress &gt; 0f &amp;&amp; !disableHoverAnimation</code>：圆心取进入位置（悬停中）或离开位置（未悬停），两者都为空时回退到容器中心 <code>Offset(size.width / 2f, size.height / 2f)</code>；半径取圆心到四个角的最大欧氏距离，再乘以 <code>hoverProgress</code>，颜色为 <code>hoverColor</code>。</li>
+<li><code>onHover</code> 在组合体内直接执行 <code>onHover.invoke(hoverProgress)</code>，每次因动画或状态变化重组时都会收到当前进度，而不是只在进入/离开时触发一次。需要保存该值时可自行用状态接收，但注意不要在回调中无谓触发新的重组。</li>
+</ul>
+<h3 id="指针事件">指针事件</h3>
+<ul>
+<li><code>pointerInput(Unit)</code> 仅在 <code>!disableHoverAnimation</code> 时安装，循环读取指针事件：<code>PointerEventType.Enter</code> 记录 <code>event.changes.firstOrNull()?.position</code> 到 <code>enterPosition</code>，<code>Exit</code> 记录到 <code>exitPosition</code>；其他事件类型不处理。</li>
+<li>悬停状态本身（<code>isHovered</code>）来自 <code>clickable</code> 的 <code>interactionSource</code>，不依赖上述 <code>pointerInput</code>；即使 <code>disableHoverAnimation = true</code>，悬停状态与 <code>hoverProgress</code> 仍会更新，只是不再绘制悬停圆和边框。</li>
+</ul>
+<h3 id="边框与点击">边框与点击</h3>
+<ul>
+<li>边框只有满足 <code>animatedBorderColor.alpha &gt; 0f &amp;&amp; !disableHoverAnimation</code> 时才通过 <code>Modifier.border(borderWidth, animatedBorderColor, shape)</code> 添加；否则完全不添加边框。因此 <code>borderColor</code> 为默认透明色时静止态不显示边框，悬停颜色有 alpha 时随动画渐显；<code>disableHoverAnimation = true</code> 时无论边框颜色如何都不绘制边框。</li>
+<li>点击使用 <code>Modifier.clickable(interactionSource = interactionSource, indication = if (!disableClickAnimation) indication else null, onClick = ...)</code>，在点击处理中先写 <code>logger.debug(&quot;RippleBox clicked&quot;)</code> 再调用 <code>onClick()</code>。没有 <code>enabled</code> / 禁用参数，也不提供只读模式；无自定义键盘处理，点击语义由 <code>clickable</code> 提供。</li>
+<li><code>shape</code> 通过 <code>clip</code> 同时作用于背景、悬停圆、边框与水波纹；默认 <code>CircleShape</code> 会把可点击区域显示为圆形。</li>
+<li>组合时记录 trace 日志（<code>isHovered</code>、<code>hoverProgress</code>、两个 disable 开关），进入/离开时记录 trace 日志，Logger 名为 <code>&quot;Core&quot;</code>。</li>
+<li>组件不直接读取主题 token，默认颜色为白色系字面量与透明色。</li>
+</ul>
+<h2 id="示例">示例</h2>
+<pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.Box</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.size</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.shape.RoundedCornerShape</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Alignment</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.graphics.Color</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.unit.dp</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.ui.components.PclControlPalette</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.ui.components.RippleBox</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">RippleBoxExample</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">RippleBox</span><span class="p">(</span>
+<span class="w">        </span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 处理点击 */</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">size</span><span class="p">(</span><span class="m">160.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="m">44.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">backgroundColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclControlPalette</span><span class="p">.</span><span class="na">surfaceRaised</span><span class="p">,</span>
+<span class="w">        </span><span class="n">hoverColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.12f</span><span class="p">),</span>
+<span class="w">        </span><span class="n">pressColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.24f</span><span class="p">),</span>
+<span class="w">        </span><span class="n">borderColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.2f</span><span class="p">),</span>
+<span class="w">        </span><span class="n">borderHoverColor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclControlPalette</span><span class="p">.</span><span class="na">accent</span><span class="p">,</span>
+<span class="w">        </span><span class="n">borderWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.</span><span class="n">dp</span><span class="p">,</span>
+<span class="w">        </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">        </span><span class="n">hoverExpandMillis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">180</span><span class="p">,</span>
+<span class="w">        </span><span class="n">onHover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">progress</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="cm">/* progress 为 0f..1f */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Text</span><span class="p">(</span>
+<span class="w">            </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;开始&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">,</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">align</span><span class="p">(</span><span class="n">Alignment</span><span class="p">.</span><span class="na">Center</span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="相关入口">相关入口</h2>
+<ul>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/Button.kt">Button.kt</a> · <a href="Button.html">Button 文档</a></li>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleListItem.kt">RippleListItem.kt</a> · <a href="RippleListItem.html">RippleListItem 文档</a></li>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/CollapsibleRippleBox.kt">CollapsibleRippleBox.kt</a> · <a href="CollapsibleRippleBox.html">CollapsibleRippleBox 文档</a></li>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/PclControlTokens.kt">PclControlTokens.kt</a></li>
+<li><a href="../index.html">UI 组件文档</a></li>
+<li><a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="CollapsibleRippleBox.html"><span class="dir">上一篇</span><span>CollapsibleRippleBox（可折叠 RippleBox）</span></a><a class="next" href="RippleListItem.html"><span class="dir">下一篇</span><span>RippleListItem（双行列表项：图标 + 标题 + 副标题）</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/ui/components/RippleBox.md" target="_blank" rel="noopener">doc/ui/components/RippleBox.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#签名">签名</a></li><li class="lvl-2"><a href="#参数">参数</a></li><li class="lvl-2"><a href="#行为说明">行为说明</a></li><li class="lvl-3"><a href="#状态与动画">状态与动画</a></li><li class="lvl-3"><a href="#指针事件">指针事件</a></li><li class="lvl-3"><a href="#边框与点击">边框与点击</a></li><li class="lvl-2"><a href="#示例">示例</a></li><li class="lvl-2"><a href="#相关入口">相关入口</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>
