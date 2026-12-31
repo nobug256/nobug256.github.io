@@ -2,8 +2,8 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "doc_hash": "8d75116be89d92d64428db86163dfb6ead2f1e3d3c1a28cc9583d04aa1ca3b3a",
-  "page_count": 32,
+  "doc_hash": "1995142356483743430a5ef5374c14ceb2af9acb59efb6eeeed73bb624939216",
+  "page_count": 33,
   "groups": [
     {
       "id": "",
@@ -224,6 +224,18 @@
           "route": "plugin/components/Navigation.html",
           "source": "plugin/components/Navigation.md",
           "updated": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "ui",
+      "items": [
+        {
+          "title": "UI 组件文档",
+          "route": "ui/index.html",
+          "source": "ui/README.md",
+          "updated": "2026-12-31"
         }
       ]
     }

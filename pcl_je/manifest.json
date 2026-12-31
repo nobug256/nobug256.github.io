@@ -5,7 +5,7 @@
   "docs_entry": "docs/index.html",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "page_count": 32,
+  "page_count": 33,
   "groups": [
     {
       "id": "",
@@ -31,6 +31,11 @@
       "id": "plugin/components",
       "label": "插件 · 组件",
       "count": 17
+    },
+    {
+      "id": "ui",
+      "label": "ui",
+      "count": 1
     }
   ]
 }
