@@ -2,8 +2,8 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "doc_hash": "07e49910f6b22c17f29369bc8d72c824c4cca9eabc0498c33f3c99d4190f51c0",
-  "page_count": 41,
+  "doc_hash": "a39b948906d12df45756a93d112b37f5b2492343ea892e3bbce42f3fa1f4d62a",
+  "page_count": 45,
   "groups": [
     {
       "id": "",
@@ -244,6 +244,18 @@
           "updated": "2026-12-31"
         },
         {
+          "title": "PclDatePicker（日期选择器）",
+          "route": "ui/components/PclDatePicker.html",
+          "source": "ui/components/PclDatePicker.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclDialog（内嵌遮罩弹窗）",
+          "route": "ui/components/PclDialog.html",
+          "source": "ui/components/PclDialog.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "PclDropdown（PCL 风格下拉选择框）",
           "route": "ui/components/PclDropdown.html",
           "source": "ui/components/PclDropdown.md",
@@ -262,9 +274,21 @@
           "updated": "2026-12-31"
         },
         {
+          "title": "PclRadioButton（单选框与单选框组）",
+          "route": "ui/components/PclRadioButton.html",
+          "source": "ui/components/PclRadioButton.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "PclSlider（PCL 风格滑块）",
           "route": "ui/components/PclSlider.html",
           "source": "ui/components/PclSlider.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclTimePicker（时间选择器）",
+          "route": "ui/components/PclTimePicker.html",
+          "source": "ui/components/PclTimePicker.md",
           "updated": "2026-12-31"
         },
         {
