@@ -107,7 +107,7 @@ fun RadioGroupDemo() {
         options = listOf("release", "snapshot", "legacy"),
         selected = channel,
         onSelectedChange = { channel = it },
-        label = { it.replaceFirstChar(Char::uppercaseChar) },
+        label = { it.replaceFirstChar { c -> c.uppercase() } },
         horizontal = true
     )
 }

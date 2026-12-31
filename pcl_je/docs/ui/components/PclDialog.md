@@ -33,7 +33,7 @@ fun PclDialog(
 | `width` | `460.dp` | 卡片固定宽度；高度随内容自适应 |
 | `dismissOnBackdropClick` | `false` | 点击遮罩是否调用 `onDismissRequest` |
 | `content` | 必填（无默认值） | 弹窗正文，作用域为 `ColumnScope`；内部纵向间距为 `6.dp` |
-| `buttons` | 必填（无默认值） | 底部按钮区，作用域为 `RowScope`；通常放一个或多个 [Button](Button.kt) |
+| `buttons` | 必填（无默认值） | 底部按钮区，作用域为 `RowScope`；通常放一个或多个 [Button](../../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/Button.kt) |
 | `backgroundColor` | `Color.Black.copy(alpha = 0.2f)` | 遮罩背景色 |
 | `tintColor` | `PclControlPalette.accent` | 标题文字颜色与标题下分割线（`2.dp`）颜色 |
 

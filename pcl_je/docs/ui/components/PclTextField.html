@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PclTextField（PCL 风格单行文本输入框） · PCL-JE 文档</title>
+<meta name="description" content="源码：PclTextField.kt" />
+<meta property="og:title" content="PclTextField（PCL 风格单行文本输入框） · PCL-JE 文档" />
+<meta property="og:description" content="源码：PclTextField.kt" />
+<meta property="og:type" content="article" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23080a0f'%3En%3C/text%3E%3C/svg%3E" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="../../assets/docs.css" />
+<link rel="stylesheet" href="../../assets/pygments.css" />
+</head>
+<body class="doc-body">
+
+<header class="doc-topbar">
+  <button class="tb-btn" id="sidebarToggle" type="button" aria-label="打开文档目录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="doc-brand" href="../../../index.html">
+    <span class="mark">P</span>
+    <span>PCL-JE <small>· 文档</small></span>
+  </a>
+  <nav class="doc-crumbs" aria-label="面包屑"><a href="../../index.html">文档</a><span class="sep">/</span><span>ui/components</span><span class="sep">/</span><span class="cur">PclTextField（PCL 风格单行文本输入框）</span></nav>
+  <span class="spacer"></span>
+  <div class="actions">
+    <a class="tb-btn" href="https://github.com/nobug256/PCL-Java-Edition/edit/main/doc/ui/components/PclTextField.md" target="_blank" rel="noopener" title="在 GitHub 上编辑此页">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.6 4.7 18.6 5 18.6 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span class="label">GitHub 编辑</span>
+    </a>
+    <a class="tb-btn" href="PclTextField.md" title="查看 Markdown 源文件">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/></svg>
+      <span class="label">Markdown 原文</span>
+    </a>
+    <button class="tb-btn" id="docThemeToggle" type="button" aria-label="切换明暗主题" title="切换主题"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-head">
+      <span class="title">文档目录</span>
+      <span class="count">49 篇</span>
+      <button id="sidebarCollapse" type="button" title="折叠侧栏" aria-label="折叠侧栏">&#171;</button>
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="docSearch" type="search" placeholder="搜索文档（按 / 聚焦）" autocomplete="off" />
+      <button class="clear-btn" id="docSearchClear" type="button" aria-label="清空搜索">&#215;</button>
+    </div>
+    <nav class="doc-nav" id="docNav">
+<details class="nav-group" open><summary>总览<span class="g-count">3</span></summary><ul><li><a class="nav-item" href="../../index.html" data-title="PCL Java Edition 文档" data-path="README.md">PCL Java Edition 文档</a></li><li><a class="nav-item" href="../../naming-conventions.html" data-title="命名规则" data-path="naming-conventions.md">命名规则</a></li><li><a class="nav-item" href="../../contributing.html" data-title="贡献指南" data-path="contributing.md">贡献指南</a></li></ul></details>
+<details class="nav-group"><summary>启动器<span class="g-count">4</span></summary><ul><li><a class="nav-item" href="../../launcher/index.html" data-title="启动器文档引导" data-path="launcher/README.md">启动器文档引导</a></li><li><a class="nav-item" href="../../launcher/Launcher.html" data-title="启动入口：launchMc 与 launchMcFromJson" data-path="launcher/Launcher.md">启动入口：launchMc 与 launchMcFromJson</a></li><li><a class="nav-item" href="../../launcher/MicrosoftAuth.html" data-title="微软账号登录与离线账号" data-path="launcher/MicrosoftAuth.md">微软账号登录与离线账号</a></li><li><a class="nav-item" href="../../launcher/Versions.html" data-title="版本扫描、版本隔离与版本设置" data-path="launcher/Versions.md">版本扫描、版本隔离与版本设置</a></li></ul></details>
+<details class="nav-group"><summary>插件<span class="g-count">2</span></summary><ul><li><a class="nav-item" href="../../plugin/index.html" data-title="插件文档引导" data-path="plugin/README.md">插件文档引导</a></li><li><a class="nav-item" href="../../plugin/tutorial.html" data-title="插件教程：从零写一个 Demo 插件" data-path="plugin/tutorial.md">插件教程：从零写一个 Demo 插件</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 注解<span class="g-count">6</span></summary><ul><li><a class="nav-item" href="../../plugin/annotation/index.html" data-title="注解目录" data-path="plugin/annotation/README.md">注解目录</a></li><li><a class="nav-item" href="../../plugin/annotation/PclPage.html" data-title="@PclPage" data-path="plugin/annotation/PclPage.md">@PclPage</a></li><li><a class="nav-item" href="../../plugin/annotation/PclPlugin.html" data-title="@PclPlugin" data-path="plugin/annotation/PclPlugin.md">@PclPlugin</a></li><li><a class="nav-item" href="../../plugin/annotation/PclSidebar.html" data-title="@PclSidebar" data-path="plugin/annotation/PclSidebar.md">@PclSidebar</a></li><li><a class="nav-item" href="../../plugin/annotation/PclTitleBar.html" data-title="@PclTitleBar" data-path="plugin/annotation/PclTitleBar.md">@PclTitleBar</a></li><li><a class="nav-item" href="../../plugin/annotation/PclTitleBarButton.html" data-title="@PclTitleBarButton" data-path="plugin/annotation/PclTitleBarButton.md">@PclTitleBarButton</a></li></ul></details>
+<details class="nav-group"><summary>插件 · 组件<span class="g-count">15</span></summary><ul><li><a class="nav-item" href="../../plugin/components/index.html" data-title="组件（components）" data-path="plugin/components/README.md">组件（components）</a></li><li><a class="nav-item" href="../../plugin/components/Config.html" data-title="Config、ConfigNode 与 JSON 工具" data-path="plugin/components/Config.md">Config、ConfigNode 与 JSON 工具</a></li><li><a class="nav-item" href="../../plugin/components/DefaultTitleBar.html" data-title="DefaultTitleBar 与 TitleBarButtonGroup" data-path="plugin/components/DefaultTitleBar.md">DefaultTitleBar 与 TitleBarButtonGroup</a></li><li><a class="nav-item" href="../../plugin/components/DetailTitleBar.html" data-title="DetailTitleBar" data-path="plugin/components/DetailTitleBar.md">DetailTitleBar</a></li><li><a class="nav-item" href="../../plugin/components/IconTitleBarButtonContribution.html" data-title="IconTitleBarButtonContribution" data-path="plugin/components/IconTitleBarButtonContribution.md">IconTitleBarButtonContribution</a></li><li><a class="nav-item" href="../../plugin/components/Log4jAndErrors.html" data-title="Log4j 日志与异常" data-path="plugin/components/Log4jAndErrors.md">Log4j 日志与异常</a></li><li><a class="nav-item" href="../../plugin/components/PclApp.html" data-title="PclApp（宿主主界面）" data-path="plugin/components/PclApp.md">PclApp（宿主主界面）</a></li><li><a class="nav-item" href="../../plugin/components/PclRegistries.html" data-title="PclRegistries 与 ContributionRegistry" data-path="plugin/components/PclRegistries.md">PclRegistries 与 ContributionRegistry</a></li><li><a class="nav-item" href="../../plugin/components/PluginConfigLoader.html" data-title="PluginConfigLoader 与 PluginLoadConfig" data-path="plugin/components/PluginConfigLoader.md">PluginConfigLoader 与 PluginLoadConfig</a></li><li><a class="nav-item" href="../../plugin/components/PluginLoader.html" data-title="PluginLoader、PluginBootstrap 与 LoadedPlugins" data-path="plugin/components/PluginLoader.md">PluginLoader、PluginBootstrap 与 LoadedPlugins</a></li><li><a class="nav-item" href="../../plugin/components/BuiltinContributions.html" data-title="内置贡献点与 BuiltinPlugin" data-path="plugin/components/BuiltinContributions.md">内置贡献点与 BuiltinPlugin</a></li><li><a class="nav-item" href="../../plugin/components/Descriptors.html" data-title="描述符（Descriptors）" data-path="plugin/components/Descriptors.md">描述符（Descriptors）</a></li><li><a class="nav-item" href="../../plugin/components/PluginManager.html" data-title="插件生命周期与 PluginManager" data-path="plugin/components/PluginManager.md">插件生命周期与 PluginManager</a></li><li><a class="nav-item" href="../../plugin/components/Contributions.html" data-title="贡献接口、作用域与 WindowController" data-path="plugin/components/Contributions.md">贡献接口、作用域与 WindowController</a></li><li><a class="nav-item" href="../../plugin/components/Navigation.html" data-title="页面导航：PageRoute、PageSession、PageScope 与 PageNavigator" data-path="plugin/components/Navigation.md">页面导航：PageRoute、PageSession、PageScope 与 PageNavigator</a></li></ul></details>
+<details class="nav-group"><summary>ui<span class="g-count">1</span></summary><ul><li><a class="nav-item" href="../index.html" data-title="UI 组件文档" data-path="ui/README.md">UI 组件文档</a></li></ul></details>
+<details class="nav-group" open><summary>ui/components<span class="g-count">18</span></summary><ul><li><a class="nav-item" href="Button.html" data-title="Button（带图标与悬停变色的按钮）" data-path="ui/components/Button.md">Button（带图标与悬停变色的按钮）</a></li><li><a class="nav-item" href="CollapsibleRippleBox.html" data-title="CollapsibleRippleBox（可折叠 RippleBox）" data-path="ui/components/CollapsibleRippleBox.md">CollapsibleRippleBox（可折叠 RippleBox）</a></li><li><a class="nav-item" href="PclCheckBox.html" data-title="PclCheckBox（PCL 风格复选框）" data-path="ui/components/PclCheckBox.md">PclCheckBox（PCL 风格复选框）</a></li><li><a class="nav-item" href="PclControlTokens.html" data-title="PclControlTokens（控件配色与形状 token）" data-path="ui/components/PclControlTokens.md">PclControlTokens（控件配色与形状 token）</a></li><li><a class="nav-item" href="PclDatePicker.html" data-title="PclDatePicker（日期选择器）" data-path="ui/components/PclDatePicker.md">PclDatePicker（日期选择器）</a></li><li><a class="nav-item" href="PclDialog.html" data-title="PclDialog（内嵌遮罩弹窗）" data-path="ui/components/PclDialog.md">PclDialog（内嵌遮罩弹窗）</a></li><li><a class="nav-item" href="PclDropdown.html" data-title="PclDropdown（PCL 风格下拉选择框）" data-path="ui/components/PclDropdown.md">PclDropdown（PCL 风格下拉选择框）</a></li><li><a class="nav-item" href="PclPickerField.html" data-title="PclPickerField 及配套内部辅助（选择器触发器与图标）" data-path="ui/components/PclPickerField.md">PclPickerField 及配套内部辅助（选择器触发器与图标）</a></li><li><a class="nav-item" href="PclProgressBar.html" data-title="PclProgressBar（PCL 风格进度条）" data-path="ui/components/PclProgressBar.md">PclProgressBar（PCL 风格进度条）</a></li><li><a class="nav-item" href="PclRadioButton.html" data-title="PclRadioButton（单选框与单选框组）" data-path="ui/components/PclRadioButton.md">PclRadioButton（单选框与单选框组）</a></li><li><a class="nav-item" href="PclSlider.html" data-title="PclSlider（PCL 风格滑块）" data-path="ui/components/PclSlider.md">PclSlider（PCL 风格滑块）</a></li><li><a class="nav-item" href="PclSwitch.html" data-title="PclSwitch（PCL 风格开关）" data-path="ui/components/PclSwitch.md">PclSwitch（PCL 风格开关）</a></li><li><a class="nav-item active" href="PclTextField.html" data-title="PclTextField（PCL 风格单行文本输入框）" data-path="ui/components/PclTextField.md">PclTextField（PCL 风格单行文本输入框）</a></li><li><a class="nav-item" href="PclTimePicker.html" data-title="PclTimePicker（时间选择器）" data-path="ui/components/PclTimePicker.md">PclTimePicker（时间选择器）</a></li><li><a class="nav-item" href="RippleBox.html" data-title="RippleBox（悬停扩散与点击水波纹容器）" data-path="ui/components/RippleBox.md">RippleBox（悬停扩散与点击水波纹容器）</a></li><li><a class="nav-item" href="RippleListItem.html" data-title="RippleListItem（双行列表项：图标 + 标题 + 副标题）" data-path="ui/components/RippleListItem.md">RippleListItem（双行列表项：图标 + 标题 + 副标题）</a></li><li><a class="nav-item" href="ScrollBox.html" data-title="ScrollBox（带自定义滚动条的滚动容器）" data-path="ui/components/ScrollBox.md">ScrollBox（带自定义滚动条的滚动容器）</a></li><li><a class="nav-item" href="SimpleListItem.html" data-title="SimpleListItem（带左侧选中指示条的简洁列表项）" data-path="ui/components/SimpleListItem.md">SimpleListItem（带左侧选中指示条的简洁列表项）</a></li></ul></details>
+      <p class="nav-empty">没有匹配的文档</p>
+    </nav>
+    <div class="sidebar-foot">
+      共 49 篇 · 同步于 2026-12-31<br />
+      <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
+    </div>
+  </aside>
+  <button class="doc-sidebar-stub" id="sidebarStub" type="button" title="展开侧栏" aria-label="展开侧栏">&#187;</button>
+
+  <main class="doc-main">
+    <article class="doc-article">
+<h1 id="pcltextfieldpcl-风格单行文本输入框">PclTextField（PCL 风格单行文本输入框）</h1>
+<p>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/PclTextField.kt">PclTextField.kt</a></p>
+<p>基于 <code>BasicTextField</code> 的单行受控输入框：支持可选的上方标签、占位文字、错误态边框与左右图标，聚焦、悬停、错误状态通过颜色动画反馈。背景与边框使用 <code>PclControlShape</code>（8dp 圆角）。</p>
+<h2 id="签名">签名</h2>
+<pre><code class="language-kotlin"><span class="nd">@Suppress</span><span class="p">(</span><span class="s">&quot;DEPRECATION&quot;</span><span class="p">)</span>
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PclTextField</span><span class="p">(</span>
+<span class="w">    </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span>
+<span class="w">    </span><span class="n">onValueChange</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">,</span>
+<span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
+<span class="w">    </span><span class="n">label</span><span class="p">:</span><span class="w"> </span><span class="kt">String?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">placeholder</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">enabled</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">    </span><span class="n">readOnly</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">isError</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">leadingIcon</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">trailingIcon</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="p">(()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre>
+<h2 id="参数">参数</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>必填</td>
+<td>输入框显示的文本；组件不持有内部文本状态，完全受控</td>
+</tr>
+<tr>
+<td><code>onValueChange</code></td>
+<td>必填</td>
+<td>文本变化回调，参数为 <code>BasicTextField</code> 给出的新字符串</td>
+</tr>
+<tr>
+<td><code>modifier</code></td>
+<td><code>Modifier</code></td>
+<td>作用于外层 <code>Column</code>；宽度由调用方决定，输入框自身使用 <code>fillMaxWidth()</code></td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>null</code></td>
+<td>可选标签，显示在输入框上方；为 <code>null</code> 时不渲染标签与 6dp 间距</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>&quot;&quot;</code></td>
+<td>占位文字；仅当 <code>value</code> 为空且该字符串非空时显示</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td><code>true</code></td>
+<td>是否启用；禁用时不可输入/聚焦，不响应悬停高亮，标签与输入文字变为 <code>textMuted</code></td>
+</tr>
+<tr>
+<td><code>readOnly</code></td>
+<td><code>false</code></td>
+<td>只读模式：可聚焦、选择与复制，但不能修改文本；不改变颜色</td>
+</tr>
+<tr>
+<td><code>isError</code></td>
+<td><code>false</code></td>
+<td>错误态；边框颜色强制为 <code>PclControlPalette.danger</code>，优先级最高</td>
+</tr>
+<tr>
+<td><code>leadingIcon</code></td>
+<td><code>null</code></td>
+<td>可选左侧图标 <code>@Composable</code> 内容；非空时绘制在文字区之前，并与文字区相距 8dp</td>
+</tr>
+<tr>
+<td><code>trailingIcon</code></td>
+<td><code>null</code></td>
+<td>可选右侧图标 <code>@Composable</code> 内容；非空时绘制在文字区之后，并与文字区相距 8dp</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="行为说明">行为说明</h2>
+<h3 id="受控输入与交互状态">受控输入与交互状态</h3>
+<ul>
+<li>文本完全受控：<code>value</code> 与 <code>onValueChange</code> 由调用方持有状态，组件内部没有 <code>remember</code> 的文本；每次输入变化都把 <code>BasicTextField</code> 的新值原样传给 <code>onValueChange</code>，不做过滤或改写。</li>
+<li>内部只 <code>remember { MutableInteractionSource() }</code> 一个交互源（不随参数变化重建，也不对外暴露）：
+<ul>
+<li>聚焦状态通过 <code>interactionSource.collectIsFocusedAsState()</code> 读取，由 <code>BasicTextField</code> 上报；</li>
+<li>悬停状态通过 <code>interactionSource.collectIsHoveredAsState()</code> 读取，由 <code>Modifier.hoverable(interactionSource, enabled = enabled)</code> 上报。</li>
+</ul>
+</li>
+<li><code>BasicTextField</code> 固定 <code>singleLine = true</code>、<code>enabled = enabled</code>、<code>readOnly = readOnly</code>；禁用或只读时不产生文本修改回调（禁用时也无法获得焦点）。</li>
+</ul>
+<h3 id="颜色与状态优先级">颜色与状态优先级</h3>
+<ul>
+<li>边框颜色由 <code>animateColorAsState(..., tween(140), label = &quot;textFieldBorder&quot;)</code> 过渡，目标值优先级：
+<ol>
+<li><code>isError</code> → <code>PclControlPalette.danger</code>（高于聚焦/悬停）；</li>
+<li><code>focused</code> → <code>PclControlPalette.accent</code>；</li>
+<li><code>hovered &amp;&amp; enabled</code> → <code>PclControlPalette.borderHover</code>；</li>
+<li>其它 → <code>PclControlPalette.border</code>。</li>
+</ol>
+</li>
+<li>背景色由 <code>animateColorAsState(..., tween(140), label = &quot;textFieldBackground&quot;)</code> 过渡：<code>focused</code> 时 <code>PclControlPalette.fieldFocused</code>，否则 <code>PclControlPalette.field</code>。<code>enabled</code> 不改变背景色。</li>
+<li>输入文字颜色：启用为 <code>Color.White</code>，禁用为 <code>PclControlPalette.textMuted</code>。</li>
+<li>光标颜色固定为 <code>SolidColor(PclControlPalette.accent)</code>，不受 <code>enabled</code> / <code>isError</code> 影响。</li>
+<li>错误态仅改变边框颜色，组件不渲染错误文案；错误提示需由调用方自行提供。</li>
+</ul>
+<h3 id="布局与装饰">布局与装饰</h3>
+<ul>
+<li><code>Column(modifier)</code> 为最外层，<code>modifier</code> 作用在整个组件（标签 + 输入框）上。</li>
+<li>标签：<code>label != null</code> 时渲染 <code>Text</code>，字号 12sp、<code>FontWeight.Medium</code>、行高 16sp，启用为 <code>textSecondary</code>、禁用为 <code>textMuted</code>，下方 <code>Spacer(Modifier.height(6.dp))</code>。</li>
+<li>输入框：<code>Modifier.fillMaxWidth().height(40.dp).hoverable(interactionSource, enabled = enabled)</code>；<code>textStyle</code> 为 14sp / 行高 20sp。</li>
+<li><code>decorationBox</code> 内是 <code>Row</code>：<code>fillMaxSize()</code>、<code>background(backgroundColor, PclControlShape)</code>、<code>border(1.dp, borderColor, PclControlShape)</code>、<code>padding(horizontal = 12.dp)</code>，<code>Alignment.CenterVertically</code>。</li>
+<li>图标：<code>leadingIcon</code> 非空时先渲染图标再 <code>Spacer(Modifier.width(8.dp))</code>；<code>trailingIcon</code> 非空时先 <code>Spacer(Modifier.width(8.dp))</code> 再渲染图标。组件不限制图标尺寸，图标区域也不单独消费点击；图标是否响应点击由调用方自己处理。</li>
+<li>文字区：<code>Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart)</code>，先放占位 <code>Text</code> 再调用 <code>innerTextField()</code>。</li>
+<li>占位文字：仅当 <code>value.isEmpty() &amp;&amp; placeholder.isNotEmpty()</code> 时渲染，颜色 <code>textMuted</code>、14sp / 行高 20sp、<code>maxLines = 1</code>、<code>overflow = TextOverflow.Ellipsis</code>。</li>
+</ul>
+<h3 id="其它">其它</h3>
+<ul>
+<li>没有多行、键盘选项/IME 动作、形状、字号、颜色等自定义参数；形状固定使用模块内 <code>PclControlShape</code>（<code>RoundedCornerShape(8.dp)</code>）。</li>
+<li>日志：组合时 <code>logger.trace(&quot;PclTextField composed label={} enabled={} readOnly={} isError={} valueLength={}&quot;, ...)</code>；值变化时 <code>logger.debug(&quot;PclTextField value changed label={} length={}&quot;, ...)</code>；logger 名为 <code>Core</code>。</li>
+<li>函数上标注了 <code>@Suppress(&quot;DEPRECATION&quot;)</code>，对应源码使用的 <code>BasicTextField</code> 字符串重载。</li>
+</ul>
+<h2 id="示例带校验提示的输入框">示例：带校验提示的输入框</h2>
+<pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.Column</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.fillMaxWidth</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.material3.Text</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.Composable</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.getValue</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.mutableStateOf</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.remember</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.runtime.setValue</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.ui.Modifier</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.ui.components.PclControlPalette</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.pcl_je.ui.components.PclTextField</span>
+
+<span class="nd">@Composable</span>
+<span class="kd">fun</span><span class="w"> </span><span class="nf">PlayerNameField</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="s">&quot;&quot;</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">submitted</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">remember</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">mutableStateOf</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">isBlank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">submitted</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="na">isBlank</span><span class="p">()</span>
+
+<span class="w">    </span><span class="n">Column</span><span class="p">(</span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PclTextField</span><span class="p">(</span>
+<span class="w">            </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<span class="w">            </span><span class="n">onValueChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="n">modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">.</span><span class="na">fillMaxWidth</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;玩家名称&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">placeholder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;请输入玩家名称&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">isError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isBlank</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isBlank</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Text</span><span class="p">(</span><span class="s">&quot;名称不能为空&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclControlPalette</span><span class="p">.</span><span class="na">danger</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="相关入口">相关入口</h2>
+<ul>
+<li><a href="PclControlTokens.html">PclControlTokens 文档</a></li>
+<li><a href="PclCheckBox.html">PclCheckBox 文档</a></li>
+<li><a href="PclSwitch.html">PclSwitch 文档</a></li>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/PclTextField.kt">PclTextField.kt</a></li>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/PclPickerField.kt">PclPickerField.kt</a></li>
+<li><a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/pages/SettingsPage.kt">SettingsPage.kt</a>（现有示例用法）</li>
+<li><a href="../index.html">UI 组件文档</a></li>
+<li><a href="../../index.html">文档索引</a></li>
+</ul>
+
+    </article>
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇"><a class="prev" href="PclSwitch.html"><span class="dir">上一篇</span><span>PclSwitch（PCL 风格开关）</span></a><a class="next" href="PclTimePicker.html"><span class="dir">下一篇</span><span>PclTimePicker（时间选择器）</span></a></nav>
+    <footer class="doc-footer">
+      <span>源文件：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/doc/ui/components/PclTextField.md" target="_blank" rel="noopener">doc/ui/components/PclTextField.md</a></span>
+      <span><a href="../../index.html">文档首页</a> · <a href="../../../index.html">PCL-JE</a> · <a href="../../../../index.html">主站</a></span>
+    </footer>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <p class="toc-title">本页目录</p>
+    <ul><li class="lvl-2"><a href="#签名">签名</a></li><li class="lvl-2"><a href="#参数">参数</a></li><li class="lvl-2"><a href="#行为说明">行为说明</a></li><li class="lvl-3"><a href="#受控输入与交互状态">受控输入与交互状态</a></li><li class="lvl-3"><a href="#颜色与状态优先级">颜色与状态优先级</a></li><li class="lvl-3"><a href="#布局与装饰">布局与装饰</a></li><li class="lvl-3"><a href="#其它">其它</a></li><li class="lvl-2"><a href="#示例带校验提示的输入框">示例：带校验提示的输入框</a></li><li class="lvl-2"><a href="#相关入口">相关入口</a></li></ul>
+  </aside>
+</div>
+
+<script src="../../assets/docs.js"></script>
+</body>
+</html>

@@ -2,8 +2,8 @@
   "project": "PCL-JE",
   "synced_at": "2026-12-31",
   "source_commit": "8ed66e9",
-  "doc_hash": "a39b948906d12df45756a93d112b37f5b2492343ea892e3bbce42f3fa1f4d62a",
-  "page_count": 45,
+  "doc_hash": "b631b7ee3d56f4cbd1249060eddc0e85d0d6d02cf19ee0ab90186cf7aa473e16",
+  "page_count": 49,
   "groups": [
     {
       "id": "",
@@ -244,6 +244,18 @@
           "updated": "2026-12-31"
         },
         {
+          "title": "PclCheckBox（PCL 风格复选框）",
+          "route": "ui/components/PclCheckBox.html",
+          "source": "ui/components/PclCheckBox.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclControlTokens（控件配色与形状 token）",
+          "route": "ui/components/PclControlTokens.html",
+          "source": "ui/components/PclControlTokens.md",
+          "updated": "2026-12-31"
+        },
+        {
           "title": "PclDatePicker（日期选择器）",
           "route": "ui/components/PclDatePicker.html",
           "source": "ui/components/PclDatePicker.md",
@@ -283,6 +295,18 @@
           "title": "PclSlider（PCL 风格滑块）",
           "route": "ui/components/PclSlider.html",
           "source": "ui/components/PclSlider.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclSwitch（PCL 风格开关）",
+          "route": "ui/components/PclSwitch.html",
+          "source": "ui/components/PclSwitch.md",
+          "updated": "2026-12-31"
+        },
+        {
+          "title": "PclTextField（PCL 风格单行文本输入框）",
+          "route": "ui/components/PclTextField.html",
+          "source": "ui/components/PclTextField.md",
           "updated": "2026-12-31"
         },
         {
