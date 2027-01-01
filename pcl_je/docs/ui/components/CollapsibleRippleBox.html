@@ -69,7 +69,7 @@
     <article class="doc-article">
 <h1 id="collapsibleripplebox可折叠-ripplebox">CollapsibleRippleBox（可折叠 RippleBox）</h1>
 <p>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/CollapsibleRippleBox.kt">CollapsibleRippleBox.kt</a></p>
-<p>可折叠容器：整个面板（标题栏与展开内容）由一个 <a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt">RippleBox</a> 包裹，点击面板切换展开/折叠。折叠时箭头朝下，展开时箭头旋转 180° 朝上；内容区域使用垂直展开/收起与淡入淡出动画，悬停扩散与按压水波纹覆盖整块面板并随展开尺寸放大。</p>
+<p>可折叠容器：整个面板（标题栏与展开内容）由一个 <a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt">RippleBox</a> 包裹，点击面板切换展开/折叠。折叠时箭头朝下，展开时箭头旋转 180° 朝上；内容区域使用垂直展开/收起与淡入淡出动画，悬停扩散覆盖整块面板并随展开尺寸放大，点击水波纹默认关闭。</p>
 <h2 id="签名">签名</h2>
 <pre><code class="language-kotlin"><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CollapsibleRippleBoxArrowPosition</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">LEFT</span><span class="p">,</span>
@@ -96,12 +96,12 @@
 <span class="w">    </span><span class="n">backgroundColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclControlPalette</span><span class="p">.</span><span class="na">surfaceRaised</span><span class="p">,</span>
 <span class="w">    </span><span class="n">borderColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PclControlPalette</span><span class="p">.</span><span class="na">accent</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.4f</span><span class="p">),</span>
 <span class="w">    </span><span class="n">borderWidth</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.</span><span class="n">dp</span><span class="p">,</span>
-<span class="w">    </span><span class="n">shape</span><span class="p">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">6.</span><span class="n">dp</span><span class="p">),</span>
+<span class="w">    </span><span class="n">shape</span><span class="p">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">10.</span><span class="n">dp</span><span class="p">),</span>
 
 <span class="w">    </span><span class="n">headerHeight</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">38.</span><span class="n">dp</span><span class="p">,</span>
 <span class="w">    </span><span class="n">headerHorizontalPadding</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">12.</span><span class="n">dp</span><span class="p">,</span>
 <span class="w">    </span><span class="n">titleArrowSpacing</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span>
-<span class="w">    </span><span class="n">headerHoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.08f</span><span class="p">),</span>
+<span class="w">    </span><span class="n">headerHoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longMaoBlue</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.08f</span><span class="p">),</span>
 <span class="w">    </span><span class="n">headerPressColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.16f</span><span class="p">),</span>
 
 <span class="w">    </span><span class="n">contentPadding</span><span class="p">:</span><span class="w"> </span><span class="n">PaddingValues</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PaddingValues</span><span class="p">(</span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.</span><span class="n">dp</span><span class="p">,</span><span class="w"> </span><span class="n">bottom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">8.</span><span class="n">dp</span><span class="p">),</span>
@@ -197,7 +197,7 @@
 </tr>
 <tr>
 <td><code>shape</code></td>
-<td><code>RoundedCornerShape(6.dp)</code></td>
+<td><code>RoundedCornerShape(10.dp)</code></td>
 <td>外框形状，同时裁剪整块面板的水波纹与内容区域</td>
 </tr>
 <tr>
@@ -217,7 +217,7 @@
 </tr>
 <tr>
 <td><code>headerHoverColor</code></td>
-<td><code>Color.White.copy(alpha = 0.08f)</code></td>
+<td><code>longMaoBlue.copy(alpha = 0.08f)</code></td>
 <td>整块面板的悬停扩散颜色</td>
 </tr>
 <tr>
@@ -244,7 +244,7 @@
 </table></div>
 <h2 id="行为说明">行为说明</h2>
 <ul>
-<li>整个面板（标题栏 + 展开内容）包在一个 <code>RippleBox</code> 中，由它负责背景色、边框、圆角裁剪以及悬停扩散/按压水波纹；因此悬停动画背景覆盖整个面板，而不只覆盖标题栏。</li>
+<li>整个面板（标题栏 + 展开内容）包在一个 <code>RippleBox</code> 中，由它负责背景色、边框、圆角裁剪以及悬停扩散；因此悬停动画背景覆盖整个面板，而不只覆盖标题栏。内层 <code>RippleBox</code> 传入 <code>borderHoverColor = longMaoBlue.lighten(0.05f)</code>、<code>disableClickAnimation = true</code>（点击水波纹关闭，点击回调仍然生效）。</li>
 <li><code>RippleBox</code> 的尺寸随展开内容一起增大，展开后悬停扩散圆按整块面板的尺寸计算半径；内部内容仍可放置 <code>RippleListItem</code> 等自带点击反馈的子项，点击子项由子项消费，父级 <code>RippleBox</code> 不会误切换展开状态。</li>
 <li>点击面板任意非交互区域切换展开/折叠，并触发 <code>onExpandedChange</code>；标题栏只是面板内固定的 <code>fillMaxWidth().height(headerHeight)</code> 的 <code>Row</code>。</li>
 <li>箭头用 <code>animateFloatAsState</code> 在 <code>0f</code>（朝下，折叠）与 <code>180f</code>（朝上，展开）之间旋转，时长由 <code>arrowRotationMillis</code> 控制。</li>
