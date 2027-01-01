@@ -69,7 +69,7 @@
     <article class="doc-article">
 <h1 id="ripplebox悬停扩散与点击水波纹容器">RippleBox（悬停扩散与点击水波纹容器）</h1>
 <p>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt">RippleBox.kt</a></p>
-<p>以 <code>Box</code> 为基底的可点击容器：指针进入/离开时从指针位置向外扩散一个圆形的悬停颜色遮罩，边框颜色同步过渡，点击时使用 Material3 ripple 绘制按压水波纹。可分别禁用悬停动画与点击动画。</p>
+<p>以 <code>Box</code> 为基底的可点击容器：指针进入/离开时从指针位置向外扩散一个圆形的悬停颜色遮罩，边框颜色同步过渡，点击时可通过 Material3 ripple 绘制按压水波纹（默认关闭）。可分别禁用悬停动画与点击动画。</p>
 <h2 id="签名">签名</h2>
 <pre><code class="language-kotlin"><span class="nd">@Composable</span>
 <span class="kd">fun</span><span class="w"> </span><span class="nf">RippleBox</span><span class="p">(</span>
@@ -77,18 +77,18 @@
 <span class="w">    </span><span class="n">modifier</span><span class="p">:</span><span class="w"> </span><span class="n">Modifier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Modifier</span><span class="p">,</span>
 
 <span class="w">    </span><span class="n">backgroundColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">,</span>
-<span class="w">    </span><span class="n">hoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.12f</span><span class="p">),</span>
+<span class="w">    </span><span class="n">hoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longMaoBlue</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.08f</span><span class="p">),</span>
 <span class="w">    </span><span class="n">pressColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">White</span><span class="p">.</span><span class="na">copy</span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.24f</span><span class="p">),</span>
 
 <span class="w">    </span><span class="n">borderColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Color</span><span class="p">.</span><span class="na">Transparent</span><span class="p">,</span>
-<span class="w">    </span><span class="n">borderHoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">borderColor</span><span class="p">,</span>
+<span class="w">    </span><span class="n">borderHoverColor</span><span class="p">:</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longMaoBlue</span><span class="p">.</span><span class="na">lighten</span><span class="p">(</span><span class="m">0.05f</span><span class="p">),</span>
 <span class="w">    </span><span class="n">borderWidth</span><span class="p">:</span><span class="w"> </span><span class="n">Dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.</span><span class="n">dp</span><span class="p">,</span>
 
-<span class="w">    </span><span class="n">shape</span><span class="p">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CircleShape</span><span class="p">,</span>
+<span class="w">    </span><span class="n">shape</span><span class="p">:</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RoundedCornerShape</span><span class="p">(</span><span class="m">10.</span><span class="n">dp</span><span class="p">),</span>
 <span class="w">    </span><span class="n">hoverExpandMillis</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">180</span><span class="p">,</span>
 
 <span class="w">    </span><span class="n">disableHoverAnimation</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<span class="w">    </span><span class="n">disableClickAnimation</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="n">disableClickAnimation</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 
 <span class="w">    </span><span class="n">onHover</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="kt">Float</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span>
 <span class="w">    </span><span class="n">content</span><span class="p">:</span><span class="w"> </span><span class="nd">@Composable</span><span class="w"> </span><span class="n">BoxScope</span><span class="p">.()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
@@ -121,8 +121,8 @@
 </tr>
 <tr>
 <td><code>hoverColor</code></td>
-<td><code>Color.White.copy(alpha = 0.12f)</code></td>
-<td>悬停扩散圆的颜色</td>
+<td><code>longMaoBlue.copy(alpha = 0.08f)</code></td>
+<td>悬停扩散圆的颜色，默认使用主题强调色低透明度</td>
 </tr>
 <tr>
 <td><code>pressColor</code></td>
@@ -136,8 +136,8 @@
 </tr>
 <tr>
 <td><code>borderHoverColor</code></td>
-<td><code>borderColor</code></td>
-<td>边框悬停态颜色，默认与 <code>borderColor</code> 相同</td>
+<td><code>longMaoBlue.lighten(0.05f)</code></td>
+<td>边框悬停态颜色，默认为主题强调色提亮 5%</td>
 </tr>
 <tr>
 <td><code>borderWidth</code></td>
@@ -146,7 +146,7 @@
 </tr>
 <tr>
 <td><code>shape</code></td>
-<td><code>CircleShape</code></td>
+<td><code>RoundedCornerShape(10.dp)</code></td>
 <td>容器形状：用于 <code>clip(shape)</code> 裁剪悬停圆与背景，也用于 <code>border</code></td>
 </tr>
 <tr>
@@ -161,8 +161,8 @@
 </tr>
 <tr>
 <td><code>disableClickAnimation</code></td>
-<td><code>false</code></td>
-<td>为 <code>true</code> 时 <code>clickable</code> 的 indication 传 <code>null</code>，不显示按压水波纹，点击回调仍然生效</td>
+<td><code>true</code></td>
+<td>为 <code>true</code> 时 <code>clickable</code> 的 indication 传 <code>null</code>，不显示按压水波纹，点击回调仍然生效；需要 Material3 水波纹时传 <code>false</code></td>
 </tr>
 <tr>
 <td><code>onHover</code></td>
@@ -193,10 +193,10 @@
 <h3 id="边框与点击">边框与点击</h3>
 <ul>
 <li>边框只有满足 <code>animatedBorderColor.alpha &gt; 0f &amp;&amp; !disableHoverAnimation</code> 时才通过 <code>Modifier.border(borderWidth, animatedBorderColor, shape)</code> 添加；否则完全不添加边框。因此 <code>borderColor</code> 为默认透明色时静止态不显示边框，悬停颜色有 alpha 时随动画渐显；<code>disableHoverAnimation = true</code> 时无论边框颜色如何都不绘制边框。</li>
-<li>点击使用 <code>Modifier.clickable(interactionSource = interactionSource, indication = if (!disableClickAnimation) indication else null, onClick = ...)</code>，在点击处理中先写 <code>logger.debug(&quot;RippleBox clicked&quot;)</code> 再调用 <code>onClick()</code>。没有 <code>enabled</code> / 禁用参数，也不提供只读模式；无自定义键盘处理，点击语义由 <code>clickable</code> 提供。</li>
-<li><code>shape</code> 通过 <code>clip</code> 同时作用于背景、悬停圆、边框与水波纹；默认 <code>CircleShape</code> 会把可点击区域显示为圆形。</li>
+<li>点击使用 <code>Modifier.clickable(interactionSource = interactionSource, indication = if (!disableClickAnimation) indication else null, onClick = ...)</code>，在点击处理中先写 <code>logger.debug(&quot;RippleBox clicked&quot;)</code> 再调用 <code>onClick()</code>。没有 <code>enabled</code> / 禁用参数，也不提供只读模式；无自定义键盘处理，点击语义由 <code>clickable</code> 提供。默认 <code>disableClickAnimation = true</code>，即默认不绘制 Material3 按压水波纹，点击回调仍然生效。</li>
+<li><code>shape</code> 通过 <code>clip</code> 同时作用于背景、悬停圆、边框与水波纹；默认 <code>RoundedCornerShape(10.dp)</code> 会按 10dp 圆角裁剪可点击区域。</li>
 <li>组合时记录 trace 日志（<code>isHovered</code>、<code>hoverProgress</code>、两个 disable 开关），进入/离开时记录 trace 日志，Logger 名为 <code>&quot;Core&quot;</code>。</li>
-<li>组件不直接读取主题 token，默认颜色为白色系字面量与透明色。</li>
+<li>默认 <code>hoverColor</code> 与 <code>borderHoverColor</code> 读取主题强调色 <code>longMaoBlue</code>（悬停边框使用 <code>longMaoBlue.lighten(0.05f)</code>）；<code>pressColor</code> 仍为白色半透明字面量。</li>
 </ul>
 <h2 id="示例">示例</h2>
 <pre><code class="language-kotlin"><span class="k">import</span><span class="w"> </span><span class="nn">androidx.compose.foundation.layout.Box</span>

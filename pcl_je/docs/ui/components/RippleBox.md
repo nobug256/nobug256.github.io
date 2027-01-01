@@ -2,7 +2,7 @@
 
 源码：[RippleBox.kt](../../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt)
 
-以 `Box` 为基底的可点击容器：指针进入/离开时从指针位置向外扩散一个圆形的悬停颜色遮罩，边框颜色同步过渡，点击时使用 Material3 ripple 绘制按压水波纹。可分别禁用悬停动画与点击动画。
+以 `Box` 为基底的可点击容器：指针进入/离开时从指针位置向外扩散一个圆形的悬停颜色遮罩，边框颜色同步过渡，点击时可通过 Material3 ripple 绘制按压水波纹（默认关闭）。可分别禁用悬停动画与点击动画。
 
 ## 签名
 
@@ -13,18 +13,18 @@ fun RippleBox(
     modifier: Modifier = Modifier,
 
     backgroundColor: Color = Color.Transparent,
-    hoverColor: Color = Color.White.copy(alpha = 0.12f),
+    hoverColor: Color = longMaoBlue.copy(alpha = 0.08f),
     pressColor: Color = Color.White.copy(alpha = 0.24f),
 
     borderColor: Color = Color.Transparent,
-    borderHoverColor: Color = borderColor,
+    borderHoverColor: Color = longMaoBlue.lighten(0.05f),
     borderWidth: Dp = 1.dp,
 
-    shape: Shape = CircleShape,
+    shape: Shape = RoundedCornerShape(10.dp),
     hoverExpandMillis: Int = 180,
 
     disableHoverAnimation: Boolean = false,
-    disableClickAnimation: Boolean = false,
+    disableClickAnimation: Boolean = true,
 
     onHover: (Float) -> Unit = {},
     content: @Composable BoxScope.() -> Unit = {}
@@ -38,15 +38,15 @@ fun RippleBox(
 | `onClick` | `{}` | 点击回调，由 `Modifier.clickable` 触发；点击时先写一条 debug 日志再调用 |
 | `modifier` | `Modifier` | 作用于外层 `Box`；尺寸由调用方决定。内部再依次追加 `clip`、`pointerInput`、`background`、`drawBehind`、`border`、`clickable` |
 | `backgroundColor` | `Color.Transparent` | 静止态背景色，始终通过 `Modifier.background` 绘制 |
-| `hoverColor` | `Color.White.copy(alpha = 0.12f)` | 悬停扩散圆的颜色 |
+| `hoverColor` | `longMaoBlue.copy(alpha = 0.08f)` | 悬停扩散圆的颜色，默认使用主题强调色低透明度 |
 | `pressColor` | `Color.White.copy(alpha = 0.24f)` | 点击水波纹颜色，通过 `ripple(color = pressColor)` 创建并 `remember(pressColor)` |
 | `borderColor` | `Color.Transparent` | 边框静止态颜色 |
-| `borderHoverColor` | `borderColor` | 边框悬停态颜色，默认与 `borderColor` 相同 |
+| `borderHoverColor` | `longMaoBlue.lighten(0.05f)` | 边框悬停态颜色，默认为主题强调色提亮 5% |
 | `borderWidth` | `1.dp` | 边框宽度 |
-| `shape` | `CircleShape` | 容器形状：用于 `clip(shape)` 裁剪悬停圆与背景，也用于 `border` |
+| `shape` | `RoundedCornerShape(10.dp)` | 容器形状：用于 `clip(shape)` 裁剪悬停圆与背景，也用于 `border` |
 | `hoverExpandMillis` | `180` | 悬停进度与边框颜色过渡的动画时长（毫秒），使用 `tween` |
 | `disableHoverAnimation` | `false` | 为 `true` 时禁用悬停动画：不安装指针 Enter/Exit 监听、不绘制悬停扩散圆，也不绘制边框（见行为说明） |
-| `disableClickAnimation` | `false` | 为 `true` 时 `clickable` 的 indication 传 `null`，不显示按压水波纹，点击回调仍然生效 |
+| `disableClickAnimation` | `true` | 为 `true` 时 `clickable` 的 indication 传 `null`，不显示按压水波纹，点击回调仍然生效；需要 Material3 水波纹时传 `false` |
 | `onHover` | `{}` | 悬停进度回调，参数为 `0f`–`1f` 的动画值；在每次组合时以当前 `hoverProgress` 调用 |
 | `content` | `{}` | 容器内容，作用域为 `BoxScope` |
 
@@ -68,10 +68,10 @@ fun RippleBox(
 ### 边框与点击
 
 - 边框只有满足 `animatedBorderColor.alpha > 0f && !disableHoverAnimation` 时才通过 `Modifier.border(borderWidth, animatedBorderColor, shape)` 添加；否则完全不添加边框。因此 `borderColor` 为默认透明色时静止态不显示边框，悬停颜色有 alpha 时随动画渐显；`disableHoverAnimation = true` 时无论边框颜色如何都不绘制边框。
-- 点击使用 `Modifier.clickable(interactionSource = interactionSource, indication = if (!disableClickAnimation) indication else null, onClick = ...)`，在点击处理中先写 `logger.debug("RippleBox clicked")` 再调用 `onClick()`。没有 `enabled` / 禁用参数，也不提供只读模式；无自定义键盘处理，点击语义由 `clickable` 提供。
-- `shape` 通过 `clip` 同时作用于背景、悬停圆、边框与水波纹；默认 `CircleShape` 会把可点击区域显示为圆形。
+- 点击使用 `Modifier.clickable(interactionSource = interactionSource, indication = if (!disableClickAnimation) indication else null, onClick = ...)`，在点击处理中先写 `logger.debug("RippleBox clicked")` 再调用 `onClick()`。没有 `enabled` / 禁用参数，也不提供只读模式；无自定义键盘处理，点击语义由 `clickable` 提供。默认 `disableClickAnimation = true`，即默认不绘制 Material3 按压水波纹，点击回调仍然生效。
+- `shape` 通过 `clip` 同时作用于背景、悬停圆、边框与水波纹；默认 `RoundedCornerShape(10.dp)` 会按 10dp 圆角裁剪可点击区域。
 - 组合时记录 trace 日志（`isHovered`、`hoverProgress`、两个 disable 开关），进入/离开时记录 trace 日志，Logger 名为 `"Core"`。
-- 组件不直接读取主题 token，默认颜色为白色系字面量与透明色。
+- 默认 `hoverColor` 与 `borderHoverColor` 读取主题强调色 `longMaoBlue`（悬停边框使用 `longMaoBlue.lighten(0.05f)`）；`pressColor` 仍为白色半透明字面量。
 
 ## 示例
 

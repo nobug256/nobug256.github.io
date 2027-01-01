@@ -2,7 +2,7 @@
   "project": "PCL-JE",
   "synced_at": "2027-01-01",
   "source_commit": "f7c3ba1",
-  "doc_hash": "bd14654dfd58f29507a25677ba20461f4ccfc0fa54afca34b8d895847f1e4087",
+  "doc_hash": "02e1788111e8e1156f48a5fb224dd5a0e554c85b5cab976e028332187669e7d8",
   "page_count": 49,
   "groups": [
     {
@@ -319,7 +319,7 @@
           "title": "RippleBox（悬停扩散与点击水波纹容器）",
           "route": "ui/components/RippleBox.html",
           "source": "ui/components/RippleBox.md",
-          "updated": "2026-12-31"
+          "updated": "2027-01-01"
         },
         {
           "title": "RippleListItem（双行列表项：图标 + 标题 + 副标题）",
