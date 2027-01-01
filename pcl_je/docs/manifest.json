@@ -2,7 +2,7 @@
   "project": "PCL-JE",
   "synced_at": "2027-01-01",
   "source_commit": "f7c3ba1",
-  "doc_hash": "02e1788111e8e1156f48a5fb224dd5a0e554c85b5cab976e028332187669e7d8",
+  "doc_hash": "3ca377af1744ec02aaeae49c6434fd6aa5f1458b34a8ab404baaea1d548648ca",
   "page_count": 49,
   "groups": [
     {
@@ -325,7 +325,7 @@
           "title": "RippleListItem（双行列表项：图标 + 标题 + 副标题）",
           "route": "ui/components/RippleListItem.html",
           "source": "ui/components/RippleListItem.md",
-          "updated": "2026-12-31"
+          "updated": "2027-01-01"
         },
         {
           "title": "ScrollBox（带自定义滚动条的滚动容器）",
