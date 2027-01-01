@@ -46,7 +46,7 @@ fun RippleListItem(
 ## 行为说明
 
 - **状态管理**：组件完全无状态，`selected`、`title`、`subtitle` 均由调用方传入；组件内部不保存任何状态。
-- **点击与反馈**：点击回调直接交给 [RippleBox](RippleBox.md)；[RippleBox](RippleBox.md) 使用组件默认的边框（静止透明、悬停 `longMaoBlue.lighten(0.05f)`）、`hoverExpandMillis = 180`、`disableHoverAnimation = false`、`disableClickAnimation = true`、`onHover = {}`。组件覆盖的颜色为：背景 `selected ? PclControlPalette.accent.copy(alpha = 0.18f) : Color.Transparent`，悬停扩散色 `Color.White.copy(alpha = 0.08f)`，按压水波纹色 `Color.White.copy(alpha = 0.16f)`（默认关闭点击水波纹）。
+- **点击与反馈**：点击回调直接交给 [RippleBox](RippleBox.md)；[RippleBox](RippleBox.md) 使用组件默认的边框（透明）、`hoverExpandMillis = 180`、`disableHoverAnimation = false`、`disableClickAnimation = false`、`onHover = {}`。组件覆盖的颜色为：背景 `selected ? PclControlPalette.accent.copy(alpha = 0.18f) : Color.Transparent`，悬停扩散色 `Color.White.copy(alpha = 0.08f)`，按压水波纹色 `Color.White.copy(alpha = 0.16f)`。
 - **布局**：外层 [RippleBox](RippleBox.md) 内是一个 `Modifier.fillMaxWidth().padding(contentPadding)` 的 `Row`，`verticalAlignment = Alignment.CenterVertically`。`leading` 非空时先放 `Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) { leading() }`，再放 `Spacer(Modifier.width(10.dp))`；文本列使用 `Modifier.weight(1f)` 占据剩余宽度。
 - **文本**：标题始终绘制，颜色为 `if (selected) PclControlPalette.accent else titleColor`，字号 `titleFontSize`，字重 `FontWeight.Medium`，单行省略。副标题仅在 `!subtitle.isNullOrBlank()` 时绘制，颜色 `subtitleColor`，字号 `subtitleFontSize`，单行省略；副标题为空时列表项高度只包含标题。
 - **禁用/只读**：没有 `enabled` 或只读参数，也没有单独的禁用态样式；需要禁用交互时由调用方控制 `onClick` 行为或不在调用处使用。
