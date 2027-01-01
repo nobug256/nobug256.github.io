@@ -1,8 +1,8 @@
 {
   "project": "PCL-JE",
-  "synced_at": "2026-12-31",
+  "synced_at": "2027-01-01",
   "source_commit": "f7c3ba1",
-  "doc_hash": "4e5d6b6f1e72e2fed38bc357a5d4158f76c58114804ef77d5208547070532d58",
+  "doc_hash": "bd14654dfd58f29507a25677ba20461f4ccfc0fa54afca34b8d895847f1e4087",
   "page_count": 49,
   "groups": [
     {
@@ -241,7 +241,7 @@
           "title": "CollapsibleRippleBox（可折叠 RippleBox）",
           "route": "ui/components/CollapsibleRippleBox.html",
           "source": "ui/components/CollapsibleRippleBox.md",
-          "updated": "2026-12-31"
+          "updated": "2027-01-01"
         },
         {
           "title": "PclCheckBox（PCL 风格复选框）",

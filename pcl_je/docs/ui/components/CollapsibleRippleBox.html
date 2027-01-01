@@ -59,7 +59,7 @@
       <p class="nav-empty">没有匹配的文档</p>
     </nav>
     <div class="sidebar-foot">
-      共 49 篇 · 同步于 2026-12-31<br />
+      共 49 篇 · 同步于 2027-01-01<br />
       <a href="https://github.com/nobug256/PCL-Java-Edition" target="_blank" rel="noopener">PCL-Java-Edition ↗</a>
     </div>
   </aside>
@@ -69,7 +69,7 @@
     <article class="doc-article">
 <h1 id="collapsibleripplebox可折叠-ripplebox">CollapsibleRippleBox（可折叠 RippleBox）</h1>
 <p>源码：<a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/CollapsibleRippleBox.kt">CollapsibleRippleBox.kt</a></p>
-<p>可折叠容器：标题栏本身是一个 <a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt">RippleBox</a>，点击标题栏切换展开/折叠。折叠时箭头朝下，展开时箭头旋转 180° 朝上；内容区域使用垂直展开/收起与淡入淡出动画。</p>
+<p>可折叠容器：整个面板（标题栏与展开内容）由一个 <a href="https://github.com/nobug256/PCL-Java-Edition/blob/main/shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt">RippleBox</a> 包裹，点击面板切换展开/折叠。折叠时箭头朝下，展开时箭头旋转 180° 朝上；内容区域使用垂直展开/收起与淡入淡出动画，悬停扩散与按压水波纹覆盖整块面板并随展开尺寸放大。</p>
 <h2 id="签名">签名</h2>
 <pre><code class="language-kotlin"><span class="kd">enum</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CollapsibleRippleBoxArrowPosition</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">LEFT</span><span class="p">,</span>
@@ -198,7 +198,7 @@
 <tr>
 <td><code>shape</code></td>
 <td><code>RoundedCornerShape(6.dp)</code></td>
-<td>外框形状，同时裁剪标题栏水波纹与内容区域</td>
+<td>外框形状，同时裁剪整块面板的水波纹与内容区域</td>
 </tr>
 <tr>
 <td><code>headerHeight</code></td>
@@ -218,12 +218,12 @@
 <tr>
 <td><code>headerHoverColor</code></td>
 <td><code>Color.White.copy(alpha = 0.08f)</code></td>
-<td>标题栏悬停扩散颜色</td>
+<td>整块面板的悬停扩散颜色</td>
 </tr>
 <tr>
 <td><code>headerPressColor</code></td>
 <td><code>Color.White.copy(alpha = 0.16f)</code></td>
-<td>标题栏按压水波纹颜色</td>
+<td>整块面板的按压水波纹颜色</td>
 </tr>
 <tr>
 <td><code>contentPadding</code></td>
@@ -244,7 +244,9 @@
 </table></div>
 <h2 id="行为说明">行为说明</h2>
 <ul>
-<li>标题栏使用 <code>RectangleShape</code> 的 <code>RippleBox</code>，圆角由外框的 <code>clip(shape)</code> 处理，避免展开时标题栏底部出现多余的圆角或边框。</li>
+<li>整个面板（标题栏 + 展开内容）包在一个 <code>RippleBox</code> 中，由它负责背景色、边框、圆角裁剪以及悬停扩散/按压水波纹；因此悬停动画背景覆盖整个面板，而不只覆盖标题栏。</li>
+<li><code>RippleBox</code> 的尺寸随展开内容一起增大，展开后悬停扩散圆按整块面板的尺寸计算半径；内部内容仍可放置 <code>RippleListItem</code> 等自带点击反馈的子项，点击子项由子项消费，父级 <code>RippleBox</code> 不会误切换展开状态。</li>
+<li>点击面板任意非交互区域切换展开/折叠，并触发 <code>onExpandedChange</code>；标题栏只是面板内固定的 <code>fillMaxWidth().height(headerHeight)</code> 的 <code>Row</code>。</li>
 <li>箭头用 <code>animateFloatAsState</code> 在 <code>0f</code>（朝下，折叠）与 <code>180f</code>（朝上，展开）之间旋转，时长由 <code>arrowRotationMillis</code> 控制。</li>
 <li>内容区域用 <code>AnimatedVisibility</code> 包裹，<code>expandVertically</code> / <code>shrinkVertically</code> 与 <code>fadeIn</code> / <code>fadeOut</code> 使用同一时长 <code>expandAnimationMillis</code>。</li>
 <li>展开状态由组件内部 <code>remember</code> 持有；需要感知切换时使用 <code>onExpandedChange</code>。若需要外部完全受控，请在调用方用 key 重建或等待后续扩展受控重载。</li>

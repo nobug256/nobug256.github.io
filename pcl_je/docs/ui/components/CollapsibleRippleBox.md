@@ -2,7 +2,7 @@
 
 源码：[CollapsibleRippleBox.kt](../../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/CollapsibleRippleBox.kt)
 
-可折叠容器：标题栏本身是一个 [RippleBox](../../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt)，点击标题栏切换展开/折叠。折叠时箭头朝下，展开时箭头旋转 180° 朝上；内容区域使用垂直展开/收起与淡入淡出动画。
+可折叠容器：整个面板（标题栏与展开内容）由一个 [RippleBox](../../../shared/src/commonMain/kotlin/org/pcl_je/ui/components/RippleBox.kt) 包裹，点击面板切换展开/折叠。折叠时箭头朝下，展开时箭头旋转 180° 朝上；内容区域使用垂直展开/收起与淡入淡出动画，悬停扩散与按压水波纹覆盖整块面板并随展开尺寸放大。
 
 ## 签名
 
@@ -66,19 +66,21 @@ fun CollapsibleRippleBox(
 | `backgroundColor` | `PclControlPalette.surfaceRaised` | 外框背景色 |
 | `borderColor` | `PclControlPalette.accent.copy(alpha = 0.4f)` | 外框边框颜色 |
 | `borderWidth` | `1.dp` | 外框边框宽度 |
-| `shape` | `RoundedCornerShape(6.dp)` | 外框形状，同时裁剪标题栏水波纹与内容区域 |
+| `shape` | `RoundedCornerShape(6.dp)` | 外框形状，同时裁剪整块面板的水波纹与内容区域 |
 | `headerHeight` | `38.dp` | 标题栏高度 |
 | `headerHorizontalPadding` | `12.dp` | 标题栏左右内边距 |
 | `titleArrowSpacing` | `8.dp` | 标题与箭头之间的间距 |
-| `headerHoverColor` | `Color.White.copy(alpha = 0.08f)` | 标题栏悬停扩散颜色 |
-| `headerPressColor` | `Color.White.copy(alpha = 0.16f)` | 标题栏按压水波纹颜色 |
+| `headerHoverColor` | `Color.White.copy(alpha = 0.08f)` | 整块面板的悬停扩散颜色 |
+| `headerPressColor` | `Color.White.copy(alpha = 0.16f)` | 整块面板的按压水波纹颜色 |
 | `contentPadding` | `PaddingValues(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp)` | 展开内容区域的内边距 |
 | `expandAnimationMillis` | `200` | 内容展开/收起动画时长（毫秒） |
 | `content` | `{}` | 展开后显示的内容，作用域为 `ColumnScope` |
 
 ## 行为说明
 
-- 标题栏使用 `RectangleShape` 的 `RippleBox`，圆角由外框的 `clip(shape)` 处理，避免展开时标题栏底部出现多余的圆角或边框。
+- 整个面板（标题栏 + 展开内容）包在一个 `RippleBox` 中，由它负责背景色、边框、圆角裁剪以及悬停扩散/按压水波纹；因此悬停动画背景覆盖整个面板，而不只覆盖标题栏。
+- `RippleBox` 的尺寸随展开内容一起增大，展开后悬停扩散圆按整块面板的尺寸计算半径；内部内容仍可放置 `RippleListItem` 等自带点击反馈的子项，点击子项由子项消费，父级 `RippleBox` 不会误切换展开状态。
+- 点击面板任意非交互区域切换展开/折叠，并触发 `onExpandedChange`；标题栏只是面板内固定的 `fillMaxWidth().height(headerHeight)` 的 `Row`。
 - 箭头用 `animateFloatAsState` 在 `0f`（朝下，折叠）与 `180f`（朝上，展开）之间旋转，时长由 `arrowRotationMillis` 控制。
 - 内容区域用 `AnimatedVisibility` 包裹，`expandVertically` / `shrinkVertically` 与 `fadeIn` / `fadeOut` 使用同一时长 `expandAnimationMillis`。
 - 展开状态由组件内部 `remember` 持有；需要感知切换时使用 `onExpandedChange`。若需要外部完全受控，请在调用方用 key 重建或等待后续扩展受控重载。
